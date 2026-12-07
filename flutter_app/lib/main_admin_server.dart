@@ -1006,6 +1006,7 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
   Future<void> _createUser() async {
     final created = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (_) => _AdminOpsCreateUserDialog(controller: _controller),
     );
     if (created != true || !mounted) return;
@@ -1052,6 +1053,7 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
   Future<void> _resetPassword(_AdminOpsUser user) async {
     final updated = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (_) =>
           _AdminOpsResetPasswordDialog(controller: _controller, user: user),
     );
