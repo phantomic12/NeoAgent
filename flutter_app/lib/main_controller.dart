@@ -1792,6 +1792,7 @@ class NeoAgentController extends ChangeNotifier {
     _syncOnboardingFromAccount();
 
     _clearQrLoginChallenge();
+    _disconnectSocket();
     await _persistCredentials();
     await refresh();
     if (!isAuthenticated && retentionErrorMessage != null) {
