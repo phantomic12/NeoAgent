@@ -21648,6 +21648,30 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The person must change this one-time password after signing in.'**
   String get adminCreateUserOneTimePasswordHelp;
+
+  /// No description provided for @passwordChangeRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password'**
+  String get passwordChangeRequiredTitle;
+
+  /// No description provided for @passwordChangeRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is using a one-time password. Choose a new password before continuing.'**
+  String get passwordChangeRequiredBody;
+
+  /// No description provided for @loginLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with this link?'**
+  String get loginLinkTitle;
+
+  /// No description provided for @loginLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.'**
+  String get loginLinkBody;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

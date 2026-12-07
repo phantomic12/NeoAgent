@@ -12986,4 +12986,18 @@ class AppL10nEn extends AppL10n {
   @override
   String get adminCreateUserOneTimePasswordHelp =>
       'The person must change this one-time password after signing in.';
+
+  @override
+  String get passwordChangeRequiredTitle => 'Choose a new password';
+
+  @override
+  String get passwordChangeRequiredBody =>
+      'This account is using a one-time password. Choose a new password before continuing.';
+
+  @override
+  String get loginLinkTitle => 'Sign in with this link?';
+
+  @override
+  String get loginLinkBody =>
+      'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.';
 }

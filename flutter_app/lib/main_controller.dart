@@ -60,6 +60,18 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The admin-issued login token waiting for the visitor's confirmation.
+  String? get pendingLoginToken => _pendingLoginToken;
+
+  /// Redeems the confirmed login link.
+  Future<void> redeemPendingLoginLink() => _redeemPendingLoginLink();
+
+  /// Leaves the login link unused and returns to the current sign-in state.
+  void cancelPendingLoginLink() {
+    _pendingLoginToken = null;
+    notifyListeners();
+  }
+
   final BackendClient _backendClient;
   final HealthBridge _healthBridge;
   late final PhoneSync phoneSync = PhoneSync(this);
@@ -1016,8 +1028,6 @@ class NeoAgentController extends ChangeNotifier {
       _runQueuedPairLink();
       return;
     }
-
-    await _redeemPendingLoginLink();
 
     try {
       final status = await _authStatusStartingLocalBackend();

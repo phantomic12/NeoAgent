@@ -1256,6 +1256,212 @@ class _WaitingDotsState extends State<_WaitingDots> {
   }
 }
 
+/// Confirms an admin-issued login link before spending it, so opening one
+/// cannot silently replace the account currently signed in on this device.
+class LoginLinkLandingView extends StatelessWidget {
+  const LoginLinkLandingView({super.key, required this.controller});
+
+  final NeoAgentController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.mobile;
+    return NeoAuthPage(
+      palette: _palette,
+      compact: compact,
+      children: <Widget>[
+        NeoAuthCard(
+          palette: _palette,
+          compact: compact,
+          mark: NeoMascot(mood: MascotMood.waiting, size: 76),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              NeoAuthHeading(
+                palette: _palette,
+                title: appStrings.loginLinkTitle,
+                subtitle: appStrings.loginLinkBody,
+              ),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: controller.isAuthenticating
+                    ? null
+                    : controller.redeemPendingLoginLink,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                ),
+                child: controller.isAuthenticating
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(appStrings.signIn),
+              ),
+              TextButton(
+                onPressed: controller.isAuthenticating
+                    ? null
+                    : controller.cancelPendingLoginLink,
+                child: Text(appStrings.cancel),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The only screen offered while an account still uses an admin-issued
+/// one-time password. Changing it clears the server-side flag and the root
+/// rebuilds into the normal app.
+class ForcedPasswordChangeView extends StatefulWidget {
+  const ForcedPasswordChangeView({super.key, required this.controller});
+
+  final NeoAgentController controller;
+
+  @override
+  State<ForcedPasswordChangeView> createState() =>
+      _ForcedPasswordChangeViewState();
+}
+
+class _ForcedPasswordChangeViewState extends State<ForcedPasswordChangeView> {
+  final TextEditingController _currentPassword = TextEditingController();
+  final TextEditingController _newPassword = TextEditingController();
+  final TextEditingController _confirmation = TextEditingController();
+  String? _error;
+
+  NeoAgentController get _controller => widget.controller;
+
+  _PasswordStrengthInfo get _strength => _passwordStrengthInfo(
+    password: _newPassword.text,
+    username: _controller.user?['username']?.toString() ?? '',
+    email: _controller.user?['email']?.toString() ?? '',
+  );
+
+  bool get _canSave =>
+      !_controller.isSavingAccountSettings &&
+      _currentPassword.text.isNotEmpty &&
+      _strength.acceptable &&
+      _confirmation.text == _newPassword.text;
+
+  @override
+  void dispose() {
+    _currentPassword.dispose();
+    _newPassword.dispose();
+    _confirmation.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (!_canSave) return;
+    setState(() => _error = null);
+    final saved = await _controller.updateAccountPassword(
+      currentPassword: _currentPassword.text,
+      newPassword: _newPassword.text,
+    );
+    if (!saved && mounted) {
+      setState(() {
+        _error =
+            _controller.settingsSaveError ??
+            _controller.errorMessage ??
+            appStrings.currentPasswordIsIncorrect;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.mobile;
+    final mismatch =
+        _confirmation.text.isNotEmpty && _confirmation.text != _newPassword.text;
+    return NeoAuthPage(
+      palette: _palette,
+      compact: compact,
+      children: <Widget>[
+        NeoAuthCard(
+          palette: _palette,
+          compact: compact,
+          mark: NeoMascot(mood: MascotMood.listening, size: 76),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              NeoAuthHeading(
+                palette: _palette,
+                title: appStrings.passwordChangeRequiredTitle,
+                subtitle: appStrings.passwordChangeRequiredBody,
+              ),
+              const SizedBox(height: 24),
+              TextField(
+                controller: _currentPassword,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                autofillHints: const <String>[AutofillHints.password],
+                textInputAction: TextInputAction.next,
+                onChanged: (_) => setState(() => _error = null),
+                decoration: InputDecoration(
+                  labelText: appStrings.currentPassword,
+                ),
+              ),
+              const SizedBox(height: 14),
+              TextField(
+                controller: _newPassword,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                autofillHints: const <String>[AutofillHints.newPassword],
+                textInputAction: TextInputAction.next,
+                onChanged: (_) => setState(() => _error = null),
+                decoration: InputDecoration(labelText: appStrings.adminNewPassword),
+              ),
+              const SizedBox(height: 10),
+              _PasswordStrengthIndicator(info: _strength),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _confirmation,
+                obscureText: true,
+                autocorrect: false,
+                enableSuggestions: false,
+                autofillHints: const <String>[AutofillHints.newPassword],
+                textInputAction: TextInputAction.done,
+                onChanged: (_) => setState(() => _error = null),
+                onSubmitted: (_) => _save(),
+                decoration: InputDecoration(
+                  labelText: appStrings.confirmNewPassword,
+                  errorText: mismatch ? appStrings.passwordsDoNotMatch : null,
+                ),
+              ),
+              if (_error != null) ...<Widget>[
+                const SizedBox(height: 12),
+                _InlineError(message: _error!),
+              ],
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: _canSave ? _save : null,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                ),
+                child: _controller.isSavingAccountSettings
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(appStrings.adminSetPassword),
+              ),
+              TextButton(
+                onPressed: _controller.isSavingAccountSettings
+                    ? null
+                    : _controller.logout,
+                child: Text(appStrings.signOut),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class HomeView extends StatefulWidget {
   const HomeView({super.key, required this.controller});
 
