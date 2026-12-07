@@ -1603,12 +1603,14 @@ class NeoAgentController extends ChangeNotifier {
     if (token == null || token.isEmpty) return;
 
     final wasAuthenticated = isAuthenticated;
+    final authCycle = _authCycle;
     isAuthenticating = true;
     errorMessage = null;
     authInfoMessage = null;
     notifyListeners();
     try {
       final response = await _backendClient.redeemLoginLink(backendUrl, token);
+      if (_authCycle != authCycle) return;
       if (response['requiresTwoFactor'] == true) {
         final responseUser =
             response['user'] as Map<dynamic, dynamic>? ??
@@ -1626,6 +1628,7 @@ class NeoAgentController extends ChangeNotifier {
         authMethod: 'login_link',
       );
     } catch (error) {
+      if (_authCycle != authCycle) return;
       _setAuthError(error);
       isAuthenticated = wasAuthenticated;
     } finally {
