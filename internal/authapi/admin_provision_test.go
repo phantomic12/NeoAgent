@@ -74,7 +74,7 @@ func TestAdminProvisioningLifecycle(t *testing.T) {
 		t.Fatalf("redeem login link: %v", redeemed)
 	}
 	redeemedUser, _ := redeemed["user"].(map[string]any)
-	if redeemedUser["username"] != "invited" {
+	if redeemedUser["username"] != "invited" || redeemedUser["mustChangePassword"] != true {
 		t.Fatalf("redeemed user: %v", redeemed)
 	}
 	if status, out, _ := invited.do("POST", "/api/auth/login-link", map[string]any{"token": parsed.Query().Get("login")}); status != http.StatusBadRequest || out["code"] != "INVALID_LOGIN_LINK" {

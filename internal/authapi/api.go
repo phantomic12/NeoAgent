@@ -351,6 +351,7 @@ type UserPayload struct {
 	CreatedAt              *string `json:"createdAt"`
 	LastLogin              *string `json:"lastLogin"`
 	HasPassword            bool    `json:"hasPassword"`
+	MustChangePassword     bool    `json:"mustChangePassword"`
 	HasCompletedOnboarding bool    `json:"hasCompletedOnboarding"`
 	IsAdmin                bool    `json:"isAdmin"`
 	SharesUsageData        bool    `json:"sharesUsageData"`
@@ -373,6 +374,7 @@ func (a *API) userPayload(ctx context.Context, u *accounts.User) UserPayload {
 		CreatedAt:              ptr(u.CreatedAt.Valid, u.CreatedAt.String),
 		LastLogin:              ptr(u.LastLogin.Valid, u.LastLogin.String),
 		HasPassword:            u.PasswordLoginEnabled,
+		MustChangePassword:     u.MustChangePassword,
 		HasCompletedOnboarding: u.HasCompletedOnboarding,
 		IsAdmin:                a.Users.IsAdmin(ctx, u.ID),
 		SharesUsageData:        a.Users.DataSharing(ctx, u.ID).Enabled,
