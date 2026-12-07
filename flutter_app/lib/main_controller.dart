@@ -44,6 +44,7 @@ class NeoAgentController extends ChangeNotifier {
       _handleDiagnosticLogEntry,
     );
     pendingPairCode = launchPairCode();
+    _pendingLoginToken = takeLaunchLoginToken();
   }
 
   final NeoAgentAppMode appMode;
@@ -99,6 +100,7 @@ class NeoAgentController extends ChangeNotifier {
   String? _draftHeldForUserId;
   String? _authErrorCode;
   String? _authErrorMessage;
+  String? _pendingLoginToken;
   Timer? _manualRunCooldownTimer;
   final Set<String> _backgroundRunIds = <String>{};
   // Chat runs the server moved to the background: the composer is free again,
@@ -1015,6 +1017,8 @@ class NeoAgentController extends ChangeNotifier {
       return;
     }
 
+    await _redeemPendingLoginLink();
+
     try {
       final status = await _authStatusStartingLocalBackend();
       hasUser = status['hasUser'] != false;
@@ -1039,6 +1043,7 @@ class NeoAgentController extends ChangeNotifier {
           status['user'] as Map<String, dynamic>,
         );
         isAuthenticated = true;
+        errorMessage = null;
         _syncOnboardingFromAccount();
       }
       if (isAuthenticated) {
@@ -1579,6 +1584,42 @@ class NeoAgentController extends ChangeNotifier {
       } else {
         notifyListeners();
       }
+    }
+  }
+
+  Future<void> _redeemPendingLoginLink() async {
+    final token = _pendingLoginToken;
+    _pendingLoginToken = null;
+    if (token == null || token.isEmpty) return;
+
+    isAuthenticating = true;
+    errorMessage = null;
+    authInfoMessage = null;
+    notifyListeners();
+    try {
+      final response = await _backendClient.redeemLoginLink(backendUrl, token);
+      if (response['requiresTwoFactor'] == true) {
+        final responseUser =
+            response['user'] as Map<dynamic, dynamic>? ??
+            const <dynamic, dynamic>{};
+        pendingTwoFactorUsername = responseUser['username']?.toString() ?? '';
+        isAwaitingTwoFactor = true;
+        isAuthenticated = false;
+        password = '';
+        await _persistCredentials();
+        return;
+      }
+      await _completeAuthenticatedResponse(
+        response,
+        retentionErrorMessage: appStrings.signInCompletedButNeoagentCould,
+        authMethod: 'login_link',
+      );
+    } catch (error) {
+      _setAuthError(error);
+      isAuthenticated = false;
+    } finally {
+      isAuthenticating = false;
+      notifyListeners();
     }
   }
 

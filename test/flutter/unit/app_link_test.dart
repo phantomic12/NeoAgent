@@ -38,4 +38,21 @@ void main() {
     expect(AppLink.tryParse(Uri.parse('/app/open')), isNull);
     expect(AppLink.tryParse(Uri.parse('/other/open/settings')), isNull);
   });
+
+  test('admin login links carry their token only at the app root', () {
+    expect(
+      loginTokenFromLaunchUri(
+        Uri.parse('https://agent.example.com/app/?login=abc123'),
+      ),
+      'abc123',
+    );
+    expect(loginTokenFromLaunchUri(Uri.parse('/app?login=abc123')), 'abc123');
+    expect(loginTokenFromLaunchUri(Uri.parse('/app/')), isNull);
+    expect(
+      loginTokenFromLaunchUri(Uri.parse('/app/pair?login=abc123')),
+      isNull,
+    );
+    expect(loginTokenFromLaunchUri(Uri.parse('/login?login=abc123')), isNull);
+    expect(loginTokenFromLaunchUri(null), isNull);
+  });
 }

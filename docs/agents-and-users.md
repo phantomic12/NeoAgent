@@ -65,7 +65,9 @@ Under **Advanced settings › What this agent may do**, set any tool category to
 ## 👤 User accounts
 
 - **One account per person.** Each account has its own agents, data and cloud computer.
+- **Create accounts.** **Admin › Users › Create account** adds a person directly, optionally as an admin. Leaving the password empty generates a one-time password that must be changed after the first sign-in.
 - **Sign-up keys.** Turn on **Admin › Configuration › Access › Require a sign-up key** (or set `NEOAGENT_ALLOW_SIGNUP=false`) and new accounts need a one-time key. Admins create keys one at a time or in batches under **Sign-up keys**, then copy or export them as `.txt`.
+- **Login links.** **Admin › Users › Create link** copies a single-use sign-in link for that account. It expires after 15 minutes and respects the account's 2FA.
 - **Not a hostile-tenant boundary.** Read the [isolation notes](#isolation) before giving accounts to people you do not trust.
 - **Confirm it's you.** Downloading your data, deleting your account and changing your email ask for your password, plus your 2FA or recovery code when 2FA is on. Wrong tries count against the account and back off.
 - **Export.** **Settings › Profile › Your data › Export** (`POST /api/account/export`) downloads a JSON file with your account row and every table keyed to you, conversation messages included. Password and token hashes, keys and other secrets are redacted.
@@ -81,7 +83,7 @@ Under **Advanced settings › What this agent may do**, set any tool category to
 - **Revoke.** `neoagent admin revoke <username>` takes effect on the next request.
 - **Env list is additive.** Removing a name from `NEOAGENT_ADMIN_USERS` does not revoke it; a CLI revoke stays in force.
 - **Reserved names.** A listed username with no account cannot be registered by anyone.
-- **Admin tab.** Users, Server, Providers, Models, Integrations, Messaging, Configuration, Analytics and SQL, with a search box.
+- **Admin tab.** Users, Server, Providers, Models, Integrations, Messaging, Configuration, Analytics and SQL, with a search box. Admins can create users, reset passwords, issue one-time login links, end sessions, set rate limits and model grants, or delete non-admin accounts there.
 - **No self-delete.** An admin account cannot delete itself; revoke admin first.
 - **Deleting accounts.** **Admin › Users** deletes another account (`DELETE /api/admin/users/:id`) the same way a person deletes their own. Admin accounts and your own are refused there.
 - **Older installs.** A single-account install promotes its only account. With several, run `neoagent admin grant <username>`.

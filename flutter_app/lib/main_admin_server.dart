@@ -1003,6 +1003,34 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
     }
   }
 
+  Future<void> _createUser() async {
+    final created = await showDialog<bool>(
+      context: context,
+      builder: (_) => _AdminOpsCreateUserDialog(controller: _controller),
+    );
+    if (created != true || !mounted) return;
+    setState(() {
+      _error = null;
+      _notice = null;
+    });
+    await _loadUsers();
+  }
+
+  Future<void> _createLoginLink(_AdminOpsUser user) {
+    return _runUserAction(user, () async {
+      final response = await _controller.backendClient.createAdminLoginLink(
+        _controller.backendUrl,
+        user.id,
+      );
+      final link = response['link']?.toString() ?? '';
+      if (link.isEmpty) {
+        throw StateError('The server did not return a login link.');
+      }
+      await Clipboard.setData(ClipboardData(text: link));
+      return appStrings.linkCopied;
+    });
+  }
+
   Future<void> _signOutEverywhere(_AdminOpsUser user) {
     return _confirmDelete(
       context,
@@ -1102,7 +1130,18 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
           description: _loading && _users.isEmpty
               ? appStrings.loadingAccounts
               : _summary,
-          trailing: _RefreshButton(busy: _loading, onPressed: _reload),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              FilledButton.tonalIcon(
+                onPressed: _createUser,
+                icon: const Icon(Icons.person_add_alt_1_outlined, size: 18),
+                label: Text(appStrings.authCreateAccount),
+              ),
+              const SizedBox(width: 8),
+              _RefreshButton(busy: _loading, onPressed: _reload),
+            ],
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -1130,6 +1169,9 @@ class _AdminUsersTabState extends State<_AdminUsersTab> {
                       user: user,
                       busy: _busyUserIds.contains(user.id),
                       onSignOut: () => _signOutEverywhere(user),
+                      canCreateLoginLink:
+                          user.id != _controller.user?['id'],
+                      onCreateLoginLink: () => _createLoginLink(user),
                       onResetPassword: () => _resetPassword(user),
                       onRateLimits: () => _editRateLimits(user),
                       onModels: () => _editModelGrants(user),
@@ -1157,6 +1199,8 @@ class _AdminOpsUserRow extends StatelessWidget {
     required this.user,
     required this.busy,
     required this.onSignOut,
+    required this.canCreateLoginLink,
+    required this.onCreateLoginLink,
     required this.onResetPassword,
     required this.onRateLimits,
     required this.onModels,
@@ -1166,6 +1210,8 @@ class _AdminOpsUserRow extends StatelessWidget {
   final _AdminOpsUser user;
   final bool busy;
   final VoidCallback onSignOut;
+  final bool canCreateLoginLink;
+  final VoidCallback onCreateLoginLink;
   final VoidCallback onResetPassword;
   final VoidCallback onRateLimits;
   final VoidCallback onModels;
@@ -1305,6 +1351,13 @@ class _AdminOpsUserRow extends StatelessWidget {
                 icon: Icon(Icons.logout_rounded, size: 16),
                 label: Text(appStrings.signOutEverywhere),
               ),
+              if (canCreateLoginLink)
+                TextButton.icon(
+                  style: _adminOpsActionStyle(),
+                  onPressed: busy ? null : onCreateLoginLink,
+                  icon: Icon(Icons.link_rounded, size: 16),
+                  label: Text(appStrings.createLink),
+                ),
               TextButton.icon(
                 style: _adminOpsActionStyle(),
                 onPressed: busy ? null : onResetPassword,
@@ -1810,6 +1863,291 @@ class _AdminOpsUserModelsDialogState extends State<_AdminOpsUserModelsDialog> {
   }
 }
 
+class _AdminOneTimePasswordResult extends StatelessWidget {
+  const _AdminOneTimePasswordResult({required this.password});
+
+  final String password;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(
+          appStrings.passwordCreated,
+          style: TextStyle(color: _textSecondary, height: 1.45),
+        ),
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: _bgSecondary,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: _borderLight),
+          ),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: SelectableText(
+                  password,
+                  style: _monoStyle(size: 13, color: _textPrimary),
+                ),
+              ),
+              IconButton(
+                tooltip: appStrings.copy,
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: password));
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(appStrings.sharedMessagingCopied)),
+                  );
+                },
+                icon: const Icon(Icons.copy_rounded, size: 18),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          appStrings.adminCreateUserOneTimePasswordHelp,
+          style: TextStyle(color: _textMuted, fontSize: 12.5, height: 1.4),
+        ),
+      ],
+    );
+  }
+}
+
+class _AdminOpsCreateUserDialog extends StatefulWidget {
+  const _AdminOpsCreateUserDialog({required this.controller});
+
+  final NeoAgentController controller;
+
+  @override
+  State<_AdminOpsCreateUserDialog> createState() =>
+      _AdminOpsCreateUserDialogState();
+}
+
+class _AdminOpsCreateUserDialogState extends State<_AdminOpsCreateUserDialog> {
+  final TextEditingController _username = TextEditingController();
+  final TextEditingController _displayName = TextEditingController();
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
+  final TextEditingController _confirmation = TextEditingController();
+  bool _isAdmin = false;
+  bool _obscure = true;
+  bool _saving = false;
+  String? _error;
+  String? _temporaryPassword;
+
+  NeoAgentController get _controller => widget.controller;
+
+  bool get _hasPassword => _password.text.isNotEmpty;
+
+  _PasswordStrengthInfo get _strength => _passwordStrengthInfo(
+    password: _password.text,
+    username: _username.text.trim(),
+    email: _email.text.trim(),
+  );
+
+  bool get _mismatch =>
+      _hasPassword &&
+      _confirmation.text.isNotEmpty &&
+      _confirmation.text != _password.text;
+
+  bool get _canCreate =>
+      !_saving &&
+      _username.text.trim().length >= 3 &&
+      (!_hasPassword ||
+          (_strength.acceptable && _confirmation.text == _password.text));
+
+  @override
+  void dispose() {
+    _username.dispose();
+    _displayName.dispose();
+    _email.dispose();
+    _password.dispose();
+    _confirmation.dispose();
+    super.dispose();
+  }
+
+  Future<void> _create() async {
+    if (!_canCreate) return;
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      final response = await _controller.backendClient.createAdminUser(
+        _controller.backendUrl,
+        username: _username.text.trim(),
+        displayName: _displayName.text.trim(),
+        email: _email.text.trim(),
+        isAdmin: _isAdmin,
+        password: _hasPassword ? _password.text : null,
+      );
+      if (!mounted) return;
+      final temporaryPassword = response['temporaryPassword']?.toString() ?? '';
+      if (temporaryPassword.isEmpty) {
+        Navigator.of(context).pop(true);
+        return;
+      }
+      setState(() {
+        _saving = false;
+        _temporaryPassword = temporaryPassword;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _saving = false;
+        _error = _controller._friendlyErrorMessage(error);
+      });
+    }
+  }
+
+  Widget _visibilityToggle() {
+    return IconButton(
+      tooltip: _obscure
+          ? appStrings.authShowPassword
+          : appStrings.authHidePassword,
+      onPressed: () => setState(() => _obscure = !_obscure),
+      icon: Icon(
+        _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+      ),
+    );
+  }
+
+  Widget _createdPasswordContent() {
+    return _AdminOneTimePasswordResult(password: _temporaryPassword!);
+  }
+
+  Widget _formContent() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        TextField(
+          controller: _username,
+          autofocus: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => setState(() => _error = null),
+          decoration: InputDecoration(labelText: appStrings.username),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _displayName,
+          autocorrect: false,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => setState(() => _error = null),
+          decoration: InputDecoration(
+            labelText:
+                '${appStrings.displayName} (${appStrings.onboardingStepOptional})',
+          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _email,
+          autocorrect: false,
+          enableSuggestions: false,
+          keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => setState(() => _error = null),
+          decoration: InputDecoration(
+            labelText:
+                '${appStrings.email} (${appStrings.onboardingStepOptional})',
+          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _password,
+          obscureText: _obscure,
+          autocorrect: false,
+          enableSuggestions: false,
+          autofillHints: const <String>[AutofillHints.newPassword],
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => setState(() => _error = null),
+          decoration: InputDecoration(
+            labelText:
+                '${appStrings.password} (${appStrings.onboardingStepOptional})',
+            helperText: appStrings.adminCreateUserPasswordHelp,
+            suffixIcon: _visibilityToggle(),
+          ),
+        ),
+        if (_hasPassword) ...<Widget>[
+          const SizedBox(height: 10),
+          _PasswordStrengthIndicator(info: _strength),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _confirmation,
+            obscureText: _obscure,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.done,
+            onChanged: (_) => setState(() => _error = null),
+            onSubmitted: (_) => _create(),
+            decoration: InputDecoration(
+              labelText: appStrings.confirmNewPassword,
+              errorText: _mismatch ? appStrings.passwordsDoNotMatch : null,
+              suffixIcon: _visibilityToggle(),
+            ),
+          ),
+        ],
+        const SizedBox(height: 4),
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(appStrings.admin),
+          value: _isAdmin,
+          onChanged: _saving
+              ? null
+              : (value) => setState(() => _isAdmin = value ?? false),
+        ),
+        if (_error != null) ...<Widget>[
+          const SizedBox(height: 8),
+          _InlineError(message: _error!),
+        ],
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final created = _temporaryPassword != null;
+    return AlertDialog(
+      backgroundColor: _bgCard,
+      title: Text(appStrings.authCreateAccount),
+      content: SizedBox(
+        width: 440,
+        child: created ? _createdPasswordContent() : _formContent(),
+      ),
+      actions: <Widget>[
+        if (created)
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(appStrings.close),
+          )
+        else ...<Widget>[
+          OutlinedButton(
+            onPressed: _saving ? null : () => Navigator.of(context).pop(false),
+            child: Text(appStrings.cancel),
+          ),
+          FilledButton(
+            onPressed: _canCreate ? _create : null,
+            child: _saving
+                ? const SizedBox.square(
+                    dimension: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(appStrings.create),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 /// Sets a new password for an account; the server signs it out everywhere.
 class _AdminOpsResetPasswordDialog extends StatefulWidget {
   const _AdminOpsResetPasswordDialog({
@@ -1833,6 +2171,7 @@ class _AdminOpsResetPasswordDialogState
   bool _obscure = true;
   bool _saving = false;
   String? _error;
+  String? _temporaryPassword;
 
   NeoAgentController get _controller => widget.controller;
 
@@ -1845,8 +2184,12 @@ class _AdminOpsResetPasswordDialogState
   bool get _mismatch =>
       _confirmation.text.isNotEmpty && _confirmation.text != _password.text;
 
+  bool get _hasPassword => _password.text.isNotEmpty;
+
   bool get _canSave =>
-      !_saving && _strength.acceptable && _confirmation.text == _password.text;
+      !_saving &&
+      (!_hasPassword ||
+          (_strength.acceptable && _confirmation.text == _password.text));
 
   @override
   void dispose() {
@@ -1863,13 +2206,21 @@ class _AdminOpsResetPasswordDialogState
       _error = null;
     });
     try {
-      await _controller.backendClient.resetAdminUserPassword(
+      final response = await _controller.backendClient.resetAdminUserPassword(
         _controller.backendUrl,
         widget.user.id,
-        password: _password.text,
+        password: _hasPassword ? _password.text : null,
       );
       if (!mounted) return;
+      final temporaryPassword = response['temporaryPassword']?.toString() ?? '';
+      if (temporaryPassword.isEmpty) {
       Navigator.of(context).pop(true);
+        return;
+      }
+      setState(() {
+        _saving = false;
+        _temporaryPassword = temporaryPassword;
+      });
     } catch (error) {
       if (!mounted) return;
       setState(() {
@@ -1893,77 +2244,96 @@ class _AdminOpsResetPasswordDialogState
 
   @override
   Widget build(BuildContext context) {
+    final generated = _temporaryPassword != null;
     return AlertDialog(
       backgroundColor: _bgCard,
       title: Text(appStrings.adminResetPasswordForArg1(widget.user.username)),
       content: SizedBox(
         width: 420,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Text(
-              appStrings.adminResetPasswordBodyArg1(widget.user.username),
-              style: TextStyle(color: _textSecondary, height: 1.45),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _password,
-              autofocus: true,
-              obscureText: _obscure,
-              autocorrect: false,
-              enableSuggestions: false,
-              autofillHints: const <String>[AutofillHints.newPassword],
-              textInputAction: TextInputAction.next,
-              onChanged: (_) => setState(() => _error = null),
-              onSubmitted: (_) => _confirmationFocus.requestFocus(),
-              decoration: InputDecoration(
-                labelText: appStrings.adminNewPassword,
-                suffixIcon: _visibilityToggle(),
+        child: generated
+            ? _AdminOneTimePasswordResult(password: _temporaryPassword!)
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(
+                    appStrings.adminResetPasswordBodyArg1(widget.user.username),
+                    style: TextStyle(color: _textSecondary, height: 1.45),
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: _password,
+                    autofocus: true,
+                    obscureText: _obscure,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    autofillHints: const <String>[AutofillHints.newPassword],
+                    textInputAction: TextInputAction.next,
+                    onChanged: (_) => setState(() => _error = null),
+                    onSubmitted: (_) => _hasPassword
+                        ? _confirmationFocus.requestFocus()
+                        : _save(),
+                    decoration: InputDecoration(
+                      labelText:
+                          '${appStrings.adminNewPassword} (${appStrings.onboardingStepOptional})',
+                      helperText: appStrings.adminCreateUserPasswordHelp,
+                      suffixIcon: _visibilityToggle(),
+                    ),
+                  ),
+                  if (_hasPassword) ...<Widget>[
+                    const SizedBox(height: 10),
+                    _PasswordStrengthIndicator(info: _strength),
+                    const SizedBox(height: 14),
+                    TextField(
+                      controller: _confirmation,
+                      focusNode: _confirmationFocus,
+                      obscureText: _obscure,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      textInputAction: TextInputAction.done,
+                      onChanged: (_) => setState(() => _error = null),
+                      onSubmitted: (_) => _save(),
+                      decoration: InputDecoration(
+                        labelText: appStrings.confirmNewPassword,
+                        errorText: _mismatch
+                            ? appStrings.passwordsDoNotMatch
+                            : null,
+                        suffixIcon: _visibilityToggle(),
+                      ),
+                    ),
+                  ],
+                  if (_error != null) ...<Widget>[
+                    const SizedBox(height: 12),
+                    _InlineError(message: _error!),
+                  ],
+                ],
               ),
-            ),
-            const SizedBox(height: 10),
-            _PasswordStrengthIndicator(info: _strength),
-            const SizedBox(height: 14),
-            TextField(
-              controller: _confirmation,
-              focusNode: _confirmationFocus,
-              obscureText: _obscure,
-              autocorrect: false,
-              enableSuggestions: false,
-              textInputAction: TextInputAction.done,
-              onChanged: (_) => setState(() => _error = null),
-              onSubmitted: (_) => _save(),
-              decoration: InputDecoration(
-                labelText: appStrings.confirmNewPassword,
-                errorText: _mismatch ? appStrings.passwordsDoNotMatch : null,
-                suffixIcon: _visibilityToggle(),
-              ),
-            ),
-            if (_error != null) ...<Widget>[
-              const SizedBox(height: 12),
-              _InlineError(message: _error!),
-            ],
-          ],
-        ),
       ),
       actions: <Widget>[
-        OutlinedButton(
-          onPressed: _saving ? null : () => Navigator.of(context).pop(false),
-          child: Text(appStrings.cancel),
-        ),
-        FilledButton(
-          onPressed: _canSave ? _save : null,
-          child: _saving
-              ? const SizedBox.square(
-                  dimension: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(appStrings.adminSetPassword),
-        ),
+        if (generated)
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(appStrings.close),
+          )
+        else ...<Widget>[
+          OutlinedButton(
+            onPressed: _saving ? null : () => Navigator.of(context).pop(false),
+            child: Text(appStrings.cancel),
+          ),
+          FilledButton(
+            onPressed: _canSave ? _save : null,
+            child: _saving
+                ? const SizedBox.square(
+                    dimension: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(appStrings.adminSetPassword),
+          ),
+        ],
       ],
     );
   }
+
 }
 
 class _AdminOpsDeleteUserDialog extends StatefulWidget {

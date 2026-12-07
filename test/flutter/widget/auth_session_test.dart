@@ -86,6 +86,23 @@ void main() {
     expect(pair.$3, contains('Android app'));
   });
 
+  test('an admin login link is redeemed as a single-use token', () async {
+    final http = ScriptedHttpClient(
+      (method, uri, body) => jsonResponse(200, <String, dynamic>{
+        'success': true,
+        'user': <String, dynamic>{'id': 2, 'username': 'invited'},
+      }),
+    );
+    final response = await BackendClient(httpClient: http)
+        .redeemLoginLink('https://example.com/neo', 'token-abc');
+
+    expect(response['user']['username'], 'invited');
+    final redeem = http.requests.single;
+    expect(redeem.$1, 'POST');
+    expect(redeem.$2.toString(), 'https://example.com/neo/api/auth/login-link');
+    expect(redeem.$3, contains('token-abc'));
+  });
+
   testWidgets('registration shows every field problem at once', (tester) async {
     final http = ScriptedHttpClient(
       (method, uri, body) => jsonResponse(200, <String, dynamic>{}),

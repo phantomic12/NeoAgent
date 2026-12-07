@@ -21636,6 +21636,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.'**
   String get adminEmailNeoRouterMailboxHint;
+
+  /// No description provided for @adminCreateUserPasswordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty generates a one-time password.'**
+  String get adminCreateUserPasswordHelp;
+
+  /// No description provided for @adminCreateUserOneTimePasswordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The person must change this one-time password after signing in.'**
+  String get adminCreateUserOneTimePasswordHelp;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
