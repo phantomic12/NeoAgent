@@ -132,6 +132,7 @@ class NeoAgentController extends ChangeNotifier {
   static const Duration _manualRunCooldownDuration = Duration(seconds: 10);
   static const int _chatHistoryPageSize = 20;
   int _authCycle = 0;
+  int _authIntentRevision = 0;
 
   /// The challenge whose status check is in flight; a held check for an old
   /// code must not block the new one.
@@ -1399,6 +1400,7 @@ class NeoAgentController extends ChangeNotifier {
   /// Forgets the saved server and its session and returns to server setup.
   Future<void> changeBackend() async {
     _authCycle += 1;
+    _authIntentRevision += 1;
     _clearAuthenticatedState();
     _backendClient.clearSessionCookie();
     backendUrl = '';
@@ -1603,14 +1605,14 @@ class NeoAgentController extends ChangeNotifier {
     if (token == null || token.isEmpty) return;
 
     final wasAuthenticated = isAuthenticated;
-    final authCycle = _authCycle;
+    final authIntentRevision = _authIntentRevision;
     isAuthenticating = true;
     errorMessage = null;
     authInfoMessage = null;
     notifyListeners();
     try {
       final response = await _backendClient.redeemLoginLink(backendUrl, token);
-      if (_authCycle != authCycle) return;
+      if (_authIntentRevision != authIntentRevision) return;
       if (response['requiresTwoFactor'] == true) {
         final responseUser =
             response['user'] as Map<dynamic, dynamic>? ??
@@ -1628,9 +1630,9 @@ class NeoAgentController extends ChangeNotifier {
         authMethod: 'login_link',
       );
     } catch (error) {
-      if (_authCycle != authCycle) return;
+      if (_authIntentRevision != authIntentRevision) return;
       _setAuthError(error);
-      isAuthenticated = wasAuthenticated;
+      isAuthenticated = wasAuthenticated && isAuthenticated;
     } finally {
       isAuthenticating = false;
       notifyListeners();
@@ -2089,6 +2091,7 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> logout() async {
     TechnicalErrorDetails.clear();
+    _authIntentRevision += 1;
     final logoutFuture = _backendClient.logout(backendUrl);
     _authCycle += 1;
     _clearAuthenticatedState();
