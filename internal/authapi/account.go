@@ -133,7 +133,7 @@ func (a *API) accountPassword(w http.ResponseWriter, r *http.Request) {
 		httpx.Error(w, 404, "User not found")
 		return
 	}
-	if user.PasswordLoginEnabled {
+	if user.PasswordLoginEnabled && !user.MustChangePassword {
 		if err := a.TwoFactor.VerifyCurrentPassword(ctx, uid, current); err != nil {
 			a.fail(w, err)
 			return

@@ -98,6 +98,11 @@ func TestAdminProvisioningLifecycle(t *testing.T) {
 	if redeemedUser["username"] != "invited" || redeemedUser["mustChangePassword"] != true {
 		t.Fatalf("redeemed user: %v", redeemed)
 	}
+	changed := invited.mustOK("PUT", "/api/account/password", map[string]any{"currentPassword": "", "newPassword": "An0ther&Strong-pass"})
+	changedUser, _ := changed["user"].(map[string]any)
+	if changedUser["mustChangePassword"] != false {
+		t.Fatalf("link-only invitee cannot finish the required password change: %v", changed)
+	}
 	if status, out, _ := invited.do("POST", "/api/auth/login-link", map[string]any{"token": parsed.Query().Get("login")}); status != http.StatusBadRequest || out["code"] != "INVALID_LOGIN_LINK" {
 		t.Fatalf("second redemption must fail: %d %v", status, out)
 	}

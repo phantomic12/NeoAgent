@@ -1325,7 +1325,6 @@ class ForcedPasswordChangeView extends StatefulWidget {
 }
 
 class _ForcedPasswordChangeViewState extends State<ForcedPasswordChangeView> {
-  final TextEditingController _currentPassword = TextEditingController();
   final TextEditingController _newPassword = TextEditingController();
   final TextEditingController _confirmation = TextEditingController();
   String? _error;
@@ -1340,13 +1339,11 @@ class _ForcedPasswordChangeViewState extends State<ForcedPasswordChangeView> {
 
   bool get _canSave =>
       !_controller.isSavingAccountSettings &&
-      _currentPassword.text.isNotEmpty &&
       _strength.acceptable &&
       _confirmation.text == _newPassword.text;
 
   @override
   void dispose() {
-    _currentPassword.dispose();
     _newPassword.dispose();
     _confirmation.dispose();
     super.dispose();
@@ -1356,7 +1353,7 @@ class _ForcedPasswordChangeViewState extends State<ForcedPasswordChangeView> {
     if (!_canSave) return;
     setState(() => _error = null);
     final saved = await _controller.updateAccountPassword(
-      currentPassword: _currentPassword.text,
+      currentPassword: '',
       newPassword: _newPassword.text,
     );
     if (!saved && mounted) {
@@ -1391,19 +1388,6 @@ class _ForcedPasswordChangeViewState extends State<ForcedPasswordChangeView> {
                 subtitle: appStrings.passwordChangeRequiredBody,
               ),
               const SizedBox(height: 24),
-              TextField(
-                controller: _currentPassword,
-                obscureText: true,
-                autocorrect: false,
-                enableSuggestions: false,
-                autofillHints: const <String>[AutofillHints.password],
-                textInputAction: TextInputAction.next,
-                onChanged: (_) => setState(() => _error = null),
-                decoration: InputDecoration(
-                  labelText: appStrings.currentPassword,
-                ),
-              ),
-              const SizedBox(height: 14),
               TextField(
                 controller: _newPassword,
                 obscureText: true,
