@@ -40,13 +40,14 @@ func (a *API) accountPayloadWith(w http.ResponseWriter, r *http.Request, extra m
 	if user != nil {
 		userOut = map[string]any{
 			"id": user.ID, "username": user.Username,
-			"display_name":      ptr(user.DisplayName.Valid, user.DisplayName.String),
-			"email":             ptr(user.Email.Valid, user.Email.String),
-			"email_verified_at": ptr(user.EmailVerifiedAt.Valid, user.EmailVerifiedAt.String),
-			"created_at":        ptr(user.CreatedAt.Valid, user.CreatedAt.String),
-			"last_login":        ptr(user.LastLogin.Valid, user.LastLogin.String),
-			"hasPassword":       user.PasswordLoginEnabled,
-			"isAdmin":           a.Users.IsAdmin(ctx, user.ID),
+			"display_name":       ptr(user.DisplayName.Valid, user.DisplayName.String),
+			"email":              ptr(user.Email.Valid, user.Email.String),
+			"email_verified_at":  ptr(user.EmailVerifiedAt.Valid, user.EmailVerifiedAt.String),
+			"created_at":         ptr(user.CreatedAt.Valid, user.CreatedAt.String),
+			"last_login":         ptr(user.LastLogin.Valid, user.LastLogin.String),
+			"hasPassword":        user.PasswordLoginEnabled,
+			"mustChangePassword": user.MustChangePassword,
+			"isAdmin":            a.Users.IsAdmin(ctx, user.ID),
 		}
 	}
 	twoFactor, err := a.TwoFactor.Status(ctx, uid)
