@@ -1602,6 +1602,7 @@ class NeoAgentController extends ChangeNotifier {
     _pendingLoginToken = null;
     if (token == null || token.isEmpty) return;
 
+    final wasAuthenticated = isAuthenticated;
     isAuthenticating = true;
     errorMessage = null;
     authInfoMessage = null;
@@ -1626,7 +1627,7 @@ class NeoAgentController extends ChangeNotifier {
       );
     } catch (error) {
       _setAuthError(error);
-      isAuthenticated = false;
+      isAuthenticated = wasAuthenticated;
     } finally {
       isAuthenticating = false;
       notifyListeners();
