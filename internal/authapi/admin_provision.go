@@ -63,6 +63,7 @@ func (a *API) adminProvisioner() *account.AdminProvisioner {
 		Directory:     agentDir{a.Users},
 		Revoker:       agentRevoker{a.Records},
 		RequireEmail:  false,
+		PublicURL:     a.Cfg.PublicURL,
 		LoginLinkPath: "/app/",
 		HashPassword: func(password string) (string, error) {
 			return passhash.Hash(password, accounts.PasswordCost)
@@ -106,9 +107,9 @@ func (a *API) adminProvisioner() *account.AdminProvisioner {
 				emailVal = in.Email
 			}
 			res, err := tx.ExecContext(ctx,
-				`INSERT INTO users (username, display_name, email, password, password_login_enabled, is_admin, must_change_password)
-				 VALUES (?, ?, ?, ?, 1, ?, ?)`,
-				in.Username, in.DisplayName, emailVal, hash, isAdminInt, mustFlag)
+				`INSERT INTO users (username, display_name, email, email_verified_at, password, password_login_enabled, is_admin, must_change_password)
+				 VALUES (?, ?, ?, CASE WHEN ? IS NULL THEN NULL ELSE datetime('now') END, ?, 1, ?, ?)`,
+				in.Username, in.DisplayName, emailVal, emailVal, hash, isAdminInt, mustFlag)
 			if err != nil {
 				return account.Account{}, nil, fmt.Errorf("authapi: insert user: %w", err)
 			}

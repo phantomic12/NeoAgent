@@ -11,7 +11,7 @@ import (
 )
 
 func TestAdminProvisioningLifecycle(t *testing.T) {
-	s := newStack(t, nil)
+	s := newStack(t, map[string]string{"PUBLIC_URL": "https://agent.example.com", "SECURE_COOKIES": "false"})
 
 	mux := http.NewServeMux()
 	s.auth.Routes(mux)
@@ -45,6 +45,10 @@ func TestAdminProvisioningLifecycle(t *testing.T) {
 	if created["mustChangePassword"] != true || created["temporaryPassword"] == "" {
 		t.Fatalf("generated password metadata: %v", created)
 	}
+	var emailVerified any
+	if err := s.db.W.QueryRow(`SELECT email_verified_at FROM users WHERE username = 'invited'`).Scan(&emailVerified); err != nil || emailVerified == nil {
+		t.Fatalf("admin-created email must be sign-in ready: %v %v", emailVerified, err)
+	}
 	user, ok := created["user"].(map[string]any)
 	if !ok || user["username"] != "invited" {
 		t.Fatalf("created user payload: %v", created)
@@ -60,7 +64,7 @@ func TestAdminProvisioningLifecycle(t *testing.T) {
 	}
 	link, _ := linkBody["link"].(string)
 	parsed, err := url.Parse(link)
-	if err != nil || parsed.Path != "/app/" || parsed.Query().Get("login") == "" {
+	if err != nil || parsed.Scheme+"://"+parsed.Host != "https://agent.example.com" || parsed.Path != "/app/" || parsed.Query().Get("login") == "" {
 		t.Fatalf("login link: %q", link)
 	}
 
