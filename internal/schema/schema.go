@@ -86,6 +86,147 @@ func Steps() []dbx.Step {
 			_, err := tx.ExecContext(ctx, account.LoginTokensSchema)
 			return err
 		},
+		// 8: the tools of an MCP server the user switched off; agents never
+		// see them.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE mcp_servers ADD COLUMN disabled_tools TEXT NOT NULL DEFAULT '[]'`)
+			return err
+		},
+		// 9: packages installed from the Skills & Plugins hub: where each came
+		// from, what it installed, the scan it passed and a held update.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE hub_packages (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT,
+				slug TEXT NOT NULL,
+				kind TEXT NOT NULL CHECK(kind IN ('plugin', 'skills')),
+				name TEXT NOT NULL,
+				description TEXT NOT NULL DEFAULT '',
+				source TEXT NOT NULL DEFAULT '',
+				registry_id TEXT NOT NULL DEFAULT '',
+				tier TEXT NOT NULL DEFAULT 'community',
+				revision TEXT NOT NULL DEFAULT '',
+				latest_revision TEXT NOT NULL DEFAULT '',
+				skills_json TEXT NOT NULL DEFAULT '[]',
+				mcp_json TEXT NOT NULL DEFAULT '[]',
+				settings_surface TEXT NOT NULL DEFAULT '',
+				settings_json TEXT NOT NULL DEFAULT '{}',
+				scan_json TEXT NOT NULL DEFAULT '{}',
+				held_json TEXT NOT NULL DEFAULT '',
+				enabled INTEGER NOT NULL DEFAULT 1,
+				auto_update INTEGER NOT NULL DEFAULT 0,
+				checked_at TEXT,
+				installed_at TEXT NOT NULL DEFAULT (datetime('now')),
+				updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+				UNIQUE(user_id, slug)
+			)`)
+			return err
+		},
+		// 10: the run that started a run (a sub-agent's parent, or the run
+		// that delegated to another agent), for the live run tree.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE agent_runs ADD COLUMN parent_run_id TEXT;
+			CREATE INDEX idx_agent_runs_parent ON agent_runs(parent_run_id) WHERE parent_run_id IS NOT NULL`)
+			return err
+		},
+		// 11: Agent2Agent: the key remote agents use to reach one of the
+		// account's agents, and the remote agents the account connected.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE a2a_access (
+				user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT NOT NULL REFERENCES agents(id) ON DELETE CASCADE,
+				key_hash TEXT NOT NULL UNIQUE,
+				key_hint TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now')),
+				last_used_at TEXT
+			);
+			CREATE TABLE a2a_agents (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				name TEXT NOT NULL,
+				card_url TEXT NOT NULL,
+				card_json TEXT NOT NULL,
+				api_key TEXT,
+				enabled INTEGER NOT NULL DEFAULT 1,
+				created_at TEXT DEFAULT (datetime('now')),
+				UNIQUE(user_id, card_url)
+			)`)
+			return err
+		},
+		// 12: group rooms: several of the account's agents in one chat,
+		// taking turns by @mention.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE rooms (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				title TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now')),
+				updated_at TEXT DEFAULT (datetime('now'))
+			);
+			CREATE INDEX idx_rooms_user ON rooms(user_id, updated_at);
+			CREATE TABLE room_members (
+				room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+				agent_id TEXT NOT NULL REFERENCES agents(id) ON DELETE CASCADE,
+				position INTEGER NOT NULL DEFAULT 0,
+				PRIMARY KEY (room_id, agent_id)
+			);
+			CREATE TABLE room_messages (
+				id INTEGER PRIMARY KEY AUTOINCREMENT,
+				room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+				agent_id TEXT,
+				run_id TEXT,
+				content TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now'))
+			);
+			CREATE INDEX idx_room_messages_room ON room_messages(room_id, id)`)
+			return err
+		},
+		// 13: approvals per agent. The account-wide tool_security_mode becomes
+		// each agent's approval_mode (default → manual, allow_all → off,
+		// always_ask → manual with every allowed category asking again), allow
+		// and deny rules narrow a tool to a command or path, and the approval
+		// log says whether the owner or the fast model answered.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE approval_rules (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT REFERENCES agents(id) ON DELETE CASCADE,
+				effect TEXT NOT NULL CHECK(effect IN ('allow', 'deny')),
+				tool_name TEXT NOT NULL,
+				pattern TEXT NOT NULL DEFAULT '',
+				created_at TEXT DEFAULT (datetime('now'))
+			);
+			CREATE INDEX idx_approval_rules_tool ON approval_rules(user_id, tool_name);
+			ALTER TABLE tool_approval_log ADD COLUMN decided_by TEXT NOT NULL DEFAULT 'owner';
+			UPDATE tool_policies SET policy = 'require_approval', updated_at = datetime('now')
+				WHERE policy IN ('allow', 'allow_always') AND user_id IN (SELECT user_id FROM user_settings WHERE key = 'tool_security_mode' AND value IN ('always_ask', '"always_ask"'));
+			INSERT INTO agent_settings (user_id, agent_id, key, value)
+				SELECT a.user_id, a.id, 'approval_mode', CASE WHEN s.value IN ('allow_all', '"allow_all"') THEN '"off"' ELSE '"manual"' END
+				FROM agents a JOIN user_settings s ON s.user_id = a.user_id AND s.key = 'tool_security_mode'
+				WHERE true
+				ON CONFLICT(user_id, agent_id, key) DO NOTHING;
+			DELETE FROM user_settings WHERE key = 'tool_security_mode'`)
+			return err
+		},
+		// 14: website logins kept in NeoAgent itself, sealed, one HTTPS origin
+		// each; the credential audit names which one a fill used.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE saved_logins (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				label TEXT NOT NULL,
+				origin TEXT NOT NULL,
+				username_encrypted TEXT NOT NULL,
+				password_encrypted TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now')),
+				updated_at TEXT DEFAULT (datetime('now')),
+				last_used_at TEXT
+			);
+			CREATE INDEX idx_saved_logins_user ON saved_logins(user_id, origin);
+			ALTER TABLE credential_usage_audit ADD COLUMN saved_login_id TEXT REFERENCES saved_logins(id) ON DELETE SET NULL`)
+			return err
+		},
 	)
 }
 

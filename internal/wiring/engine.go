@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/NeoLabs-Systems/neoagent/internal/a2a"
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
 	"github.com/NeoLabs-Systems/neoagent/internal/mobilesync"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
@@ -29,6 +30,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
+	"github.com/NeoLabs-Systems/neoagent/internal/hub"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
@@ -1068,6 +1070,7 @@ type engineWiring struct {
 	integrations *integrations.Manager
 	mcp          *mcpserver.Manager
 	skills       *skills.Runner
+	hub          *hub.Service
 	timeline     *timeline.Service
 	artifacts    *artifacts.Store
 	tasks        *tasks.Runtime
@@ -1086,6 +1089,7 @@ type engineWiring struct {
 	gitProxy     *gitproxy.Proxy
 	credentials  *credentials.Broker
 	embedder     memoryEmbeddingAdapter
+	a2a          *a2a.Store
 }
 
 // roomEmitter adds room events to the deferred socket emitter.
@@ -1107,9 +1111,10 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	if err != nil {
 		panic(fmt.Sprintf("tool registry: %v", err))
 	}
-	policies := &security.Policies{DB: w.d.DB, Catalog: security.NewCatalog(registry)}
+	policies := &security.Policies{DB: w.d.DB, Catalog: security.NewCatalog(registry), ModeOverride: os.Getenv("NEOAGENT_TOOL_SECURITY_MODE")}
 	approvals := security.NewGate(w.d.DB, w.emitter, policies, w.d.Log)
 	guard := &security.Guard{DB: w.d.DB, Policies: policies, Approvals: approvals, Registry: registry, Log: w.d.Log,
+		Reviewer:     smartReviewer{w.systemOne},
 		HostTerminal: registryEnvironment{db: w.d.DB}.HostTerminal,
 		WorkspaceBusy: func(runID string) bool {
 			e := w.link.get()
@@ -1142,11 +1147,11 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	transcribe := newTranscribe(w.d.DB, w.agents, w.voiceDir)
 	backend := buildToolBackend(toolSources{
 		DB: w.d.DB, Engine: handlerEngine{link: w.link, db: w.d.DB}, Tools: registry, Computer: a.computer.Manager, Android: w.android,
-		Memory: w.memory, Messaging: w.messaging, Tasks: w.tasks, Skills: w.skills, MCP: w.mcp, Integrations: w.integrations,
+		Memory: w.memory, Messaging: w.messaging, Tasks: w.tasks, Skills: w.skills, Hub: w.hub, MCP: w.mcp, Integrations: w.integrations,
 		Workspaces: w.workspaces, Artifacts: w.artifacts, Router: w.router, SocialVideo: w.socialVideo, SocialReach: w.socialReach,
 		SystemOne: w.systemOne, Version: w.d.Version, Getenv: os.Getenv, Transcribe: transcribe, AnalyzeImage: w.link.analyzeImage,
 		Credentials: w.credentials, Settings: w.settings, SettingsModels: assistantModels{w.catalog}, Behavior: behaviorDelivery{w.behavior}, Calls: w.calls,
-		GitProxy: w.gitProxy, Health: &mobilesync.Health{DB: w.d.DB},
+		GitProxy: w.gitProxy, Health: &mobilesync.Health{DB: w.d.DB}, RemoteAgents: toolRemoteAgents{w.a2a},
 		Emit:          func(userID int64, event string, payload any) { w.emitter.EmitToUser(userID, event, payload) },
 		PublicBaseURL: func() string { return publicBaseURL(w.d) },
 		Embed: func(ctx context.Context, text string) ([]float32, error) {
@@ -1222,6 +1227,10 @@ func (r registryEnvironment) WebSharingEnabled(userID int64) bool {
 		return false
 	}
 	return value == "true" || value == "1"
+}
+
+func (r registryEnvironment) RemoteAgentsConnected(userID int64) bool {
+	return (&a2a.Store{DB: r.db}).HasRemotes(context.Background(), userID)
 }
 
 // startEngine closes the runs a previous process left behind, starts Teach

@@ -53,5 +53,26 @@ AppLink? takeLaunchAppLink() {
 /// link opened in a browser instead of the app), if any.
 String? launchPairCode() => pairCodeFromLaunchUri(launchLocation());
 
+/// The login token a web address carries, or null for anything that is not
+/// the app root. Keeping this pure lets the launch parser be tested on every
+/// platform.
+String? loginTokenFromLaunchUri(Uri? uri) {
+  if (uri == null) return null;
+  final segments = uri.pathSegments
+      .where((segment) => segment.isNotEmpty)
+      .toList(growable: false);
+  if (segments.length != 1 || segments.single != 'app') return null;
+  final token = (uri.queryParameters['login'] ?? '').trim();
+  return token.isEmpty ? null : token;
+}
+
+/// The single-use login token of an admin-created sign-in link, if the web
+/// app was opened at one. Taking it removes the token from the address bar.
+String? takeLaunchLoginToken() {
+  final token = loginTokenFromLaunchUri(launchLocation());
+  if (token != null) resetLaunchLocation();
+  return token;
+}
+
 /// Leaves a launch address such as the pairing page for the app's root.
 void leaveLaunchLocation() => resetLaunchLocation();

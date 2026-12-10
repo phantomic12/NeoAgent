@@ -44,6 +44,7 @@ class NeoAgentController extends ChangeNotifier {
       _handleDiagnosticLogEntry,
     );
     pendingPairCode = launchPairCode();
+    _pendingLoginToken = takeLaunchLoginToken();
   }
 
   final NeoAgentAppMode appMode;
@@ -56,6 +57,18 @@ class NeoAgentController extends ChangeNotifier {
   void finishPairLanding() {
     pendingPairCode = null;
     leaveLaunchLocation();
+    notifyListeners();
+  }
+
+  /// The admin-issued login token waiting for the visitor's confirmation.
+  String? get pendingLoginToken => _pendingLoginToken;
+
+  /// Redeems the confirmed login link.
+  Future<void> redeemPendingLoginLink() => _redeemPendingLoginLink();
+
+  /// Leaves the login link unused and returns to the current sign-in state.
+  void cancelPendingLoginLink() {
+    _pendingLoginToken = null;
     notifyListeners();
   }
 
@@ -99,6 +112,7 @@ class NeoAgentController extends ChangeNotifier {
   String? _draftHeldForUserId;
   String? _authErrorCode;
   String? _authErrorMessage;
+  String? _pendingLoginToken;
   Timer? _manualRunCooldownTimer;
   final Set<String> _backgroundRunIds = <String>{};
   // Chat runs the server moved to the background: the composer is free again,
@@ -118,6 +132,7 @@ class NeoAgentController extends ChangeNotifier {
   static const Duration _manualRunCooldownDuration = Duration(seconds: 10);
   static const int _chatHistoryPageSize = 20;
   int _authCycle = 0;
+  int _authIntentRevision = 0;
 
   /// The challenge whose status check is in flight; a held check for an old
   /// code must not block the new one.
@@ -141,6 +156,13 @@ class NeoAgentController extends ChangeNotifier {
   /// Set when a run failed because no AI model is set up. The chat shows a
   /// setup card instead of the raw error until a usable model appears.
   bool aiModelsUnavailable = false;
+
+  /// Set when an admin's chat failed for want of a model and NeoAgent took
+  /// them to Admin › Providers; that page leads back to chat once one works.
+  bool adminReturnToChat = false;
+
+  /// The admin tab to open next. The admin page takes it once.
+  String? _pendingAdminTab;
   bool isAuthenticated = false;
   bool isAuthenticating = false;
   String? pendingProviderRegistrationState;
@@ -261,6 +283,11 @@ class NeoAgentController extends ChangeNotifier {
   /// The account's "agent_creation" tool policy: whether agents may set up new
   /// agents ('deny', 'require_approval' or 'allow').
   String agentCreationPolicy = 'require_approval';
+
+  /// The selected agent's approval mode ('manual', 'smart' or 'off') and
+  /// whether it has a fast model to run smart mode with.
+  String approvalMode = 'manual';
+  bool smartApprovalAvailable = false;
   String? selectedAgentId;
   List<ModelMeta> supportedModels = const <ModelMeta>[];
 
@@ -276,6 +303,11 @@ class NeoAgentController extends ChangeNotifier {
   /// themselves without the whole app polling.
   final ValueNotifier<({int seq, String runId})> runActivity =
       ValueNotifier<({int seq, String runId})>((seq: 0, runId: ''));
+  final _RunTreeStore _runTree = _RunTreeStore();
+
+  /// The runs [runId] started: sub-agents and delegations, oldest first.
+  List<RunTreeNode> runChildren(String runId) =>
+      _runTree.childrenOf(runId, recentRuns);
   TokenUsageSnapshot? tokenUsage;
   List<LogEntry> logs = const <LogEntry>[];
   Map<String, MessagingPlatformStatus> messagingStatuses =
@@ -314,6 +346,9 @@ class NeoAgentController extends ChangeNotifier {
   final List<BlockedSenderNotice> _blockedSenderQueue = <BlockedSenderNotice>[];
   final Set<String> _ignoredChats = <String>{};
   List<SkillItem> skills = const <SkillItem>[];
+
+  /// Skill packs and plugins installed through the hub.
+  List<HubPackage> hubPackages = const <HubPackage>[];
   List<OfficialIntegrationItem> officialIntegrations =
       const <OfficialIntegrationItem>[];
   MemoryOverview memoryOverview = const MemoryOverview();
@@ -322,6 +357,23 @@ class NeoAgentController extends ChangeNotifier {
   List<ConversationItem> memoryConversations = const <ConversationItem>[];
   List<TaskItem> taskItems = const <TaskItem>[];
   List<McpServerItem> mcpServers = const <McpServerItem>[];
+
+  /// Agent2Agent: who may reach this account's agent, and the remote agents
+  /// it connected.
+  A2AOverview a2a = A2AOverview.empty;
+
+  /// Group rooms; while one is open the chat shows it instead of the
+  /// selected agent's chat.
+  List<RoomItem> rooms = const <RoomItem>[];
+  String? activeRoomId;
+  List<ChatEntry> _roomMessages = const <ChatEntry>[];
+  bool _roomHasMore = false;
+
+  /// The member replying in the open room ('' when nobody).
+  String roomSpeakerId = '';
+
+  /// True while a room's first page loads.
+  bool isLoadingRoom = false;
   Map<String, dynamic> _computerRuntime = const <String, dynamic>{
     'state': 'stopped',
   };
@@ -482,7 +534,12 @@ class NeoAgentController extends ChangeNotifier {
   bool isMessagingPlatformBusy(String platform, String action) =>
       _busyMessagingPlatformKeys.contains('$platform:$action');
 
-  String get chatComposerHint => hasLiveRun
+  RoomItem? get activeRoom =>
+      rooms.where((room) => room.id == activeRoomId).firstOrNull;
+
+  String get chatComposerHint => activeRoom != null
+      ? appStrings.roomComposerHint
+      : hasLiveRun
       ? appStrings.sendASteeringUpdateOrNextUp
       : appStrings.askAQuestionOrStartA;
 
@@ -532,9 +589,16 @@ class NeoAgentController extends ChangeNotifier {
       .where((run) => run.isActive && run.ranInBackground)
       .toList(growable: false);
 
-  bool get isAgentWorking => hasLiveRun || backgroundTasks.isNotEmpty;
+  bool get isAgentWorking =>
+      hasLiveRun || backgroundTasks.isNotEmpty || roomSpeakerId.isNotEmpty;
 
   String get chatStatusLabel {
+    if (activeRoom case final room?) {
+      final speaker = room.member(roomSpeakerId);
+      return speaker == null
+          ? room.members.map((member) => '@${member.handle}').join('  ')
+          : appStrings.roomReplying(speaker.name);
+    }
     final backgroundCount = backgroundTasks.length;
     final background = backgroundCount > 0
         ? appStrings.backgroundTaskCount(backgroundCount)
@@ -815,7 +879,13 @@ class NeoAgentController extends ChangeNotifier {
     );
   }
 
+  bool get chatHasOlderMessages =>
+      activeRoomId != null ? _roomHasMore : chatHistoryHasMore;
+
   Future<bool> loadOlderChatHistory() async {
+    if (activeRoomId != null) {
+      return _loadRoomMessages(older: true);
+    }
     if (!isAuthenticated ||
         isLoadingOlderChatHistory ||
         !chatHistoryHasMore ||
@@ -1039,6 +1109,7 @@ class NeoAgentController extends ChangeNotifier {
           status['user'] as Map<String, dynamic>,
         );
         isAuthenticated = true;
+        errorMessage = null;
         _syncOnboardingFromAccount();
       }
       if (isAuthenticated) {
@@ -1384,6 +1455,7 @@ class NeoAgentController extends ChangeNotifier {
   /// Forgets the saved server and its session and returns to server setup.
   Future<void> changeBackend() async {
     _authCycle += 1;
+    _authIntentRevision += 1;
     _clearAuthenticatedState();
     _backendClient.clearSessionCookie();
     backendUrl = '';
@@ -1582,6 +1654,46 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  Future<void> _redeemPendingLoginLink() async {
+    final token = _pendingLoginToken;
+    _pendingLoginToken = null;
+    if (token == null || token.isEmpty) return;
+
+    final wasAuthenticated = isAuthenticated;
+    final authIntentRevision = _authIntentRevision;
+    isAuthenticating = true;
+    errorMessage = null;
+    authInfoMessage = null;
+    notifyListeners();
+    try {
+      final response = await _backendClient.redeemLoginLink(backendUrl, token);
+      if (_authIntentRevision != authIntentRevision) return;
+      if (response['requiresTwoFactor'] == true) {
+        final responseUser =
+            response['user'] as Map<dynamic, dynamic>? ??
+            const <dynamic, dynamic>{};
+        pendingTwoFactorUsername = responseUser['username']?.toString() ?? '';
+        isAwaitingTwoFactor = true;
+        isAuthenticated = false;
+        password = '';
+        await _persistCredentials();
+        return;
+      }
+      await _completeAuthenticatedResponse(
+        response,
+        retentionErrorMessage: appStrings.signInCompletedButNeoagentCould,
+        authMethod: 'login_link',
+      );
+    } catch (error) {
+      if (_authIntentRevision != authIntentRevision) return;
+      _setAuthError(error);
+      isAuthenticated = wasAuthenticated && isAuthenticated;
+    } finally {
+      isAuthenticating = false;
+      notifyListeners();
+    }
+  }
+
   /// Signs this device in with a pairing code a signed-in screen showed
   /// (Settings › Sign-in & security › Pair a phone), switching to the code's
   /// server first where this build may.
@@ -1741,6 +1853,7 @@ class NeoAgentController extends ChangeNotifier {
     _syncOnboardingFromAccount();
 
     _clearQrLoginChallenge();
+    _disconnectSocket();
     await _persistCredentials();
     await refresh();
     if (!isAuthenticated && retentionErrorMessage != null) {
@@ -2033,6 +2146,7 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> logout() async {
     TechnicalErrorDetails.clear();
+    _authIntentRevision += 1;
     final logoutFuture = _backendClient.logout(backendUrl);
     _authCycle += 1;
     _clearAuthenticatedState();
@@ -2049,13 +2163,15 @@ class NeoAgentController extends ChangeNotifier {
 
   /// The onboarding page to reopen on, so a reload or restart resumes where
   /// the person left off instead of replaying the intro.
-  int get onboardingResumeStep => _prefs?.getInt(_onboardingStepPrefsKey) ?? 0;
+  /// Stored by page name; null before the first page was left.
+  String? get onboardingResumePage =>
+      _prefs?.getString(_onboardingStepPrefsKey);
 
   /// Per account, so a second person signing in on this device starts fresh.
-  String get _onboardingStepPrefsKey => 'onboarding.page.${user?['id'] ?? ''}';
+  String get _onboardingStepPrefsKey => 'onboarding.step.${user?['id'] ?? ''}';
 
-  void rememberOnboardingStep(int step) {
-    unawaited(_prefs?.setInt(_onboardingStepPrefsKey, step));
+  void rememberOnboardingPage(String page) {
+    unawaited(_prefs?.setString(_onboardingStepPrefsKey, page));
   }
 
   /// Marks onboarding complete on the server. Onboarding stays on screen until
@@ -2126,6 +2242,8 @@ class NeoAgentController extends ChangeNotifier {
     _onboardingCompletedLocally = false;
     onboardingCompletionError = null;
     aiModelsUnavailable = false;
+    adminReturnToChat = false;
+    _pendingAdminTab = null;
     _busyMessagingPlatformKeys.clear();
     _busyComputerDeviceIds.clear();
     computerDevices = const <ComputerDeviceEntry>[];
@@ -2153,12 +2271,15 @@ class NeoAgentController extends ChangeNotifier {
     agentProfiles = const <AgentProfile>[];
     agentTasks = const <AgentTask>[];
     agentCreationPolicy = 'require_approval';
+    approvalMode = 'manual';
+    smartApprovalAvailable = false;
     selectedAgentId = null;
     unawaited(_persistSelectedAgentId(null));
     supportedModels = const <ModelMeta>[];
     systemOneModels = const <ModelMeta>[];
     aiProviders = const <AiProviderMeta>[];
     recentRuns = const <RunSummary>[];
+    _runTree.clear();
     tokenUsage = null;
     _clientLogs = const <LogEntry>[];
     logs = const <LogEntry>[];
@@ -2181,6 +2302,9 @@ class NeoAgentController extends ChangeNotifier {
     memoryConversations = const <ConversationItem>[];
     taskItems = const <TaskItem>[];
     mcpServers = const <McpServerItem>[];
+    a2a = A2AOverview.empty;
+    rooms = const <RoomItem>[];
+    _leaveRoom();
     androidRuntime = const <String, dynamic>{};
     androidInstalledApps = const <String>[];
     androidUiPreview = const <Map<String, dynamic>>[];
@@ -2338,6 +2462,8 @@ class NeoAgentController extends ChangeNotifier {
     if (selectedSection != section) {
       errorMessage = null;
     }
+    // The way back to chat only makes sense on the detour itself.
+    if (section != AppSection.admin) adminReturnToChat = false;
     selectedSection = section;
     unawaited(_prefs?.setString(_selectedSectionPrefsKey, section.name));
     if (section == AppSection.devices) {
@@ -2347,6 +2473,28 @@ class NeoAgentController extends ChangeNotifier {
       unawaited(refreshAiCatalog());
     }
     notifyListeners();
+  }
+
+  /// Opens Admin, on the tab named [tab] when one is given. [returnToChat]
+  /// marks a detour from a chat that could not run, so the page offers the
+  /// way back once it can.
+  void openAdmin({String? tab, bool returnToChat = false}) {
+    if (!isAdmin) return;
+    _pendingAdminTab = tab;
+    adminReturnToChat = returnToChat;
+    setSelectedSection(AppSection.admin);
+  }
+
+  /// The tab [openAdmin] asked for, once.
+  String? takePendingAdminTab() {
+    final tab = _pendingAdminTab;
+    _pendingAdminTab = null;
+    return tab;
+  }
+
+  void returnToChatFromAdmin() {
+    adminReturnToChat = false;
+    setSelectedSection(AppSection.chat);
   }
 
   /// Opens Settings, on [page] when one is given and otherwise on the page
@@ -2483,7 +2631,10 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> switchAgent(String id) async {
+    final leavingRoom = activeRoomId != null;
+    _leaveRoom();
     if (selectedAgentId == id) {
+      if (leavingRoom) notifyListeners();
       return;
     }
     selectedAgentId = id;
@@ -2492,6 +2643,7 @@ class NeoAgentController extends ChangeNotifier {
     chatMessages = const <ChatEntry>[];
     _resetChatHistoryPagination();
     recentRuns = const <RunSummary>[];
+    _runTree.clear();
     messagingStatuses = const <String, MessagingPlatformStatus>{};
     messagingMessages = const <MessagingMessage>[];
     messagingAccessCatalogs = const <String, MessagingAccessCatalog>{};
@@ -2621,6 +2773,43 @@ class NeoAgentController extends ChangeNotifier {
       agentCreationPolicy = previous;
       errorMessage = _friendlyErrorMessage(error);
       notifyListeners();
+    }
+  }
+
+  void _applyApprovalMode(Map<String, dynamic> response) {
+    final mode = response['mode']?.toString() ?? '';
+    if (_approvalModes.contains(mode)) approvalMode = mode;
+    smartApprovalAvailable = response['smartAvailable'] == true;
+  }
+
+  static const List<String> _approvalModes = <String>['manual', 'smart', 'off'];
+
+  /// Sets an agent's approval mode, the selected agent's when [agentId] is
+  /// null. Returns the stored mode; throws when the server refuses.
+  Future<String> setApprovalMode(String mode, {String? agentId}) async {
+    final forSelected = agentId == null || agentId == selectedAgentId;
+    final previous = approvalMode;
+    if (forSelected) {
+      approvalMode = mode;
+      notifyListeners();
+    }
+    try {
+      final response = await _backendClient.saveApprovalMode(
+        backendUrl,
+        mode,
+        agentId: agentId ?? _scopedAgentId,
+      );
+      if (forSelected) {
+        _applyApprovalMode(response);
+        notifyListeners();
+      }
+      return response['mode']?.toString() ?? mode;
+    } catch (_) {
+      if (forSelected) {
+        approvalMode = previous;
+        notifyListeners();
+      }
+      rethrow;
     }
   }
 
@@ -3108,6 +3297,14 @@ class NeoAgentController extends ChangeNotifier {
         _backendClient.fetchSystemOneModels(backendUrl, agentId: agentId),
         const <String, dynamic>{'models': <dynamic>[]},
       );
+      final approvalModeFuture = _softRefreshLoad<Map<String, dynamic>>(
+        'approval_mode',
+        _backendClient.fetchApprovalMode(backendUrl, agentId: agentId),
+        <String, dynamic>{
+          'mode': approvalMode,
+          'smartAvailable': smartApprovalAvailable,
+        },
+      );
       final settingsMutationId = _settingsMutationId;
       final settingsWriteWasPending = _pendingSettingsWrites > 0;
       final settingsFuture = _softRefreshLoad<Map<String, dynamic>>(
@@ -3241,6 +3438,7 @@ class NeoAgentController extends ChangeNotifier {
       final modelsResponse = await modelsFuture;
       final providersResponse = await providersFuture;
       final systemOneModelsResponse = await systemOneModelsFuture;
+      final approvalModeResponse = await approvalModeFuture;
       final settingsResponse = await settingsFuture;
       final behaviorResponse = await behaviorFuture;
       final runsResponse = await runsFuture;
@@ -3279,6 +3477,7 @@ class NeoAgentController extends ChangeNotifier {
         systemOneModelsResponse['models'],
         ModelMeta.fromJson,
       );
+      _applyApprovalMode(approvalModeResponse);
 
       aiProviders = _decodeModelList(
         'ai_providers',
@@ -3663,6 +3862,205 @@ class NeoAgentController extends ChangeNotifier {
         .toList(growable: false);
   }
 
+  Future<void> refreshRooms() async {
+    final response = await _backendClient.getMap(backendUrl, '/api/rooms');
+    rooms = _decodeModelList('rooms', response['rooms'], RoomItem.fromJson);
+    if (activeRoomId != null && activeRoom == null) _leaveRoom();
+    notifyListeners();
+  }
+
+  /// Opens a room in the chat.
+  Future<void> openRoom(String id) async {
+    if (activeRoomId == id) return;
+    activeRoomId = id;
+    _roomMessages = const <ChatEntry>[];
+    roomSpeakerId = '';
+    notifyListeners();
+    await _loadRoomMessages();
+  }
+
+  void _leaveRoom() {
+    activeRoomId = null;
+    _roomMessages = const <ChatEntry>[];
+    _roomHasMore = false;
+    roomSpeakerId = '';
+  }
+
+  Future<bool> _loadRoomMessages({bool older = false}) async {
+    final roomId = activeRoomId;
+    if (roomId == null ||
+        (older && (!_roomHasMore || isLoadingOlderChatHistory))) {
+      return false;
+    }
+    final before = older ? _roomMessages.firstOrNull?.id ?? '' : '';
+    isLoadingOlderChatHistory = older;
+    isLoadingRoom = !older;
+    notifyListeners();
+    try {
+      final response = await _backendClient.getMap(
+        backendUrl,
+        '/api/rooms/${Uri.encodeComponent(roomId)}/messages?limit=$_roomPageSize'
+        '${before.isEmpty ? '' : '&before=$before'}',
+      );
+      if (activeRoomId != roomId) return false;
+      final page = _decodeModelList(
+        'room_messages',
+        response['messages'],
+        _roomEntry,
+      );
+      _roomHasMore = page.length >= _roomPageSize;
+      _roomMessages = older ? <ChatEntry>[...page, ..._roomMessages] : page;
+      if (!older) {
+        roomSpeakerId =
+            _jsonMap(response['activity'])['agentId']?.toString() ?? '';
+      }
+      return page.isNotEmpty;
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+      return false;
+    } finally {
+      isLoadingOlderChatHistory = false;
+      isLoadingRoom = false;
+      notifyListeners();
+    }
+  }
+
+  static const int _roomPageSize = 40;
+
+  /// A room message as a chat entry; a member's carries its name.
+  ChatEntry _roomEntry(Map<dynamic, dynamic> json) {
+    final agentId = json['agentId']?.toString() ?? '';
+    final member = activeRoom?.member(agentId);
+    return ChatEntry(
+      id: json['id']?.toString() ?? '',
+      role: agentId.isEmpty ? 'user' : 'assistant',
+      content: json['content']?.toString() ?? '',
+      platform: 'room',
+      createdAt: _parseTimestamp(json['createdAt']?.toString()),
+      runId: json['runId']?.toString(),
+      senderName: agentId.isEmpty ? null : member?.name ?? appStrings.agent,
+    );
+  }
+
+  void _addRoomMessage(Map<dynamic, dynamic> json) {
+    final entry = _roomEntry(json);
+    if (_roomMessages.any((message) => message.id == entry.id)) return;
+    _roomMessages = <ChatEntry>[..._roomMessages, entry];
+  }
+
+  Future<void> _postRoomMessage(String roomId, String text) async {
+    if (text.isEmpty) return;
+    try {
+      _addRoomMessage(
+        await _backendClient.postMap(
+          backendUrl,
+          '/api/rooms/${Uri.encodeComponent(roomId)}/messages',
+          <String, dynamic>{'content': text},
+        ),
+      );
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    }
+    notifyListeners();
+  }
+
+  Future<void> stopRoom() async {
+    final roomId = activeRoomId;
+    if (roomId == null) return;
+    try {
+      await _backendClient.postMap(
+        backendUrl,
+        '/api/rooms/${Uri.encodeComponent(roomId)}/stop',
+        const <String, dynamic>{},
+      );
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+      notifyListeners();
+    }
+  }
+
+  /// Creates a room, or changes one when [id] is given.
+  Future<RoomItem> saveRoom({
+    String? id,
+    required String title,
+    required List<String> agentIds,
+  }) async {
+    final body = <String, dynamic>{'title': title, 'agentIds': agentIds};
+    final room = RoomItem.fromJson(
+      id == null
+          ? await _backendClient.postMap(backendUrl, '/api/rooms', body)
+          : await _backendClient.patchMap(
+              backendUrl,
+              '/api/rooms/${Uri.encodeComponent(id)}',
+              body,
+            ),
+    );
+    await refreshRooms();
+    return room;
+  }
+
+  Future<void> deleteRoom(String id) async {
+    await _backendClient.deleteMap(
+      backendUrl,
+      '/api/rooms/${Uri.encodeComponent(id)}',
+    );
+    if (activeRoomId == id) _leaveRoom();
+    await refreshRooms();
+  }
+
+  Future<void> refreshA2A() async {
+    a2a = A2AOverview.fromJson(
+      await _backendClient.getMap(backendUrl, '/api/a2a'),
+    );
+    notifyListeners();
+  }
+
+  /// Points A2A access at an agent; a new key comes back once when one is
+  /// made (first time, or [rotate]).
+  Future<String> setA2AAccess(String agentId, {bool rotate = false}) async {
+    final result = await _backendClient.putMap(
+      backendUrl,
+      '/api/a2a/access',
+      <String, dynamic>{'agentId': agentId, 'rotate': rotate},
+    );
+    await refreshA2A();
+    return result['key']?.toString() ?? '';
+  }
+
+  Future<void> revokeA2AAccess() async {
+    await _backendClient.deleteMap(backendUrl, '/api/a2a/access');
+    await refreshA2A();
+  }
+
+  Future<RemoteAgentItem> connectRemoteAgent(String url, String apiKey) async {
+    final agent = RemoteAgentItem.fromJson(
+      await _backendClient.postMap(
+        backendUrl,
+        '/api/a2a/agents',
+        <String, dynamic>{'url': url, 'apiKey': apiKey},
+      ),
+    );
+    await refreshA2A();
+    return agent;
+  }
+
+  Future<void> setRemoteAgentEnabled(String id, bool enabled) async {
+    await _backendClient.patchMap(
+      backendUrl,
+      '/api/a2a/agents/${Uri.encodeComponent(id)}',
+      <String, dynamic>{'enabled': enabled},
+    );
+    await refreshA2A();
+  }
+
+  Future<void> disconnectRemoteAgent(String id) async {
+    await _backendClient.deleteMap(
+      backendUrl,
+      '/api/a2a/agents/${Uri.encodeComponent(id)}',
+    );
+    await refreshA2A();
+  }
+
   Future<void> refreshMcp() async {
     mcpServers = _decodeModelList(
       'mcp_servers',
@@ -3846,6 +4244,12 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  Future<Map<String, dynamic>> startComputerPairing() =>
+      _backendClient.startComputerPairing(backendUrl);
+
+  Future<Map<String, dynamic>> computerPairingStatus(String code) =>
+      _backendClient.computerPairingStatus(backendUrl, code);
+
   Future<void> revokeComputerDevice(String deviceId) async {
     if (deviceId.trim().isEmpty || _busyComputerDeviceIds.contains(deviceId)) {
       return;
@@ -3945,6 +4349,14 @@ class NeoAgentController extends ChangeNotifier {
     if (_prefs == null) return;
     await _desktopCompanion.revokePermission(capability, _prefs!);
     await refreshComputerRuntime(silent: true);
+    notifyListeners();
+  }
+
+  /// Re-reads this device's OS permissions, for example after one was
+  /// repaired, so the panel and the server see the change.
+  Future<void> refreshLocalComputerStatus() async {
+    if (!_desktopCompanion.enabled) return;
+    await _desktopCompanion.refreshLocalStatus();
     notifyListeners();
   }
 
@@ -5431,6 +5843,9 @@ class NeoAgentController extends ChangeNotifier {
     List<SharedChatAttachment> sharedAttachments =
         const <SharedChatAttachment>[],
   }) async {
+    if (activeRoomId case final roomId?) {
+      return _postRoomMessage(roomId, task.trim());
+    }
     final trimmed = task.trim();
     final normalizedAttachments = sharedAttachments
         .where((item) => item.isValid)
@@ -5505,7 +5920,7 @@ class NeoAgentController extends ChangeNotifier {
     } catch (error) {
       if (error is BackendException && error.code == _aiModelsUnavailableCode) {
         activeRun = null;
-        _showModelSetupNotice();
+        _showModelSetupNotice(fromChat: true);
         return;
       }
       final friendlyError = _friendlyErrorMessage(error);
@@ -5689,10 +6104,44 @@ class NeoAgentController extends ChangeNotifier {
   bool get needsModelSetup =>
       aiModelsUnavailable || (hasLoadedInitialData && !hasUsableChatModel);
 
-  void _showModelSetupNotice() {
+  /// [fromChat] marks a message the person just sent from the chat, as
+  /// opposed to a background or voice run.
+  void _showModelSetupNotice({bool fromChat = false}) {
     aiModelsUnavailable = true;
     errorMessage = null;
     unawaited(refreshAiCatalog());
+    if (fromChat && isAdmin) unawaited(_takeAdminToModelSetup());
+  }
+
+  /// An admin whose message could not run because the server has no AI
+  /// provider at all is taken to where one is added for everyone. With a
+  /// provider already there the cause is model choice, which the chat's own
+  /// setup card covers, so they stay put.
+  Future<void> _takeAdminToModelSetup() async {
+    final providers = await fetchServerProviders().catchError(
+      (_) => const <ServerProviderSetting>[],
+    );
+    final hasProvider = providers.any(
+      (provider) => provider.powersChat && provider.configured,
+    );
+    // Only while they are still looking at the chat the failure came from,
+    // and the fetch actually answered.
+    if (hasProvider ||
+        providers.isEmpty ||
+        selectedSection != AppSection.chat ||
+        !needsModelSetup) {
+      return;
+    }
+    openAdmin(tab: 'providers', returnToChat: true);
+  }
+
+  /// The server-wide AI provider settings. Admins only.
+  Future<List<ServerProviderSetting>> fetchServerProviders() async {
+    final data = await _backendClient.fetchAdminProviders(backendUrl);
+    return _jsonMapList(data['providers'])
+        .map(ServerProviderSetting.fromJson)
+        .where((provider) => provider.key.isNotEmpty)
+        .toList(growable: false);
   }
 
   /// Whether any connected integration provides one of [appIds], for example
@@ -6340,70 +6789,120 @@ class NeoAgentController extends ChangeNotifier {
     return rows.map(SkillsShItem.fromJson).toList();
   }
 
-  Future<SkillLibraryUploadResult> uploadSkillLibrary({
+  // ── Skills & plugins hub ──────────────────────────────────────────────
+
+  Future<void> refreshHub() async {
+    final result = await _backendClient.fetchHubInstalled(backendUrl);
+    _setHubPackages(result['packages']);
+  }
+
+  void _setHubPackages(Object? rows) {
+    hubPackages = HubPackage.list(rows);
+    notifyListeners();
+  }
+
+  /// A package change touches its skills and the MCP servers it brings.
+  Future<void> _refreshInstalled() async {
+    await Future.wait(<Future<void>>[
+      refreshHub(),
+      refreshSkills(),
+      refreshMcp(),
+    ]);
+  }
+
+  Future<List<HubCatalogPackage>> fetchHubCatalog() async {
+    final result = await _backendClient.fetchHubCatalog(backendUrl);
+    return HubCatalogPackage.list(result['packages']);
+  }
+
+  Future<void> checkHubUpdates() async {
+    final result = await _backendClient.checkHubUpdates(backendUrl);
+    _setHubPackages(result['packages']);
+  }
+
+  /// Fetches and scans a package; nothing is installed until [installHub].
+  Future<HubInspection> inspectHubSource(String source) async {
+    return HubInspection.fromJson(
+      await _backendClient.inspectHubSource(
+        backendUrl,
+        source,
+        agentId: _scopedAgentId,
+      ),
+    );
+  }
+
+  Future<HubInspection> inspectHubArchive({
     required String filename,
     required Uint8List bytes,
-    String? name,
   }) async {
-    final result = await _backendClient.uploadSkillLibrary(
-      backendUrl,
-      filename: filename,
-      bytes: bytes,
-      name: name,
-    );
-    await refreshSkills();
-    return SkillLibraryUploadResult.fromJson(result);
-  }
-
-  Future<List<BuiltinSkillLibrary>> builtinSkillLibraries() async {
-    final rows = await _backendClient.builtinSkillLibraries(backendUrl);
-    return rows.map(BuiltinSkillLibrary.fromJson).toList();
-  }
-
-  Future<SkillLibraryUploadResult> installBuiltinSkillLibrary(String id) async {
-    final result = await _backendClient.installBuiltinSkillLibrary(
-      backendUrl,
-      id,
-    );
-    await refreshSkills();
-    return SkillLibraryUploadResult.fromJson(result);
-  }
-
-  /// Flips every skill of the library right away; the server settles it.
-  Future<void> setSkillLibraryEnabled(String library, bool enabled) async {
-    skills = skills
-        .map(
-          (skill) =>
-              skill.library == library ? skill.withEnabled(enabled) : skill,
-        )
-        .toList();
-    notifyListeners();
-    try {
-      await _backendClient.setSkillLibraryEnabled(
+    return HubInspection.fromJson(
+      await _backendClient.inspectHubArchive(
         backendUrl,
-        library: library,
+        filename: filename,
+        bytes: bytes,
+        agentId: _scopedAgentId,
+      ),
+    );
+  }
+
+  /// Installs an inspected package. [accept] confirms a high-risk scan.
+  Future<List<HubSkipped>> installHub(String token, {bool accept = false}) async {
+    final result = await _backendClient.installHubPackage(
+      backendUrl,
+      token: token,
+      accept: accept,
+    );
+    await _refreshInstalled();
+    return HubSkipped.list(result['skipped']);
+  }
+
+  Future<HubUpdateResult> updateHubPackage(
+    String id, {
+    bool accept = false,
+  }) async {
+    final result = HubUpdateResult.fromJson(
+      await _backendClient.updateHubPackage(backendUrl, id, accept: accept),
+    );
+    await _refreshInstalled();
+    return result;
+  }
+
+  Future<List<HubUpdateResult>> updateAllHubPackages() async {
+    final result = await _backendClient.updateAllHubPackages(backendUrl);
+    await _refreshInstalled();
+    return HubUpdateResult.list(result['results']);
+  }
+
+  Future<void> setHubPackageSwitches(
+    String id, {
+    bool? enabled,
+    bool? autoUpdate,
+  }) async {
+    try {
+      await _backendClient.setHubPackageSwitches(
+        backendUrl,
+        id,
         enabled: enabled,
+        autoUpdate: autoUpdate,
       );
     } finally {
-      await refreshSkills();
+      await _refreshInstalled();
     }
   }
 
-  Future<void> deleteSkillLibrary(String library) async {
-    await _backendClient.deleteSkillLibrary(backendUrl, library);
-    await refreshSkills();
+  Future<void> removeHubPackage(String id) async {
+    await _backendClient.removeHubPackage(backendUrl, id);
+    await _refreshInstalled();
   }
 
-  /// Installs a skills.sh skill as a user skill and returns its local name.
-  Future<String> installSkillsShSkill(SkillsShItem item) async {
-    final result = await _backendClient.installSkillsShSkill(
-      backendUrl,
-      source: item.source,
-      skillId: item.skillId,
-      name: item.name,
+  Future<HubSettings> fetchHubSettings(String id) async {
+    return HubSettings.fromJson(
+      await _backendClient.fetchHubSettings(backendUrl, id),
     );
-    await refreshSkills();
-    return result['name']?.toString() ?? item.name;
+  }
+
+  Future<void> saveHubSettings(String id, Map<String, dynamic> values) async {
+    await _backendClient.saveHubSettings(backendUrl, id, values);
   }
 
   Future<void> connectOfficialIntegration(
@@ -7137,11 +7636,13 @@ class NeoAgentController extends ChangeNotifier {
       label: label,
       agentId: _scopedAgentId,
     );
-    await _refreshAfterProviderKeySaved();
+    await refreshAfterProviderChange();
     return response;
   }
 
-  Future<void> _refreshAfterProviderKeySaved() async {
+  /// Re-reads what models work after a provider key, sign-in or server
+  /// setting changed.
+  Future<void> refreshAfterProviderChange() async {
     aiModelsUnavailable = false;
     await refreshByokProviders();
     await refreshAiCatalog();
@@ -7194,7 +7695,7 @@ class NeoAgentController extends ChangeNotifier {
       );
       switch (response['status']?.toString()) {
         case 'completed':
-          await _refreshAfterProviderKeySaved();
+          await refreshAfterProviderChange();
           return;
         case 'failed':
           throw Exception(
@@ -7264,7 +7765,7 @@ class NeoAgentController extends ChangeNotifier {
       );
       switch (response['status']?.toString()) {
         case 'completed':
-          await _refreshAfterProviderKeySaved();
+          await refreshAfterProviderChange();
           return;
         case 'failed':
           throw Exception(
@@ -7286,7 +7787,7 @@ class NeoAgentController extends ChangeNotifier {
       signIn.state,
       code.trim(),
     );
-    await _refreshAfterProviderKeySaved();
+    await refreshAfterProviderChange();
   }
 
   Future<Map<String, dynamic>> clearByokProvider(String providerId) async {
@@ -7886,9 +8387,11 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  /// Starts a server. One that signs in with OAuth answers with a sign-in
+  /// page; the server connects once the person finishes there.
   Future<void> startMcpServer(int id) async {
     try {
-      await _backendClient.startMcpServer(backendUrl, id);
+      await _startAndSignIn(id);
       await refreshMcp();
     } catch (error) {
       errorMessage = _friendlyErrorMessage(error);
@@ -7906,6 +8409,77 @@ class NeoAgentController extends ChangeNotifier {
       await refreshMcp();
       notifyListeners();
     }
+  }
+
+  Future<void> _startAndSignIn(int id) async {
+    final result = await _backendClient.startMcpServer(backendUrl, id);
+    final url = result['url']?.toString() ?? '';
+    if (result['status'] == 'oauth_redirect' && url.isNotEmpty) {
+      await refreshMcp();
+      await _signInMcpServer(id, url);
+    }
+  }
+
+  Future<void> _signInMcpServer(int id, String url) async {
+    final launch = await _oauthLauncher.launch(
+      url: url,
+      provider: 'mcp_$id',
+      timeout: const Duration(minutes: 5),
+    );
+    if (!launch.launched) {
+      throw Exception(launch.error ?? appStrings.failedToLaunchOauthFlow);
+    }
+    if (launch.completed) return;
+    if (launch.error != null) throw Exception(launch.error!);
+    // A sign-in in the system browser reports nothing back: watch the server.
+    for (var attempt = 0; attempt < 60; attempt++) {
+      await Future<void>.delayed(const Duration(seconds: 3));
+      await refreshMcp();
+      final server = mcpServers.where((item) => item.id == id).firstOrNull;
+      if (server == null || server.status == 'running') return;
+    }
+    throw Exception(appStrings.authenticationTimedOut);
+  }
+
+  Future<List<McpCatalogApp>> fetchMcpCatalog() async {
+    final result = await _backendClient.fetchMcpCatalog(
+      backendUrl,
+      agentId: _scopedAgentId,
+    );
+    return McpCatalogApp.list(result['entries']);
+  }
+
+  Future<McpPasteResult> parseMcpPaste(String text) async {
+    return McpPasteResult.fromJson(
+      await _backendClient.parseMcpPaste(backendUrl, text),
+    );
+  }
+
+  /// Adds a server from the catalog or a paste and starts it, signing in
+  /// when the server asks for it.
+  Future<void> connectMcpServer(McpServerDraft draft) async {
+    try {
+      final saved = await _backendClient.saveMcpServer(
+        backendUrl,
+        name: draft.name,
+        command: draft.url,
+        config: draft.config,
+        enabled: true,
+        agentId: _scopedAgentId,
+      );
+      await _startAndSignIn(_asInt(saved['id']));
+    } finally {
+      await refreshMcp();
+    }
+  }
+
+  Future<List<McpToolItem>> fetchMcpTools(int id) async {
+    final rows = await _backendClient.fetchMcpTools(backendUrl, id);
+    return rows.map(McpToolItem.fromJson).toList();
+  }
+
+  Future<void> setMcpDisabledTools(int id, List<String> disabled) async {
+    await _backendClient.setMcpDisabledTools(backendUrl, id, disabled);
   }
 
   Future<void> deleteMcpServer(int id) async {
@@ -8397,6 +8971,23 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   List<ChatEntry> get visibleChatMessages {
+    if (activeRoom case final room?) {
+      final speaker = room.member(roomSpeakerId);
+      return <ChatEntry>[
+        ..._roomMessages,
+        if (speaker != null)
+          ChatEntry(
+            id: '',
+            role: 'assistant',
+            content: '',
+            platform: 'room',
+            createdAt: DateTime.now(),
+            senderName: speaker.name,
+            transient: true,
+            typing: true,
+          ),
+      ];
+    }
     final entries = <ChatEntry>[...chatMessages];
     if (isSendingMessage &&
         activeRun != null &&
@@ -8479,6 +9070,9 @@ class NeoAgentController extends ChangeNotifier {
 
     final socket = io.io(origin, options);
     socket.onAny((event, data) {
+      if (_runTree.apply(event, _jsonMap(data))) {
+        notifyListeners();
+      }
       if (!_runActivityEvents.contains(event)) {
         return;
       }
@@ -8925,6 +9519,32 @@ class NeoAgentController extends ChangeNotifier {
       _syncVoiceWorkClicks();
       notifyListeners();
     });
+    socket.on('room:message', (dynamic data) {
+      final message = _jsonMap(data);
+      if (message['roomId'] == activeRoomId) {
+        _addRoomMessage(message);
+        if (message['agentId'] == roomSpeakerId) roomSpeakerId = '';
+        notifyListeners();
+      }
+    });
+    socket.on('room:turn', (dynamic data) {
+      final payload = _jsonMap(data);
+      if (payload['roomId'] != activeRoomId) return;
+      roomSpeakerId = payload['agentId']?.toString() ?? '';
+      notifyListeners();
+    });
+    socket.on('room:turn_failed', (dynamic data) {
+      final payload = _jsonMap(data);
+      if (payload['roomId'] != activeRoomId) return;
+      roomSpeakerId = '';
+      errorMessage = payload['error']?.toString();
+      notifyListeners();
+    });
+    socket.on('room:idle', (dynamic data) {
+      if (_jsonMap(data)['roomId'] != activeRoomId) return;
+      roomSpeakerId = '';
+      notifyListeners();
+    });
     socket.on('run:start', (dynamic data) {
       final payload = _jsonMap(data);
       final triggerSource = payload['triggerSource']?.toString() ?? '';
@@ -8936,7 +9556,9 @@ class NeoAgentController extends ChangeNotifier {
         return;
       }
       final pendingSteeringCount = activeRun?.pendingSteeringCount ?? 0;
-      if (_isBackgroundRun(triggerSource)) {
+      // A run another run started lives in its parent's run tree.
+      if (_isBackgroundRun(triggerSource) ||
+          (payload['parentRunId']?.toString() ?? '').isNotEmpty) {
         _backgroundRunIds.add(runId);
         unawaited(refreshRunsOnly());
         return;
@@ -9153,43 +9775,6 @@ class NeoAgentController extends ChangeNotifier {
       if (activeRun?.runId == runId) {
         activeRun = activeRun!.copyWith(phase: 'Verifying');
       }
-      notifyListeners();
-    });
-    socket.on('run:subagent', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      final newId =
-          'subagent-${payload['handle']?.toString() ?? DateTime.now().microsecondsSinceEpoch}';
-      final nextEvents = toolEvents
-          .where((event) => event.id != newId)
-          .toList(growable: true);
-      nextEvents.insert(
-        0,
-        ToolEventItem(
-          id: newId,
-          toolName: 'subagent',
-          type: 'subagent',
-          status: payload['status']?.toString() == 'failed'
-              ? 'failed'
-              : (payload['status']?.toString() == 'running'
-                    ? 'running'
-                    : 'completed'),
-          summary:
-              payload['task']?.toString().ifEmpty(
-                _eventErrorText(payload['error']) ??
-                    payload['result']?.toString() ??
-                    appStrings.subagentUpdate2,
-              ) ??
-              appStrings.subagentUpdate2,
-        ),
-      );
-      toolEvents = _capToolEvents(nextEvents);
       notifyListeners();
     });
     socket.on('run:tool_end', (dynamic data) {
@@ -9521,7 +10106,7 @@ class NeoAgentController extends ChangeNotifier {
       if (runId != null) {
         if (_detachedChatRunIds.remove(runId)) {
           if (payload['code'] == _aiModelsUnavailableCode) {
-            _showModelSetupNotice();
+            _showModelSetupNotice(fromChat: true);
           } else {
             errorMessage = _friendlyErrorMessage(
               BackendException(
@@ -9548,7 +10133,7 @@ class NeoAgentController extends ChangeNotifier {
       isSendingMessage = false;
       unawaited(refreshRunsOnly());
       if (payload['code'] == _aiModelsUnavailableCode) {
-        _showModelSetupNotice();
+        _showModelSetupNotice(fromChat: true);
         notifyListeners();
         return;
       }
@@ -9604,10 +10189,15 @@ class NeoAgentController extends ChangeNotifier {
         current.runId != 'pending';
   }
 
+  /// Runs that do not answer the open chat: routines, messaging, group
+  /// rooms, and work other agents (A2A) or an editor (ACP) sent.
   bool _isBackgroundRun(String triggerSource) {
     return triggerSource == 'schedule' ||
         triggerSource == 'tasks' ||
-        triggerSource == 'messaging';
+        triggerSource == 'messaging' ||
+        triggerSource == 'a2a' ||
+        triggerSource == 'acp' ||
+        triggerSource.startsWith('room');
   }
 
   String _socketOrigin() {

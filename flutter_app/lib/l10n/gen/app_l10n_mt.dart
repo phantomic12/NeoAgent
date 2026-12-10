@@ -49,10 +49,6 @@ class AppL10nMt extends AppL10n {
       'NeoAgent jeħtieġ mudell AI biex iwieġeb. Żid ċavetta API minn fornitur bħal OpenAI, Anthropic jew Google.';
 
   @override
-  String get noAiModelAdminHint =>
-      'Bħala amministratur tista\' wkoll twaqqaf fornituri għal kulħadd taħt Admin → Fornituri.';
-
-  @override
   String get addApiKey => 'Żid API key';
 
   @override
@@ -394,7 +390,7 @@ class AppL10nMt extends AppL10n {
   String get addSomeoneOrAGroup => 'Żid xi ħadd jew grupp';
 
   @override
-  String get addTask => 'Żid il-Kompitu';
+  String get addTask => 'Żid Rutina';
 
   @override
   String get addTests => 'Żid it-testijiet';
@@ -533,10 +529,6 @@ class AppL10nMt extends AppL10n {
   String get allTime => 'Il-ħin kollu';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'L-għodda kollha huma permessi - l-aġent jista \'juża kwalunkwe kapaċità mingħajr ma jistaqsi. ';
-
-  @override
   String get allow => 'Ħalli';
 
   @override
@@ -591,13 +583,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get alwaysAllow => 'Dejjem ħalli';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Dejjem ħalli\" ssalva l-politika b\'mod permanenti — tista\' tibdelha f\'Settings.';
-
-  @override
-  String get alwaysAsk => 'Dejjem staqsi';
 
   @override
   String get alwaysEngage => 'Dejjem ingaġġa';
@@ -1965,7 +1950,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Agħżel kif għandu jibda dan il-kompitu. Il-manwal jaħdem biss fuq Run Now. L-iskeda hija bbażata fuq il-ħin. L-integrazzjoni tikkawża n-nar minn apps uffiċjali konnessi.';
+      'Agħżel kif għandha tibda din ir-rutina. Il-manwal jaħdem biss fuq Run Now. L-iskeda hija bbażata fuq il-ħin. It-triggers tal-integrazzjoni jinxtegħlu minn apps uffiċjali konnessi.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2601,10 +2586,6 @@ class AppL10nMt extends AppL10n {
       'oħloq password jew għaqqad fornitur ieħor qabel ma tneħħi dan il-metodu ta\' dħul';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Oħloq kompitu waqt li jintgħażel dan l-aġent.';
-
-  @override
   String get createLink => 'Oħloq link';
 
   @override
@@ -2771,9 +2752,6 @@ class AppL10nMt extends AppL10n {
   String get defaultRateLimitsSaved => 'Limiti tar-rata default salvati.';
 
   @override
-  String get defaultRecommended => 'Default (rakkomandat)';
-
-  @override
   String get defaultRouting => 'Rotot Default';
 
   @override
@@ -2838,7 +2816,7 @@ class AppL10nMt extends AppL10n {
   String get deleteSkill => 'Ħassar il-ħila?';
 
   @override
-  String get deleteTask => 'Ħassar kompitu?';
+  String get deleteTask => 'Ħassar rutina?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3086,7 +3064,7 @@ class AppL10nMt extends AppL10n {
   String get editMcpServer => 'Editja MCP Server';
 
   @override
-  String get editTask => 'Editja l-Kompitu';
+  String get editTask => 'Editja r-Rutina';
 
   @override
   String editedArg1(Object? arg1) {
@@ -3276,14 +3254,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get everyRunOnThisServerAll =>
       'Kull ġirja fuq dan is-server, il-ħin kollu.';
-
-  @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Kull għodda sensittiva teħtieġ approvazzjoni, kull darba.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Kull għodda taħdem mingħajr ma tistaqsi, ħlief dawk il-persuna ';
 
   @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
@@ -3659,9 +3629,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'L-isem tal-utent GitHub li fetaħ il-kwistjoni';
-
-  @override
-  String get globalSecurityMode => 'Mod ta \'sigurtà globali';
 
   @override
   String get gmailMessageReceived => 'Messaġġ tal-Gmail Riċevut';
@@ -5083,10 +5050,6 @@ class AppL10nMt extends AppL10n {
       'L-ebda fornitur AI mhu kkonfigurat, għalhekk chat u messaġġi ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'L-ebda approvazzjoni ma tħeġġeġ - l-aġent jaħdem mingħajr interruzzjoni.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'L-ebda assi ta\' rilaxx $arg1 ma qabbel ma\' din il-pjattaforma.';
   }
@@ -5353,11 +5316,6 @@ class AppL10nMt extends AppL10n {
   String get noSummaryAvailable => 'Ebda sommarju disponibbli.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Ebda kompiti għal $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'L-ebda għodda ma taqbel \"$arg1\".';
   }
@@ -5426,9 +5384,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get nothingHereYet => 'S\'issa xejn hawn.';
-
-  @override
-  String get nothingHereYet2 => 'S\'issa xejn hawn';
 
   @override
   String get nothingMatches => 'Xejn jaqbel';
@@ -5661,7 +5616,7 @@ class AppL10nMt extends AppL10n {
   String get orAnswerInYourOwnWords => 'Jew wieġeb fi kliemek';
 
   @override
-  String get orBuildYourOwnTask => 'Jew ibni l-kompitu tiegħek stess';
+  String get orBuildYourOwnTask => 'Jew ibni r-rutina tiegħek stess';
 
   @override
   String get orContinueWith => 'jew kompli bih';
@@ -5774,7 +5729,7 @@ class AppL10nMt extends AppL10n {
   String get pauseLiveUpdates => 'Waqqaf l-aġġornamenti ħajjin';
 
   @override
-  String get pauseTaskLoop => 'Waqqaf il-linja tal-kompitu';
+  String get pauseTaskLoop => 'Waqqaf il-linja tar-rutina';
 
   @override
   String get paused => 'Waqfa qasira';
@@ -5849,7 +5804,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Agħżel waħda biex timla l-kompitu. Tista\' ttejjeb kollox wara.';
+      'Agħżel waħda biex timla r-rutina. Tista\' ttejjeb kollox wara.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Jiġbor fejn ħallejt';
@@ -5881,7 +5836,7 @@ class AppL10nMt extends AppL10n {
   String get pleaseEnterAPrompt => 'Jekk jogħġbok daħħal fil-pront.';
 
   @override
-  String get pleaseEnterATaskName => 'Jekk jogħġbok daħħal isem tal-kompitu.';
+  String get pleaseEnterATaskName => 'Jekk jogħġbok daħħal isem tar-rutina.';
 
   @override
   String get pleaseEnterTheMemoryContent =>
@@ -5889,7 +5844,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Jekk jogħġbok daħħal meta l-kompitu għandu jibda.';
+      'Jekk jogħġbok daħħal meta r-rutina għandha tibda.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6195,10 +6150,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Irrifjuta li tibgħat sakemm il-konnessjoni ma tittejjeb għal TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'irrispettivament mis-settings għal kull kategorija hawn taħt.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -6851,6 +6802,13 @@ class AppL10nMt extends AppL10n {
       'Ibgħat talbiet POST/PUT/DELETE lil APIs esterni.';
 
   @override
+  String get chatModerationCategory => 'Moderazzjoni taċ-chat';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Ħassar messaġġi, kanali u rwoli, ibdel ir-rwoli tal-membri, u issospendi, keċċi jew ipprojbixxi nies fis-servers Discord tiegħek.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Ibgħat din il-link biss lill-persuna li għaliha hija maħsuba. Jiġi muri darba; ';
 
@@ -7141,7 +7099,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Aqbeż dan il-kompitu qabel ma jsejjaħ il-mudell.';
+      'Aqbeż din ir-rutina qabel ma ssejjaħ il-mudell.';
 
   @override
   String get slackMessageReceived => 'Messaġġ Slack Riċevut';
@@ -7295,7 +7253,7 @@ class AppL10nMt extends AppL10n {
       'Ibda s-server aktar tard mil-lista ladarba l-konfigurazzjoni tiġi ssejvjata.';
 
   @override
-  String get startWithARecommendedTask => 'Ibda b\'kompitu rakkomandat';
+  String get startWithARecommendedTask => 'Ibda b\'rutina rakkomandata';
 
   @override
   String get startingAndroid => 'Jibda Android';
@@ -7400,10 +7358,10 @@ class AppL10nMt extends AppL10n {
   String get subAgent => 'Sotto-aġent';
 
   @override
-  String get subagentUpdate => 'Aġġornament tas-subaġent';
+  String get subAgents => 'Sub-aġenti';
 
   @override
-  String get subagentUpdate2 => 'Aġġornament tas-subaġent.';
+  String get subagentUpdate => 'Aġġornament tas-subaġent';
 
   @override
   String get successRate => 'Rata ta\' suċċess';
@@ -7449,11 +7407,11 @@ class AppL10nMt extends AppL10n {
   String get tagsOnly => 'Tikketti biss';
 
   @override
-  String get tasks => 'Kompiti';
+  String get tasks => 'Rutini';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Kompiti jimxu waħedhom u l-messaġġ inti bil- ';
+      'Ir-rutini jimxu waħedhom u jibagħtulek messaġġ bil- ';
 
   @override
   String get teach => 'Jgħallmu';
@@ -7531,11 +7489,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'L-aġent jaqra l-ħinijiet li ssemmi, u jmexxi kompiti skedati, f\'din iż-żona tal-ħin.';
-
-  @override
-  String get theAgentWillAskBeforeEvery =>
-      'L-aġent jistaqsi qabel kull għodda sensittiva, ';
+      'L-aġent jaqra l-ħinijiet li ssemmi, u jmexxi rutini skedati, f\'din iż-żona tal-ħin.';
 
   @override
   String get theAgentWillIgnoreThisSkill => 'L-aġent se jinjora din il-ħila.';
@@ -7981,11 +7935,11 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Dan il-kompitu għadu ma tlestiex, għalhekk għadu jibda fil- ';
+      'Din ir-rutina għadha ma tlestietx, għalhekk għadha tibda fil- ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Dan il-kompitu jibda biss meta tagħfas Run Now.';
+      'Din ir-rutina tibda biss meta tagħfas Run Now.';
 
   @override
   String get thisWeek => 'Din il-ġimgħa';
@@ -8505,10 +8459,6 @@ class AppL10nMt extends AppL10n {
   String get useOrDoTheSameFor => 'uża, jew tagħmel l-istess għal sħabek.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Uża s-settings għal kull kategorija hawn taħt.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Uża Settings default ($arg1)';
   }
@@ -8816,10 +8766,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'min jamministra dan il-kont mitfi: ';
-
-  @override
   String get whoManagesWhom => 'Min jamministra lil min';
 
   @override
@@ -8974,7 +8920,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Il-lokalità tiegħek qatt ma tiġi segwita kontinwament jew maħżuna fuq is-servers tagħna. Aħna nużawha biss lokalment biex niċċekkjaw mal-kompiti attivi tiegħek.';
+      'Il-lokalità tiegħek qatt ma tiġi segwita kontinwament jew maħżuna fuq is-servers tagħna. Aħna nużawha biss lokalment biex niċċekkjaw mar-rutini attivi tiegħek.';
 
   @override
   String get yourManager => 'il-maniġer tiegħek';
@@ -9049,10 +8995,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get readyToSignIn => 'Lest biex tidħol';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Aqleb għal \"Default\" jew \"Dejjem staqsi\" biex terġa \'tippermetti l-kontrolli tal-approvazzjoni.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -9193,10 +9135,6 @@ class AppL10nMt extends AppL10n {
       'L-ebda integrazzjoni uffiċjali għadha disponibbli.';
 
   @override
-  String get noMcpServersConfiguredYetAddOne =>
-      'S\'issa m\'hemmx servers MCP konfigurati. Żid waħda biex tesponi l-għodda tagħha.';
-
-  @override
   String get addAnMcpServerOrInstallA =>
       'Żid server MCP jew installa ħila biex tibda.';
 
@@ -9299,7 +9237,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Ħidmiet maħluqa mill-AI u mhux speċifikati jużaw l-inadempjenza attwali.';
+      'Rutini maħluqa mill-AI u mhux speċifikati jużaw l-inadempjenza attwali.';
 
   @override
   String get waitingForRunEvents => 'Nistennew l-avvenimenti tal-ġiri...';
@@ -9340,7 +9278,7 @@ class AppL10nMt extends AppL10n {
   String get inProgress => 'Fil-progress';
 
   @override
-  String get taskTrigger => 'Task trigger';
+  String get taskTrigger => 'Trigger tar-rutina';
 
   @override
   String get bearerToken => 'Token tal-bearer';
@@ -10036,7 +9974,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Użat kull meta chat jew kompitu ma jagħżelx il-mudell tiegħu stess.';
+      'Użat kull meta chat jew rutina ma jagħżlux il-mudell tagħhom stess.';
 
   @override
   String get settingsModelPool => 'Mudell pool';
@@ -10164,14 +10102,14 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Sinjali li dan it-telefon jibgħat lill-aġenti tiegħek sabiex il-kompiti jkunu jistgħu jirreaġixxu għalihom.';
+      'Sinjali li dan it-telefon jibgħat lill-aġenti tiegħek sabiex ir-rutini jkunu jistgħu jirreaġixxu għalihom.';
 
   @override
   String get settingsLocationTriggers => 'Post iqajjem';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Iċċekkja l-post approssimattiv tiegħek kull ftit minuti mal-postijiet li jaraw il-kompiti tiegħek.';
+      'Iċċekkja l-post approssimattiv tiegħek kull ftit minuti mal-postijiet li jaraw ir-rutini tiegħek.';
 
   @override
   String get settingsNotificationTriggers => 'In-notifika tiskatta';
@@ -10400,7 +10338,7 @@ class AppL10nMt extends AppL10n {
   String get triggerSectionDevices => 'Apparati u postijiet';
 
   @override
-  String get triggerSectionTasks => 'Kompiti';
+  String get triggerSectionTasks => 'Rutini';
 
   @override
   String get messagingMemberJoined => 'Membru ingħaqad';
@@ -10600,11 +10538,11 @@ class AppL10nMt extends AppL10n {
       'Mexxi meta l-ilbies tiegħek jgħaqqad jew jiskonnettja.';
 
   @override
-  String get taskRunFinished => 'Kompitu ieħor lest';
+  String get taskRunFinished => 'Rutina oħra lesta';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Mexxi wara li kompitu ieħor jispiċċa, jirnexxi jew ifalli.';
+      'Mexxi wara li rutina oħra tispiċċa, tirnexxi jew tfalli.';
 
   @override
   String get appPackageOptional => 'Pakkett tal-app (mhux obbligatorju)';
@@ -10766,7 +10704,7 @@ class AppL10nMt extends AppL10n {
   String get wearableDisconnects => 'Skonnettja';
 
   @override
-  String get sourceTask => 'Wara l-kompitu';
+  String get sourceTask => 'Wara r-rutina';
 
   @override
   String get taskOutcome => 'Riżultat';
@@ -10828,11 +10766,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get installingSkill => 'Qed jinstalla...';
-
-  @override
-  String installedSkillArg1(Object? arg1) {
-    return 'Installat $arg1';
-  }
 
   @override
   String skillsShInstallsArg1(Object? arg1) {
@@ -11178,7 +11111,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Liema funzjonijiet issettjajt, bħal kompiti, skills u integrazzjonijiet';
+      'Liema funzjonijiet issettjajt, bħal rutini, skills u integrazzjonijiet';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11317,7 +11250,7 @@ class AppL10nMt extends AppL10n {
   String get sharedUsageFeatureAgents => 'Aktar minn aġent wieħed';
 
   @override
-  String get sharedUsageFeatureTasks => 'Kompiti skedati';
+  String get sharedUsageFeatureTasks => 'Rutini';
 
   @override
   String get sharedUsageFeatureSkills => 'Skills';
@@ -11728,7 +11661,7 @@ class AppL10nMt extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11796,8 +11729,8 @@ class AppL10nMt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12277,7 +12210,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12317,7 +12250,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -12642,12 +12575,6 @@ class AppL10nMt extends AppL10n {
   String get skillsOnSkillsSh => 'Fuq skills.sh';
 
   @override
-  String get skillsBuiltinLibraries => 'Libreriji integrati';
-
-  @override
-  String get skillsBuiltinReinstall => 'Aġġorna';
-
-  @override
   String get skillsSearchHint => 'Fittex ħiliet jew skills.sh';
 
   @override
@@ -12720,42 +12647,8 @@ class AppL10nMt extends AppL10n {
   String get skillLibraryUpload => 'Tella’ librerija ta’ ħiliet';
 
   @override
-  String get skillLibraryUploadSubtitle =>
-      'Zip ta’ folders tal-ħiliet, kull wieħed b’SKILL.md';
-
-  @override
-  String get skillLibraryUploadHint =>
-      'Agħmel zip ta’ folder tal-ħiliet, bħal folder .claude/skills jew repożitorju sħiħ. Kull folder b’SKILL.md isir ħila, u l-fajls ħdejh jiġu miegħu. Jekk ittella’ librerija mill-ġdid, tieħu postha.';
-
-  @override
-  String get skillLibraryChooseZip => 'Agħżel fajl .zip';
-
-  @override
-  String get skillLibraryChangeFile => 'Biddel';
-
-  @override
-  String get skillLibraryName => 'Isem il-librerija';
-
-  @override
-  String get skillLibraryNameHelp =>
-      'Ħallih vojt biex jintuża l-isem tal-fajl.';
-
-  @override
   String get skillLibraryUnreadable =>
       'Il-fajl ma setax jinqara. Ipprova agħżlu mill-ġdid.';
-
-  @override
-  String skillLibraryInstalledCount(int count) {
-    return 'Ħiliet installati: $count';
-  }
-
-  @override
-  String skillLibraryInstalledInto(int count, String library) {
-    return 'Installati f’$library: $count';
-  }
-
-  @override
-  String get skillLibraryRemovedTitle => 'Imneħħija, m’għadhomx fiz-zip';
 
   @override
   String get skillLibrarySkippedTitle => 'Maqbuża';
@@ -12763,19 +12656,6 @@ class AppL10nMt extends AppL10n {
   @override
   String skillLibrarySkillCount(int count) {
     return 'Ħiliet: $count';
-  }
-
-  @override
-  String skillLibraryOffCount(int count) {
-    return 'Mitfija: $count';
-  }
-
-  @override
-  String get skillLibraryDelete => 'Ħassar il-librerija';
-
-  @override
-  String skillLibraryDeleteBody(int count, String library) {
-    return 'Il-ħiliet kollha minn $library ($count) jitneħħew.';
   }
 
   @override
@@ -13026,4 +12906,857 @@ class AppL10nMt extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+
+  @override
+  String get adminCreateUserPasswordHelp =>
+      'Empty generates a one-time password.';
+
+  @override
+  String get adminCreateUserOneTimePasswordHelp =>
+      'The person must change this one-time password after signing in.';
+
+  @override
+  String get passwordChangeRequiredTitle => 'Choose a new password';
+
+  @override
+  String get passwordChangeRequiredBody =>
+      'This account is using a one-time password. Choose a new password before continuing.';
+
+  @override
+  String get loginLinkTitle => 'Sign in with this link?';
+
+  @override
+  String get loginLinkBody =>
+      'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.';
+
+  @override
+  String get adminProvidersModels => 'AI models';
+
+  @override
+  String get adminProvidersFeatures => 'Features';
+
+  @override
+  String get adminProvidersAdvanced => 'Address overrides';
+
+  @override
+  String get adminModelSetupDone =>
+      'An AI model works now, so NeoAgent can answer again.';
+
+  @override
+  String get adminModelSetupBackToChat => 'Back to chat';
+
+  @override
+  String get adminModelSetupNoProvider =>
+      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+
+  @override
+  String get adminModelSetupNoModel =>
+      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+
+  @override
+  String get adminModelSetupOpenModels => 'Open Models';
+
+  @override
+  String get noAiModelChatBodyAdmin =>
+      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+
+  @override
+  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+
+  @override
+  String get noAiModelJustForMe => 'Just for me';
+
+  @override
+  String get onboardingEyebrowServer => 'Your server';
+
+  @override
+  String get onboardingServerTitle => 'Connect an AI for everyone.';
+
+  @override
+  String get onboardingServerDescription =>
+      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+
+  @override
+  String onboardingServerKeyNoModels(String providers) {
+    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+  }
+
+  @override
+  String get onboardingServerMoreProviders => 'More providers';
+
+  @override
+  String get onboardingServerJustForMe => 'Only for my account';
+
+  @override
+  String get onboardingServerJustForMeHint =>
+      'Sign in or use your own key. Other accounts won\'t use it.';
+
+  @override
+  String get onboardingServerLaterHint =>
+      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+
+  @override
+  String get onboardingServerNeedsKey => 'API key';
+
+  @override
+  String get onboardingServerNeedsAddress => 'Server address';
+
+  @override
+  String get replaceKey => 'Replace';
+
+  @override
+  String get onboardingModelNoSharedHint =>
+      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+
+  @override
+  String get onboardingAlmostDescriptionAdmin =>
+      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+
+  @override
+  String get onboardingOpenProviders => 'Set up providers';
+
+  @override
+  String get catalogCategoryEngineering => 'Engineering';
+
+  @override
+  String get catalogCategoryProductivity => 'Productivity';
+
+  @override
+  String get catalogCategoryDesign => 'Design';
+
+  @override
+  String get catalogCategoryFinance => 'Finance';
+
+  @override
+  String get catalogCategoryGrowth => 'Growth';
+
+  @override
+  String get catalogCategoryData => 'Data';
+
+  @override
+  String get catalogCategoryAutomation => 'Automation';
+
+  @override
+  String get catalogCategoryTools => 'Tools';
+
+  @override
+  String get catalogCategoryWeb => 'Web';
+
+  @override
+  String get catalogCategoryModels => 'Models';
+
+  @override
+  String get mcpApps => 'Apps';
+
+  @override
+  String get mcpSuggested => 'Suggested for you';
+
+  @override
+  String get mcpNotConnected => 'Not connected';
+
+  @override
+  String get mcpNoServersYet =>
+      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+
+  @override
+  String get mcpNoAppsMatch => 'No apps match.';
+
+  @override
+  String get mcpAuthSignIn => 'Sign in';
+
+  @override
+  String get mcpAuthToken => 'API token';
+
+  @override
+  String get mcpAuthOpen => 'No sign-in';
+
+  @override
+  String mcpAppConnected(String name) {
+    return '$name is connected';
+  }
+
+  @override
+  String mcpServersConnected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servers connected',
+      one: '1 server connected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcpConnectApp(String name) {
+    return 'Connect $name';
+  }
+
+  @override
+  String get mcpTokenHint =>
+      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+
+  @override
+  String get mcpWhereToGetToken => 'Where to get it';
+
+  @override
+  String get mcpConnectCustom => 'Connect custom MCP';
+
+  @override
+  String get mcpPasteSubtitle =>
+      'Paste a server URL, an mcp.json, or a claude mcp add command';
+
+  @override
+  String get mcpPasteHint => 'https://mcp.example.com/mcp';
+
+  @override
+  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+
+  @override
+  String get mcpPasteTokenMissing =>
+      'The snippet leaves the token out. Paste it here.';
+
+  @override
+  String mcpConnectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connect $count',
+      one: 'Connect',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcpSetUpManually => 'Set up manually';
+
+  @override
+  String get mcpSkippedLocalProcess =>
+      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+
+  @override
+  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+
+  @override
+  String get mcpToolsTitle => 'Tools';
+
+  @override
+  String get mcpToolsWhenRunning =>
+      'Start the server to choose which of its tools the agent may use.';
+
+  @override
+  String mcpToolsOnCount(int on, int total) {
+    return '$on of $total on';
+  }
+
+  @override
+  String get mcpToolsAllOn => 'Turn all on';
+
+  @override
+  String get mcpToolsAllOff => 'Turn all off';
+
+  @override
+  String get mcpTransport => 'Transport';
+
+  @override
+  String get mcpTransportStreamable => 'Streamable HTTP';
+
+  @override
+  String get mcpTransportSse => 'SSE';
+
+  @override
+  String get hubDiscoverTitle => 'Skill packs & plugins';
+
+  @override
+  String get hubNoMatches => 'No packages match.';
+
+  @override
+  String get hubKind => 'Kind';
+
+  @override
+  String get hubKindPlugins => 'Plugins';
+
+  @override
+  String get hubKindSkillPacks => 'Skill packs';
+
+  @override
+  String get hubSort => 'Sort';
+
+  @override
+  String get hubSortStars => 'Most starred';
+
+  @override
+  String get hubSortNewest => 'Newest';
+
+  @override
+  String get hubSortUpdated => 'Recently updated';
+
+  @override
+  String get hubTierVerified => 'Verified';
+
+  @override
+  String get hubTierCommunity => 'Community';
+
+  @override
+  String get hubCheckForUpdates => 'Check for updates';
+
+  @override
+  String hubUpdateAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Update $count',
+      one: 'Update 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubUpdateAllDone(int updated, int held) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated packages updated',
+      one: '1 package updated',
+      zero: 'Nothing updated',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      held,
+      locale: localeName,
+      other: ' · $held held for review',
+      zero: '',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get hubUpdateAvailable => 'Update';
+
+  @override
+  String get hubUpdateHeld => 'Update held';
+
+  @override
+  String get hubUpdateHeldBody =>
+      'This update was held because it looks riskier than the installed version.';
+
+  @override
+  String get hubUpdateNow => 'Update now';
+
+  @override
+  String get hubUpdateAnyway => 'Update anyway';
+
+  @override
+  String get hubReviewUpdate => 'Review update';
+
+  @override
+  String get hubAutoUpdate => 'Update automatically';
+
+  @override
+  String get hubViewSource => 'View source';
+
+  @override
+  String hubAddsServers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adds $count MCP servers',
+      one: 'Adds 1 MCP server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String hubRemoveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count skills and MCP servers are removed.',
+      one: 'Its skill and MCP servers are removed.',
+      zero: 'Its MCP servers are removed too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubPackageUpdated(String name) {
+    return '$name is updated';
+  }
+
+  @override
+  String hubPackageCurrent(String name) {
+    return '$name is up to date';
+  }
+
+  @override
+  String hubInstalled(String name) {
+    return '$name is installed';
+  }
+
+  @override
+  String get hubInstallFromLink => 'Install from link';
+
+  @override
+  String get hubInstallFromLinkSubtitle =>
+      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+
+  @override
+  String get hubInstallFromLinkHelp =>
+      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+
+  @override
+  String get hubCheckPackage => 'Check';
+
+  @override
+  String get hubChecking => 'Checking package';
+
+  @override
+  String get hubCheckingFiles => 'Downloading and checking every file…';
+
+  @override
+  String get hubInstallAnyway => 'Install anyway';
+
+  @override
+  String hubReplaces(String name) {
+    return 'Replaces the installed $name.';
+  }
+
+  @override
+  String get hubWhatItAdds => 'What it adds';
+
+  @override
+  String get hubHasSettings => 'Has a settings panel';
+
+  @override
+  String get hubContactsHosts => 'Talks to';
+
+  @override
+  String hubFindings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskNoneTitle => 'No issues found';
+
+  @override
+  String hubRiskNoneBody(int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: 'Checked $files files.',
+      one: 'Checked 1 file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskLowTitle => 'Minor notes';
+
+  @override
+  String hubRiskLowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things worth knowing, nothing that looks harmful.',
+      one: '1 thing worth knowing, nothing that looks harmful.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskMediumTitle => 'Review before installing';
+
+  @override
+  String hubRiskMediumBody(int count, int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files files',
+      one: '1 file',
+    );
+    return '$_temp0 in $_temp1. Read them before you continue.';
+  }
+
+  @override
+  String get hubRiskHighTitle => 'This looks risky';
+
+  @override
+  String hubRiskHighBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings match',
+      one: '1 finding matches',
+    );
+    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+  }
+
+  @override
+  String get hubSettingsSubtitle => 'Plugin settings';
+
+  @override
+  String get hubSettingsSaved => 'Settings saved';
+
+  @override
+  String get hubSettingsUnavailable =>
+      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+
+  @override
+  String get scanSecretFileAccess =>
+      'Reads secret files such as SSH keys or saved credentials';
+
+  @override
+  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+
+  @override
+  String get scanReverseShell => 'Opens a shell another computer can control';
+
+  @override
+  String get scanObfuscatedCode => 'Hides what its code does';
+
+  @override
+  String get scanDataExfiltration => 'Sends secrets or files to a server';
+
+  @override
+  String get scanSuspiciousEndpoint =>
+      'Talks to an address often used to collect data';
+
+  @override
+  String get scanPersistence => 'Sets itself to start automatically';
+
+  @override
+  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+
+  @override
+  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+
+  @override
+  String get scanPromptInjection =>
+      'Tells the agent to ignore its instructions or hide things';
+
+  @override
+  String get scanEmbeddedCredential => 'Contains a password or key';
+
+  @override
+  String get scanEncodedBlob => 'Contains a large encoded blob';
+
+  @override
+  String get scanBinaryExecutable => 'Ships a compiled program';
+
+  @override
+  String get scanUnsafeCommandTemplate =>
+      'Builds commands from unchecked input';
+
+  @override
+  String get scanUntrustedDependency =>
+      'Installs software from outside the usual registries';
+
+  @override
+  String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Kaxxa tal-posta tiegħu; it-tweġibiet jibqgħu fil-ħajta';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Agħżel kaxxa tal-posta li juża biss $agent. Iwieġeb posta ġdida minn persuni li tippermetti, fl-istess ħajta, u qatt ma jikteb lil ħaddieħor.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Agħżel il-kaxxa tal-posta li kulħadd fuq dan is-server jista\' jikteb lilha. Kull persuna tirċievi tweġibiet biss fl-indirizz tagħha.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Kaxxa tal-posta waħda li kulħadd fuq dan is-server jista\' jikteb lilha';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Is-server tal-posta ma għadux jaċċetta dan id-dħul. Oħloq password ġdida tal-app u daħħalha mill-ġdid.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Issettja l-kaxxa tal-posta';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Ibdel il-kaxxa tal-posta';
+
+  @override
+  String get remoteAgents => 'Aġenti remoti';
+
+  @override
+  String get a2aConnectAgent => 'Qabbad aġent';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Għad m’hemmx aġenti remoti. Qabbad aġent li jitkellem A2A u tiegħek ikun jista’ jagħtih ix-xogħol.';
+
+  @override
+  String get a2aReachable => 'Jista’ jintlaħaq minn aġenti oħra';
+
+  @override
+  String get a2aReachableOff =>
+      'Mitfi. Ixgħelu u aġenti mibnija x’imkien ieħor ikunu jistgħu jagħtu kompiti lil wieħed mill-aġenti tiegħek bil-protokoll A2A, b’ċavetta li tagħti int.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Il-kompiti jmorru għand $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Juża ċavetta';
+
+  @override
+  String get a2aTurnOn => 'Ixgħel';
+
+  @override
+  String get a2aTurnOff => 'Itfi';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Taqta’ lil $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'L-aġent tiegħek ma jkunx jista’ jagħtih aktar xogħol, u ċ-ċavetta maħżuna titħassar.';
+
+  @override
+  String get a2aTurnOffTitle => 'Titfi l-aċċess A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'L-aġenti li jużaw iċ-ċavetta attwali jitilfu l-aċċess minnufih.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Tibdel iċ-ċavetta?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Iċ-ċavetta attwali tieqaf taħdem minnufih. Agħti l-ġdida lil kull aġent li għandu jżomm l-aċċess.';
+
+  @override
+  String get a2aNewKey => 'Ċavetta ġdida';
+
+  @override
+  String get a2aCopied => 'Ikkupjat';
+
+  @override
+  String get a2aCardUrl => 'Karta tal-aġent';
+
+  @override
+  String get a2aKeyOnce =>
+      'Ikkopja ċ-ċavetta issa: tintwera din id-darba biss. L-aġent l-ieħor jibgħatha bħala token Bearer.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Ċavetta li tispiċċa b’$hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Aġent li jitkellem il-protokoll A2A. Jaħdem x’imkien ieħor: minn dan is-server joħroġ biss dak li jibgħatlu l-aġent tiegħek.';
+
+  @override
+  String get a2aAddress => 'Indirizz tal-aġent jew URL tal-karta';
+
+  @override
+  String get a2aApiKeyOptional => 'Ċavetta API, jekk jitlobha';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name imqabbad';
+  }
+
+  @override
+  String get rooms => 'Kmamar';
+
+  @override
+  String get newRoom => 'Kamra ġdida';
+
+  @override
+  String get editRoom => 'Editja l-kamra';
+
+  @override
+  String get createRoom => 'Oħloq kamra';
+
+  @override
+  String get roomName => 'Isem';
+
+  @override
+  String get roomNameHint => 'Mhux obbligatorju: inkella jissemma għall-aġenti';
+
+  @override
+  String get roomAgents => 'Aġenti fil-kamra (mill-inqas tnejn)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Kellem diversi aġenti f’daqqa. Semmi wieħed b’@ biex iwieġeb; l-aġenti jgħaddu d-dawra lil xulxin bl-istess mod.';
+
+  @override
+  String get roomsEmpty =>
+      'Poġġi diversi aġenti f’chat waħda u semmi min għandu jwieġeb.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Il-kmamar għandhom bżonn mill-inqas żewġ aġenti. Żid aġent ieħor l-ewwel.';
+
+  @override
+  String get roomComposerHint =>
+      'Ikteb lill-kamra. Ittajpja @ biex tagħżel min iwieġeb';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name qed iwieġeb';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Tħassar $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Il-kamra u l-messaġġi tagħha jitħassru. L-aġenti u ċ-chats tagħhom jibqgħu.';
+
+  @override
+  String get runKindAll => 'Kollox';
+
+  @override
+  String get runKindMessages => 'Messaġġi';
+
+  @override
+  String get runKindAutomated => 'Awtomatiċi';
+
+  @override
+  String get approvalMode => 'Approvazzjonijiet';
+
+  @override
+  String get approvalModeDescription =>
+      'Kif kull aġent jistaqsi qabel ma jħaddem għodod sensittivi.';
+
+  @override
+  String get approvalModeManual => 'Staqsini';
+
+  @override
+  String get approvalModeSmart => 'Intelliġenti';
+
+  @override
+  String get approvalModeOff => 'Mitfi';
+
+  @override
+  String get approvalModeManualHint => 'Inti tapprova kull azzjoni sensittiva.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Mudell mgħaġġel japprova dak li hu ċarament sigur; il-bqija tiddeċiedi int.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Jaħdem mingħajr ma jistaqsi, ħlief għal fajls protetti u miri riskjużi.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Jeħtieġ mudell mgħaġġel taħt Settings › Mudelli.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Dan imiss fajl protett, bħal ċwievet jew kredenzjali.';
+
+  @override
+  String get approvalRuleAdd => 'Żid regola';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Ippermetti $tool minn issa \'l quddiem';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Kull aġent';
+
+  @override
+  String get approvalRuleEveryCall => 'Kull sejħa';
+
+  @override
+  String get approvalRulePattern => 'Mudell ta\' kmand jew triq';
+
+  @override
+  String get approvalRuleSave => 'Issejvja r-regola';
+
+  @override
+  String get approvalRuleTool => 'Għodda';
+
+  @override
+  String get approvalRules => 'Regoli';
+
+  @override
+  String get approvalRulesDescription =>
+      'Ippermetti jew imblokka għodda għal kmandi jew toroq li jaqblu. Ir-regoli tal-imblukkar jirbħu.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Għad m\'hemmx regoli. Agħżel “Dejjem ħalli” fuq talba biex iżżid waħda.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Il-mudell mgħaġġel ma kienx ċert li dan hu sigur.';
+
+  @override
+  String get dictate => 'Iddetta';
+
+  @override
+  String get effortLow => 'Baxx';
+
+  @override
+  String get effortMedium => 'Medju';
+
+  @override
+  String get effortHigh => 'Għoli';
+
+  @override
+  String get reasoningEffort => 'Sforz tal-ħsieb';
+
+  @override
+  String get logins => 'Logins';
+
+  @override
+  String get passwordManagers => 'Maniġers tal-passwords';
+
+  @override
+  String get savedLoginAdd => 'Żid login';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Ħallih vojt biex iżżomm il-password issejvjata.';
+
+  @override
+  String get savedLoginName => 'Isem (mhux obbligatorju)';
+
+  @override
+  String get savedLoginSite => 'Sit web';
+
+  @override
+  String get savedLoginSubtitle =>
+      'L-aġenti tiegħek jistgħu jidħlu f\'dan is-sit mingħajr qatt ma jaraw il-password.';
+
+  @override
+  String get savedLogins => 'Logins issejvjati';
+
+  @override
+  String get savedLoginsEmpty => 'Għad m\'hemmx logins issejvjati.';
 }

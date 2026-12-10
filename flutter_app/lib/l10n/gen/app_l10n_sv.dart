@@ -49,10 +49,6 @@ class AppL10nSv extends AppL10n {
       'NeoAgent behöver en AI-modell för att svara. Lägg till en API-nyckel från en leverantör som OpenAI, Anthropic eller Google.';
 
   @override
-  String get noAiModelAdminHint =>
-      'Som admin kan du även ställa in leverantörer för alla under Admin → Leverantörer.';
-
-  @override
   String get addApiKey => 'Lägg till API-nyckel';
 
   @override
@@ -393,7 +389,7 @@ class AppL10nSv extends AppL10n {
   String get addSomeoneOrAGroup => 'Lägg till någon eller en grupp';
 
   @override
-  String get addTask => 'Lägg till uppgift';
+  String get addTask => 'Lägg till rutin';
 
   @override
   String get addTests => 'Lägg till tester';
@@ -531,10 +527,6 @@ class AppL10nSv extends AppL10n {
   String get allTime => 'Hela tiden';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Alla verktyg är tillåtna - agenten kan använda vilken kapacitet som helst utan att fråga. ';
-
-  @override
   String get allow => 'Tillåt';
 
   @override
@@ -590,13 +582,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get alwaysAllow => 'Tillåt alltid';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Tillåt alltid\" sparar policyn permanent – du kan ändra den i Inställningar.';
-
-  @override
-  String get alwaysAsk => 'Fråga alltid';
 
   @override
   String get alwaysEngage => 'Engagera dig alltid';
@@ -1964,7 +1949,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Välj hur denna uppgift ska starta. Manuell körs endast på Kör nu. Schema är tidsbaserat. Integration utlöser brand från anslutna officiella appar.';
+      'Välj hur denna rutin ska starta. Manuell körs endast via Kör nu. Schema är tidsbaserat. Integrationsutlösare aktiveras från anslutna officiella appar.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2599,10 +2584,6 @@ class AppL10nSv extends AppL10n {
       'skapa ett lösenord eller länka till en annan leverantör innan du tar bort den här inloggningsmetoden';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Skapa en uppgift medan denna agent är vald.';
-
-  @override
   String get createLink => 'Skapa länk';
 
   @override
@@ -2767,9 +2748,6 @@ class AppL10nSv extends AppL10n {
   String get defaultRateLimitsSaved => 'Standardhastighetsgränser sparade.';
 
   @override
-  String get defaultRecommended => 'Standard (rekommenderas)';
-
-  @override
   String get defaultRouting => 'Standardrouting';
 
   @override
@@ -2834,7 +2812,7 @@ class AppL10nSv extends AppL10n {
   String get deleteSkill => 'Ta bort färdighet?';
 
   @override
-  String get deleteTask => 'Ta bort uppgift?';
+  String get deleteTask => 'Ta bort rutin?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3079,7 +3057,7 @@ class AppL10nSv extends AppL10n {
   String get editMcpServer => 'Redigera MCP-server';
 
   @override
-  String get editTask => 'Redigera uppgift';
+  String get editTask => 'Redigera rutin';
 
   @override
   String editedArg1(Object? arg1) {
@@ -3268,14 +3246,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get everyRunOnThisServerAll =>
       'Varje körning på den här servern, hela tiden.';
-
-  @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Varje känsligt verktyg kräver godkännande, varje gång.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Varje verktyg går utan att fråga, förutom de som personen ';
 
   @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
@@ -3651,9 +3621,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub användarnamn som öppnade problemet';
-
-  @override
-  String get globalSecurityMode => 'Globalt säkerhetsläge';
 
   @override
   String get gmailMessageReceived => 'Gmail-meddelande mottaget';
@@ -5065,10 +5032,6 @@ class AppL10nSv extends AppL10n {
       'Ingen AI-leverantör är konfigurerad, så chatta och skicka meddelanden ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Inga godkännandemeddelanden – agenten körs utan avbrott.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Ingen $arg1 releasetillgång matchade den här plattformen.';
   }
@@ -5331,11 +5294,6 @@ class AppL10nSv extends AppL10n {
   String get noSummaryAvailable => 'Ingen sammanfattning tillgänglig.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Inga uppgifter för $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Inget verktyg matchar \"$arg1\".';
   }
@@ -5404,9 +5362,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get nothingHereYet => 'Inget här ännu.';
-
-  @override
-  String get nothingHereYet2 => 'Inget här ännu';
 
   @override
   String get nothingMatches => 'Inget matchar';
@@ -5638,7 +5593,7 @@ class AppL10nSv extends AppL10n {
   String get orAnswerInYourOwnWords => 'Eller svara med dina egna ord';
 
   @override
-  String get orBuildYourOwnTask => 'Eller bygg din egen uppgift';
+  String get orBuildYourOwnTask => 'Eller bygg din egen rutin';
 
   @override
   String get orContinueWith => 'eller fortsätt med';
@@ -5751,7 +5706,7 @@ class AppL10nSv extends AppL10n {
   String get pauseLiveUpdates => 'Pausa liveuppdateringar';
 
   @override
-  String get pauseTaskLoop => 'Pausa uppgiftsslingan';
+  String get pauseTaskLoop => 'Pausa rutinslingan';
 
   @override
   String get paused => 'Pausad';
@@ -5826,7 +5781,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Välj en att fylla i uppgiften. Du kan justera allt efteråt.';
+      'Välj en för att fylla i rutinen. Du kan justera allt efteråt.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Fortsätter där du slutade';
@@ -5858,13 +5813,13 @@ class AppL10nSv extends AppL10n {
   String get pleaseEnterAPrompt => 'Vänligen ange en uppmaning.';
 
   @override
-  String get pleaseEnterATaskName => 'Ange ett uppgiftsnamn.';
+  String get pleaseEnterATaskName => 'Ange ett rutinnamn.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Ange minnesinnehållet.';
 
   @override
-  String get pleaseEnterWhenTheTaskShould => 'Ange när uppgiften ska köras.';
+  String get pleaseEnterWhenTheTaskShould => 'Ange när rutinen ska köras.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6175,10 +6130,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Vägra att skicka om inte anslutningen uppgraderas till TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'oavsett inställningar per kategori nedan.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -6831,6 +6782,13 @@ class AppL10nSv extends AppL10n {
       'Skicka POST/PUT/DELETE-förfrågningar till externa API:er.';
 
   @override
+  String get chatModerationCategory => 'Chattmoderering';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Radera meddelanden, kanaler och roller, ändra medlemmars roller och stäng av, sparka ut eller banna personer på dina Discord-servrar.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Skicka denna länk endast till personen den är avsedd för. Det visas en gång; ';
 
@@ -7121,7 +7079,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Hoppa över den här uppgiften innan den anropar modellen.';
+      'Hoppa över den här rutinen innan den anropar modellen.';
 
   @override
   String get slackMessageReceived => 'Slack meddelande mottaget';
@@ -7275,7 +7233,7 @@ class AppL10nSv extends AppL10n {
       'Starta servern senare från listan när konfigurationen har sparats.';
 
   @override
-  String get startWithARecommendedTask => 'Börja med en rekommenderad uppgift';
+  String get startWithARecommendedTask => 'Börja med en rekommenderad rutin';
 
   @override
   String get startingAndroid => 'Startar Android';
@@ -7380,10 +7338,10 @@ class AppL10nSv extends AppL10n {
   String get subAgent => 'Underagent';
 
   @override
-  String get subagentUpdate => 'Subagent uppdatering';
+  String get subAgents => 'Underagenter';
 
   @override
-  String get subagentUpdate2 => 'Subagent uppdatering.';
+  String get subagentUpdate => 'Subagent uppdatering';
 
   @override
   String get successRate => 'Framgångsfrekvens';
@@ -7429,11 +7387,11 @@ class AppL10nSv extends AppL10n {
   String get tagsOnly => 'Endast taggar';
 
   @override
-  String get tasks => 'Uppgifter';
+  String get tasks => 'Rutiner';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Uppgifterna körs av sig själva och skickar ett meddelande till dig ';
+      'Rutiner körs av sig själva och skickar ett meddelande till dig ';
 
   @override
   String get teach => 'Undervisa';
@@ -7511,11 +7469,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Agenten läser tider du nämner och kör schemalagda uppgifter i denna tidszon.';
-
-  @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agenten kommer att fråga före varje känsligt verktyg, ';
+      'Agenten läser tider du nämner och kör schemalagda rutiner i denna tidszon.';
 
   @override
   String get theAgentWillIgnoreThisSkill =>
@@ -7960,11 +7914,11 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Den här uppgiften har ingen slutförd körning ännu, så den börjar fortfarande vid ';
+      'Den här rutinen har ingen slutförd körning ännu, så den börjar fortfarande vid ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Den här uppgiften körs bara när du trycker på Kör nu.';
+      'Den här rutinen körs bara när du trycker på Kör nu.';
 
   @override
   String get thisWeek => 'Denna vecka';
@@ -8485,10 +8439,6 @@ class AppL10nSv extends AppL10n {
       'använda, eller gör samma sak för dina lagkamrater.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Använd inställningarna per kategori nedan.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Använd standardinställningar ($arg1)';
   }
@@ -8793,10 +8743,6 @@ class AppL10nSv extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'vem som hanterar detta konto avstängt: ';
-
-  @override
   String get whoManagesWhom => 'Vem styr vem';
 
   @override
@@ -8951,7 +8897,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Din plats spåras aldrig kontinuerligt eller lagras på våra servrar. Vi använder det bara lokalt för att kontrollera dina aktiva uppgifter.';
+      'Din plats spåras aldrig kontinuerligt eller lagras på våra servrar. Vi använder den bara lokalt för att jämföra med dina aktiva rutiner.';
 
   @override
   String get yourManager => 'din chef';
@@ -9026,10 +8972,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get readyToSignIn => 'Klar att logga in';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Byt till \"Standard\" eller \"Fråga alltid\" för att återaktivera godkännandekontroller.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -9171,10 +9113,6 @@ class AppL10nSv extends AppL10n {
       'Inga officiella integrationer är tillgängliga ännu.';
 
   @override
-  String get noMcpServersConfiguredYetAddOne =>
-      'Inga MCP-servrar har konfigurerats ännu. Lägg till en för att exponera dess verktyg.';
-
-  @override
   String get addAnMcpServerOrInstallA =>
       'Lägg till en MCP-server eller installera en färdighet för att komma igång.';
 
@@ -9277,7 +9215,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'AI-skapade och ospecificerade uppgifter använder den nuvarande standarden.';
+      'AI-skapade och ospecificerade rutiner använder den nuvarande standarden.';
 
   @override
   String get waitingForRunEvents => 'Väntar på körevenemang...';
@@ -9317,7 +9255,7 @@ class AppL10nSv extends AppL10n {
   String get inProgress => 'Pågår';
 
   @override
-  String get taskTrigger => 'Uppgiftsutlösare';
+  String get taskTrigger => 'Rutinutlösare';
 
   @override
   String get bearerToken => 'Bärartoken';
@@ -10012,7 +9950,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Används när en chatt eller uppgift inte väljer sin egen modell.';
+      'Används när en chatt eller rutin inte väljer sin egen modell.';
 
   @override
   String get settingsModelPool => 'Modell pool';
@@ -10140,14 +10078,14 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signaler som den här telefonen skickar till dina agenter så att uppgifter kan reagera på dem.';
+      'Signaler som den här telefonen skickar till dina agenter så att rutiner kan reagera på dem.';
 
   @override
   String get settingsLocationTriggers => 'Platsutlösare';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Kontrollerar din ungefärliga plats med några minuters mellanrum mot de platser som dina uppgifter tittar på.';
+      'Kontrollerar din ungefärliga plats med några minuters mellanrum mot de platser som dina rutiner bevakar.';
 
   @override
   String get settingsNotificationTriggers => 'Aviseringsutlösare';
@@ -10376,7 +10314,7 @@ class AppL10nSv extends AppL10n {
   String get triggerSectionDevices => 'Enheter och platser';
 
   @override
-  String get triggerSectionTasks => 'Uppgifter';
+  String get triggerSectionTasks => 'Rutiner';
 
   @override
   String get messagingMemberJoined => 'Medlem gick med';
@@ -10572,11 +10510,11 @@ class AppL10nSv extends AppL10n {
       'Kör när din bärbara ansluts eller kopplas bort.';
 
   @override
-  String get taskRunFinished => 'Ännu en uppgift avslutad';
+  String get taskRunFinished => 'En annan rutin avslutad';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Kör efter att en annan uppgift har slutförts, lyckats eller misslyckats.';
+      'Kör efter att en annan rutin har slutförts, lyckats eller misslyckats.';
 
   @override
   String get appPackageOptional => 'Apppaket (valfritt)';
@@ -10736,7 +10674,7 @@ class AppL10nSv extends AppL10n {
   String get wearableDisconnects => 'Kopplar bort';
 
   @override
-  String get sourceTask => 'Efter uppgift';
+  String get sourceTask => 'Efter rutin';
 
   @override
   String get taskOutcome => 'Resultat';
@@ -10797,11 +10735,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get installingSkill => 'Installerar...';
-
-  @override
-  String installedSkillArg1(Object? arg1) {
-    return 'Installerad $arg1';
-  }
 
   @override
   String skillsShInstallsArg1(Object? arg1) {
@@ -11143,7 +11076,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Vilka funktioner du har konfigurerat, som uppgifter, skills och integrationer';
+      'Vilka funktioner du har konfigurerat, som rutiner, skills och integrationer';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11282,7 +11215,7 @@ class AppL10nSv extends AppL10n {
   String get sharedUsageFeatureAgents => 'Fler än en agent';
 
   @override
-  String get sharedUsageFeatureTasks => 'Schemalagda uppgifter';
+  String get sharedUsageFeatureTasks => 'Rutiner';
 
   @override
   String get sharedUsageFeatureSkills => 'Skills';
@@ -11691,7 +11624,7 @@ class AppL10nSv extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11759,8 +11692,8 @@ class AppL10nSv extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12240,7 +12173,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12280,7 +12213,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -12605,12 +12538,6 @@ class AppL10nSv extends AppL10n {
   String get skillsOnSkillsSh => 'På skills.sh';
 
   @override
-  String get skillsBuiltinLibraries => 'Inbyggda bibliotek';
-
-  @override
-  String get skillsBuiltinReinstall => 'Uppdatera';
-
-  @override
   String get skillsSearchHint => 'Sök färdigheter eller på skills.sh';
 
   @override
@@ -12683,56 +12610,8 @@ class AppL10nSv extends AppL10n {
   String get skillLibraryUpload => 'Ladda upp färdighetsbibliotek';
 
   @override
-  String get skillLibraryUploadSubtitle =>
-      'En zip med färdighetsmappar, var och en med en SKILL.md';
-
-  @override
-  String get skillLibraryUploadHint =>
-      'Zippa en mapp med färdigheter, till exempel en .claude/skills-mapp eller ett helt repository. Varje mapp med en SKILL.md blir en färdighet, och filerna bredvid följer med. Att ladda upp ett bibliotek igen ersätter det.';
-
-  @override
-  String get skillLibraryChooseZip => 'Välj en .zip-fil';
-
-  @override
-  String get skillLibraryChangeFile => 'Byt';
-
-  @override
-  String get skillLibraryName => 'Bibliotekets namn';
-
-  @override
-  String get skillLibraryNameHelp => 'Lämna tomt för att använda filnamnet.';
-
-  @override
   String get skillLibraryUnreadable =>
       'Filen kunde inte läsas. Försök välja den igen.';
-
-  @override
-  String skillLibraryInstalledCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count färdigheter installerade',
-      one: '1 färdighet installerad',
-      zero: 'Inga färdigheter installerade',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String skillLibraryInstalledInto(int count, String library) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count färdigheter installerade i $library',
-      one: '1 färdighet installerad i $library',
-      zero: 'Inga färdigheter installerade i $library',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get skillLibraryRemovedTitle =>
-      'Borttagna, finns inte längre i zip-filen';
 
   @override
   String get skillLibrarySkippedTitle => 'Överhoppade';
@@ -12746,19 +12625,6 @@ class AppL10nSv extends AppL10n {
       one: '1 färdighet',
     );
     return '$_temp0';
-  }
-
-  @override
-  String skillLibraryOffCount(int count) {
-    return '$count av';
-  }
-
-  @override
-  String get skillLibraryDelete => 'Ta bort bibliotek';
-
-  @override
-  String skillLibraryDeleteBody(int count, String library) {
-    return 'Alla färdigheter från $library ($count) tas bort.';
   }
 
   @override
@@ -13015,4 +12881,856 @@ class AppL10nSv extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+
+  @override
+  String get adminCreateUserPasswordHelp =>
+      'Empty generates a one-time password.';
+
+  @override
+  String get adminCreateUserOneTimePasswordHelp =>
+      'The person must change this one-time password after signing in.';
+
+  @override
+  String get passwordChangeRequiredTitle => 'Choose a new password';
+
+  @override
+  String get passwordChangeRequiredBody =>
+      'This account is using a one-time password. Choose a new password before continuing.';
+
+  @override
+  String get loginLinkTitle => 'Sign in with this link?';
+
+  @override
+  String get loginLinkBody =>
+      'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.';
+
+  @override
+  String get adminProvidersModels => 'AI models';
+
+  @override
+  String get adminProvidersFeatures => 'Features';
+
+  @override
+  String get adminProvidersAdvanced => 'Address overrides';
+
+  @override
+  String get adminModelSetupDone =>
+      'An AI model works now, so NeoAgent can answer again.';
+
+  @override
+  String get adminModelSetupBackToChat => 'Back to chat';
+
+  @override
+  String get adminModelSetupNoProvider =>
+      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+
+  @override
+  String get adminModelSetupNoModel =>
+      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+
+  @override
+  String get adminModelSetupOpenModels => 'Open Models';
+
+  @override
+  String get noAiModelChatBodyAdmin =>
+      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+
+  @override
+  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+
+  @override
+  String get noAiModelJustForMe => 'Just for me';
+
+  @override
+  String get onboardingEyebrowServer => 'Your server';
+
+  @override
+  String get onboardingServerTitle => 'Connect an AI for everyone.';
+
+  @override
+  String get onboardingServerDescription =>
+      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+
+  @override
+  String onboardingServerKeyNoModels(String providers) {
+    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+  }
+
+  @override
+  String get onboardingServerMoreProviders => 'More providers';
+
+  @override
+  String get onboardingServerJustForMe => 'Only for my account';
+
+  @override
+  String get onboardingServerJustForMeHint =>
+      'Sign in or use your own key. Other accounts won\'t use it.';
+
+  @override
+  String get onboardingServerLaterHint =>
+      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+
+  @override
+  String get onboardingServerNeedsKey => 'API key';
+
+  @override
+  String get onboardingServerNeedsAddress => 'Server address';
+
+  @override
+  String get replaceKey => 'Replace';
+
+  @override
+  String get onboardingModelNoSharedHint =>
+      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+
+  @override
+  String get onboardingAlmostDescriptionAdmin =>
+      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+
+  @override
+  String get onboardingOpenProviders => 'Set up providers';
+
+  @override
+  String get catalogCategoryEngineering => 'Engineering';
+
+  @override
+  String get catalogCategoryProductivity => 'Productivity';
+
+  @override
+  String get catalogCategoryDesign => 'Design';
+
+  @override
+  String get catalogCategoryFinance => 'Finance';
+
+  @override
+  String get catalogCategoryGrowth => 'Growth';
+
+  @override
+  String get catalogCategoryData => 'Data';
+
+  @override
+  String get catalogCategoryAutomation => 'Automation';
+
+  @override
+  String get catalogCategoryTools => 'Tools';
+
+  @override
+  String get catalogCategoryWeb => 'Web';
+
+  @override
+  String get catalogCategoryModels => 'Models';
+
+  @override
+  String get mcpApps => 'Apps';
+
+  @override
+  String get mcpSuggested => 'Suggested for you';
+
+  @override
+  String get mcpNotConnected => 'Not connected';
+
+  @override
+  String get mcpNoServersYet =>
+      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+
+  @override
+  String get mcpNoAppsMatch => 'No apps match.';
+
+  @override
+  String get mcpAuthSignIn => 'Sign in';
+
+  @override
+  String get mcpAuthToken => 'API token';
+
+  @override
+  String get mcpAuthOpen => 'No sign-in';
+
+  @override
+  String mcpAppConnected(String name) {
+    return '$name is connected';
+  }
+
+  @override
+  String mcpServersConnected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servers connected',
+      one: '1 server connected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcpConnectApp(String name) {
+    return 'Connect $name';
+  }
+
+  @override
+  String get mcpTokenHint =>
+      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+
+  @override
+  String get mcpWhereToGetToken => 'Where to get it';
+
+  @override
+  String get mcpConnectCustom => 'Connect custom MCP';
+
+  @override
+  String get mcpPasteSubtitle =>
+      'Paste a server URL, an mcp.json, or a claude mcp add command';
+
+  @override
+  String get mcpPasteHint => 'https://mcp.example.com/mcp';
+
+  @override
+  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+
+  @override
+  String get mcpPasteTokenMissing =>
+      'The snippet leaves the token out. Paste it here.';
+
+  @override
+  String mcpConnectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connect $count',
+      one: 'Connect',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcpSetUpManually => 'Set up manually';
+
+  @override
+  String get mcpSkippedLocalProcess =>
+      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+
+  @override
+  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+
+  @override
+  String get mcpToolsTitle => 'Tools';
+
+  @override
+  String get mcpToolsWhenRunning =>
+      'Start the server to choose which of its tools the agent may use.';
+
+  @override
+  String mcpToolsOnCount(int on, int total) {
+    return '$on of $total on';
+  }
+
+  @override
+  String get mcpToolsAllOn => 'Turn all on';
+
+  @override
+  String get mcpToolsAllOff => 'Turn all off';
+
+  @override
+  String get mcpTransport => 'Transport';
+
+  @override
+  String get mcpTransportStreamable => 'Streamable HTTP';
+
+  @override
+  String get mcpTransportSse => 'SSE';
+
+  @override
+  String get hubDiscoverTitle => 'Skill packs & plugins';
+
+  @override
+  String get hubNoMatches => 'No packages match.';
+
+  @override
+  String get hubKind => 'Kind';
+
+  @override
+  String get hubKindPlugins => 'Plugins';
+
+  @override
+  String get hubKindSkillPacks => 'Skill packs';
+
+  @override
+  String get hubSort => 'Sort';
+
+  @override
+  String get hubSortStars => 'Most starred';
+
+  @override
+  String get hubSortNewest => 'Newest';
+
+  @override
+  String get hubSortUpdated => 'Recently updated';
+
+  @override
+  String get hubTierVerified => 'Verified';
+
+  @override
+  String get hubTierCommunity => 'Community';
+
+  @override
+  String get hubCheckForUpdates => 'Check for updates';
+
+  @override
+  String hubUpdateAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Update $count',
+      one: 'Update 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubUpdateAllDone(int updated, int held) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated packages updated',
+      one: '1 package updated',
+      zero: 'Nothing updated',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      held,
+      locale: localeName,
+      other: ' · $held held for review',
+      zero: '',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get hubUpdateAvailable => 'Update';
+
+  @override
+  String get hubUpdateHeld => 'Update held';
+
+  @override
+  String get hubUpdateHeldBody =>
+      'This update was held because it looks riskier than the installed version.';
+
+  @override
+  String get hubUpdateNow => 'Update now';
+
+  @override
+  String get hubUpdateAnyway => 'Update anyway';
+
+  @override
+  String get hubReviewUpdate => 'Review update';
+
+  @override
+  String get hubAutoUpdate => 'Update automatically';
+
+  @override
+  String get hubViewSource => 'View source';
+
+  @override
+  String hubAddsServers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adds $count MCP servers',
+      one: 'Adds 1 MCP server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String hubRemoveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count skills and MCP servers are removed.',
+      one: 'Its skill and MCP servers are removed.',
+      zero: 'Its MCP servers are removed too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubPackageUpdated(String name) {
+    return '$name is updated';
+  }
+
+  @override
+  String hubPackageCurrent(String name) {
+    return '$name is up to date';
+  }
+
+  @override
+  String hubInstalled(String name) {
+    return '$name is installed';
+  }
+
+  @override
+  String get hubInstallFromLink => 'Install from link';
+
+  @override
+  String get hubInstallFromLinkSubtitle =>
+      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+
+  @override
+  String get hubInstallFromLinkHelp =>
+      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+
+  @override
+  String get hubCheckPackage => 'Check';
+
+  @override
+  String get hubChecking => 'Checking package';
+
+  @override
+  String get hubCheckingFiles => 'Downloading and checking every file…';
+
+  @override
+  String get hubInstallAnyway => 'Install anyway';
+
+  @override
+  String hubReplaces(String name) {
+    return 'Replaces the installed $name.';
+  }
+
+  @override
+  String get hubWhatItAdds => 'What it adds';
+
+  @override
+  String get hubHasSettings => 'Has a settings panel';
+
+  @override
+  String get hubContactsHosts => 'Talks to';
+
+  @override
+  String hubFindings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskNoneTitle => 'No issues found';
+
+  @override
+  String hubRiskNoneBody(int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: 'Checked $files files.',
+      one: 'Checked 1 file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskLowTitle => 'Minor notes';
+
+  @override
+  String hubRiskLowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things worth knowing, nothing that looks harmful.',
+      one: '1 thing worth knowing, nothing that looks harmful.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskMediumTitle => 'Review before installing';
+
+  @override
+  String hubRiskMediumBody(int count, int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files files',
+      one: '1 file',
+    );
+    return '$_temp0 in $_temp1. Read them before you continue.';
+  }
+
+  @override
+  String get hubRiskHighTitle => 'This looks risky';
+
+  @override
+  String hubRiskHighBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings match',
+      one: '1 finding matches',
+    );
+    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+  }
+
+  @override
+  String get hubSettingsSubtitle => 'Plugin settings';
+
+  @override
+  String get hubSettingsSaved => 'Settings saved';
+
+  @override
+  String get hubSettingsUnavailable =>
+      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+
+  @override
+  String get scanSecretFileAccess =>
+      'Reads secret files such as SSH keys or saved credentials';
+
+  @override
+  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+
+  @override
+  String get scanReverseShell => 'Opens a shell another computer can control';
+
+  @override
+  String get scanObfuscatedCode => 'Hides what its code does';
+
+  @override
+  String get scanDataExfiltration => 'Sends secrets or files to a server';
+
+  @override
+  String get scanSuspiciousEndpoint =>
+      'Talks to an address often used to collect data';
+
+  @override
+  String get scanPersistence => 'Sets itself to start automatically';
+
+  @override
+  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+
+  @override
+  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+
+  @override
+  String get scanPromptInjection =>
+      'Tells the agent to ignore its instructions or hide things';
+
+  @override
+  String get scanEmbeddedCredential => 'Contains a password or key';
+
+  @override
+  String get scanEncodedBlob => 'Contains a large encoded blob';
+
+  @override
+  String get scanBinaryExecutable => 'Ships a compiled program';
+
+  @override
+  String get scanUnsafeCommandTemplate =>
+      'Builds commands from unchecked input';
+
+  @override
+  String get scanUntrustedDependency =>
+      'Installs software from outside the usual registries';
+
+  @override
+  String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle => 'En egen brevlåda; svar stannar i tråden';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Välj en brevlåda som bara $agent använder. Den svarar på ny e-post från personer du tillåter, i samma tråd, och skriver aldrig till någon annan.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Välj brevlådan som alla på den här servern kan skriva till. Var och en får svar bara på sin egen adress.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'En brevlåda som alla på den här servern kan skriva till';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'E-postservern accepterar inte längre den här inloggningen. Skapa ett nytt applösenord och ange det igen.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Konfigurera brevlåda';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Byt brevlåda';
+
+  @override
+  String get remoteAgents => 'Fjärragenter';
+
+  @override
+  String get a2aConnectAgent => 'Anslut agent';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Inga fjärragenter än. Anslut en agent som talar A2A så kan din ge den uppgifter.';
+
+  @override
+  String get a2aReachable => 'Nåbar för andra agenter';
+
+  @override
+  String get a2aReachableOff =>
+      'Av. Slå på det så kan agenter byggda någon annanstans ge en av dina agenter uppgifter via A2A-protokollet, med en nyckel du delar ut.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Uppgifter går till $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Använder en nyckel';
+
+  @override
+  String get a2aTurnOn => 'Slå på';
+
+  @override
+  String get a2aTurnOff => 'Stäng av';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Koppla från $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Din agent kan inte längre ge den uppgifter, och dess sparade nyckel raderas.';
+
+  @override
+  String get a2aTurnOffTitle => 'Stänga av A2A-åtkomst?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Agenter som använder den nuvarande nyckeln förlorar åtkomsten direkt.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Byta nyckel?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Den nuvarande nyckeln slutar fungera direkt. Ge den nya till varje agent som ska behålla åtkomst.';
+
+  @override
+  String get a2aNewKey => 'Ny nyckel';
+
+  @override
+  String get a2aCopied => 'Kopierat';
+
+  @override
+  String get a2aCardUrl => 'Agentkort';
+
+  @override
+  String get a2aKeyOnce =>
+      'Kopiera nyckeln nu: den visas bara den här gången. Den andra agenten skickar den som Bearer-token.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Nyckel som slutar på $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'En agent som talar A2A-protokollet. Den körs någon annanstans: bara det din agent skickar till den lämnar den här servern.';
+
+  @override
+  String get a2aAddress => 'Agentens adress eller kort-URL';
+
+  @override
+  String get a2aApiKeyOptional => 'API-nyckel, om den kräver en';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name ansluten';
+  }
+
+  @override
+  String get rooms => 'Rum';
+
+  @override
+  String get newRoom => 'Nytt rum';
+
+  @override
+  String get editRoom => 'Redigera rum';
+
+  @override
+  String get createRoom => 'Skapa rum';
+
+  @override
+  String get roomName => 'Namn';
+
+  @override
+  String get roomNameHint => 'Valfritt: annars efter agenterna';
+
+  @override
+  String get roomAgents => 'Agenter i rummet (minst två)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Prata med flera agenter samtidigt. Nämn en med @ så svarar den; agenterna lämnar över ordet till varandra på samma sätt.';
+
+  @override
+  String get roomsEmpty =>
+      'Samla flera agenter i en chatt och nämn vem som ska svara.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Rum behöver minst två agenter. Lägg till en agent till först.';
+
+  @override
+  String get roomComposerHint =>
+      'Skriv till rummet. Skriv @ för att välja vem som svarar';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name svarar';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Ta bort $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Rummet och dess meddelanden tas bort. Agenterna och deras egna chattar finns kvar.';
+
+  @override
+  String get runKindAll => 'Allt';
+
+  @override
+  String get runKindMessages => 'Meddelanden';
+
+  @override
+  String get runKindAutomated => 'Automatiska';
+
+  @override
+  String get approvalMode => 'Godkännanden';
+
+  @override
+  String get approvalModeDescription =>
+      'Hur varje agent frågar innan känsliga verktyg körs.';
+
+  @override
+  String get approvalModeManual => 'Fråga mig';
+
+  @override
+  String get approvalModeSmart => 'Smart';
+
+  @override
+  String get approvalModeOff => 'Av';
+
+  @override
+  String get approvalModeManualHint => 'Du godkänner varje känslig åtgärd.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'En snabb modell godkänner det som är uppenbart säkert; resten bestämmer du.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Körs utan att fråga, utom för skyddade filer och riskabla mål.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Kräver en snabb modell under Inställningar › Modeller.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Detta rör en skyddad fil, till exempel nycklar eller inloggningsuppgifter.';
+
+  @override
+  String get approvalRuleAdd => 'Lägg till regel';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Tillåt $tool från och med nu';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Alla agenter';
+
+  @override
+  String get approvalRuleEveryCall => 'Alla anrop';
+
+  @override
+  String get approvalRulePattern => 'Kommando- eller sökvägsmönster';
+
+  @override
+  String get approvalRuleSave => 'Spara regel';
+
+  @override
+  String get approvalRuleTool => 'Verktyg';
+
+  @override
+  String get approvalRules => 'Regler';
+
+  @override
+  String get approvalRulesDescription =>
+      'Tillåt eller blockera ett verktyg för matchande kommandon eller sökvägar. Blockeringsregler vinner.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Inga regler än. Välj ”Tillåt alltid” på en förfrågan för att lägga till en.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Den snabba modellen var inte säker på att detta är ofarligt.';
+
+  @override
+  String get dictate => 'Diktera';
+
+  @override
+  String get effortLow => 'Låg';
+
+  @override
+  String get effortMedium => 'Medel';
+
+  @override
+  String get effortHigh => 'Hög';
+
+  @override
+  String get reasoningEffort => 'Tankeansträngning';
+
+  @override
+  String get logins => 'Inloggningar';
+
+  @override
+  String get passwordManagers => 'Lösenordshanterare';
+
+  @override
+  String get savedLoginAdd => 'Lägg till inloggning';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Lämna tomt för att behålla det sparade lösenordet.';
+
+  @override
+  String get savedLoginName => 'Namn (valfritt)';
+
+  @override
+  String get savedLoginSite => 'Webbplats';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Dina agenter kan logga in på webbplatsen utan att någonsin se lösenordet.';
+
+  @override
+  String get savedLogins => 'Sparade inloggningar';
+
+  @override
+  String get savedLoginsEmpty => 'Inga sparade inloggningar än.';
 }

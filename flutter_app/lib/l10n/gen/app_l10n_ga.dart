@@ -50,10 +50,6 @@ class AppL10nGa extends AppL10n {
       'Tá múnla AI ag teastáil ó NeoAgent le freagairt. Cuir eochair API leis ó sholáthraí ar nós OpenAI, Anthropic nó Google.';
 
   @override
-  String get noAiModelAdminHint =>
-      'Mar riarthóir is féidir leat soláthraithe a shocrú do gach duine faoi Riarachán → Soláthraithe.';
-
-  @override
   String get addApiKey => 'Cuir eochair API leis';
 
   @override
@@ -398,7 +394,7 @@ class AppL10nGa extends AppL10n {
   String get addSomeoneOrAGroup => 'Cuir duine nó grúpa leis';
 
   @override
-  String get addTask => 'Cuir Tasc leis';
+  String get addTask => 'Cuir Gnáthamh leis';
 
   @override
   String get addTests => 'Cuir tástálacha leis';
@@ -537,10 +533,6 @@ class AppL10nGa extends AppL10n {
   String get allTime => 'An t-am ar fad';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Ceadaítear gach uirlis - is féidir leis an ngníomhaire aon chumas a úsáid gan ceist a chur. ';
-
-  @override
   String get allow => 'Ceadaigh';
 
   @override
@@ -596,13 +588,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get alwaysAllow => 'Ceadaigh i gcónaí';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Sábhálann \"Ceadaigh i gcónaí\" an polasaí go buan - is féidir leat é a athrú sna Socruithe.';
-
-  @override
-  String get alwaysAsk => 'Iarr i gcónaí';
 
   @override
   String get alwaysEngage => 'Bígí i gcónaí';
@@ -1975,7 +1960,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Roghnaigh conas ba cheart tús a chur leis an tasc seo. Ní ritheann láimhe ach ar Rith Anois. Tá an sceideal bunaithe ar am. Spreagann comhtháthú tine ó aipeanna oifigiúla ceangailte.';
+      'Roghnaigh conas ba cheart tús a chur leis an ngnáthamh seo. Ní ritheann láimhe ach ar Rith Anois. Tá an sceideal bunaithe ar am. Spreagann truicir chomhtháthaithe ó aipeanna oifigiúla ceangailte.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2617,10 +2602,6 @@ class AppL10nGa extends AppL10n {
       'cruthaigh pasfhocal nó nasc soláthraí eile roimh an modh sínithe isteach seo a bhaint';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Cruthaigh tasc agus an gníomhaire seo roghnaithe.';
-
-  @override
   String get createLink => 'Cruthaigh nasc';
 
   @override
@@ -2789,9 +2770,6 @@ class AppL10nGa extends AppL10n {
       'Teorainneacha ráta réamhshocraithe sábháilte.';
 
   @override
-  String get defaultRecommended => 'Réamhshocrú (molta)';
-
-  @override
   String get defaultRouting => 'Ródú Réamhshocraithe';
 
   @override
@@ -2859,7 +2837,7 @@ class AppL10nGa extends AppL10n {
   String get deleteSkill => 'An bhfuil fonn ort scil a scriosadh?';
 
   @override
-  String get deleteTask => 'An bhfuil fonn ort an tasc a scriosadh?';
+  String get deleteTask => 'An bhfuil fonn ort an gnáthamh a scriosadh?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3107,7 +3085,7 @@ class AppL10nGa extends AppL10n {
   String get editMcpServer => 'Cuir Freastalaí MCP in eagar';
 
   @override
-  String get editTask => 'Cuir Tasc in Eagar';
+  String get editTask => 'Cuir Gnáthamh in Eagar';
 
   @override
   String editedArg1(Object? arg1) {
@@ -3297,14 +3275,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get everyRunOnThisServerAll =>
       'Gach rith ar an bhfreastalaí seo, an t-am ar fad.';
-
-  @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Éilíonn gach uirlis íogair ceadú, gach uair.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Ritheann gach uirlis gan a iarraidh, ach amháin na cinn an duine ';
 
   @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
@@ -3680,9 +3650,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Ainm úsáideora GitHub a d\'oscail an cheist';
-
-  @override
-  String get globalSecurityMode => 'Modh slándála domhanda';
 
   @override
   String get gmailMessageReceived => 'Fuarthas Teachtaireacht Gmail';
@@ -5098,10 +5065,6 @@ class AppL10nGa extends AppL10n {
       'Níl aon soláthraí AI cumraithe, mar sin comhrá agus teachtaireachtaí ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Gan aon leideanna formheasa - ritheann gníomhaire gan bhriseadh.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Níor mheaitseáil aon sócmhainn scaoilte $arg1 leis an ardán seo.';
   }
@@ -5367,11 +5330,6 @@ class AppL10nGa extends AppL10n {
   String get noSummaryAvailable => 'Níl achoimre ar fáil.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Níl aon tascanna le haghaidh $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Ní thagann aon uirlis le \"$arg1\".';
   }
@@ -5440,9 +5398,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get nothingHereYet => 'Ní dhéanfaidh aon ní anseo go fóill.';
-
-  @override
-  String get nothingHereYet2 => 'Ní dhéanfaidh aon ní anseo go fóill';
 
   @override
   String get nothingMatches => 'Ní mheaitseálann tada';
@@ -5675,7 +5630,7 @@ class AppL10nGa extends AppL10n {
   String get orAnswerInYourOwnWords => 'Nó freagair i d’fhocail féin';
 
   @override
-  String get orBuildYourOwnTask => 'Nó tóg do thasc féin';
+  String get orBuildYourOwnTask => 'Nó tóg do ghnáthamh féin';
 
   @override
   String get orContinueWith => 'nó ar aghaidh le';
@@ -5788,7 +5743,7 @@ class AppL10nGa extends AppL10n {
   String get pauseLiveUpdates => 'Cuir nuashonruithe beo ar sos';
 
   @override
-  String get pauseTaskLoop => 'Cuir lúb tascanna ar sos';
+  String get pauseTaskLoop => 'Cuir lúb gnáthamh ar sos';
 
   @override
   String get paused => 'Sos';
@@ -5865,7 +5820,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Roghnaigh ceann amháin chun an tasc a líonadh. Is féidir leat gach rud a tweak ina dhiaidh sin.';
+      'Roghnaigh ceann amháin chun an gnáthamh a líonadh. Is féidir leat gach rud a tweak ina dhiaidh sin.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Piocann suas an áit a d\'fhág tú';
@@ -5897,14 +5852,14 @@ class AppL10nGa extends AppL10n {
   String get pleaseEnterAPrompt => 'Cuir isteach leid.';
 
   @override
-  String get pleaseEnterATaskName => 'Cuir isteach ainm taisc le do thoil.';
+  String get pleaseEnterATaskName => 'Cuir isteach ainm gnáthaimh le do thoil.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Cuir isteach an t-ábhar cuimhne.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Cuir isteach cén uair ba cheart don tasc a bheith ar siúl.';
+      'Cuir isteach cén uair ba cheart don ghnáthamh a bheith ar siúl.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6215,10 +6170,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Diúltaigh seoladh mura n-uasghrádaíonn an nasc go TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'beag beann ar na socruithe in aghaidh na catagóire thíos.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -6879,6 +6830,13 @@ class AppL10nGa extends AppL10n {
       'Seol iarratais POST / PUT / DELETE chuig APInna seachtracha.';
 
   @override
+  String get chatModerationCategory => 'Modhnóireacht comhrá';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Teachtaireachtaí, cainéil agus róil a scriosadh, róil ball a athrú, agus daoine a chur ar sos, a chaitheamh amach nó a thoirmeasc ar do fhreastalaithe Discord.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Seol an nasc seo chuig an duine amháin a bhfuil sé i gceist dó. Taispeántar uair amháin é; ';
 
@@ -7170,7 +7128,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Léim an tasc seo sula dtugann sé glaoch ar an tsamhail.';
+      'Léim an gnáthamh seo sula dtugann sé glaoch ar an tsamhail.';
 
   @override
   String get slackMessageReceived => 'Fuarthas Teachtaireacht Dhílis';
@@ -7325,7 +7283,7 @@ class AppL10nGa extends AppL10n {
       'Tosaigh an freastalaí níos déanaí ón liosta a luaithe a shábhálfar an cumraíocht.';
 
   @override
-  String get startWithARecommendedTask => 'Tosaigh le tasc molta';
+  String get startWithARecommendedTask => 'Tosaigh le gnáthamh molta';
 
   @override
   String get startingAndroid => 'Tosaigh Android';
@@ -7430,10 +7388,10 @@ class AppL10nGa extends AppL10n {
   String get subAgent => 'Fo-ghníomhaire';
 
   @override
-  String get subagentUpdate => 'Nuashonrú subagent';
+  String get subAgents => 'Fo-ghníomhairí';
 
   @override
-  String get subagentUpdate2 => 'Nuashonrú subagent.';
+  String get subagentUpdate => 'Nuashonrú subagent';
 
   @override
   String get successRate => 'Ráta ratha';
@@ -7479,11 +7437,11 @@ class AppL10nGa extends AppL10n {
   String get tagsOnly => 'Clibeanna amháin';
 
   @override
-  String get tasks => 'Tascanna';
+  String get tasks => 'Gnáthaimh';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Ritheann tascanna leo féin agus cuireann siad teachtaireacht chugat leis an ';
+      'Ritheann gnáthaimh leo féin agus cuireann siad teachtaireacht chugat leis an ';
 
   @override
   String get teach => 'Múin';
@@ -7561,11 +7519,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Léann an gníomhaire amanna a luann tú, agus reáchtálann sé tascanna sceidealaithe, sa chrios ama seo.';
-
-  @override
-  String get theAgentWillAskBeforeEvery =>
-      'Iarrfaidh an gníomhaire roimh gach uirlis íogair, ';
+      'Léann an gníomhaire amanna a luann tú, agus reáchtálann sé gnáthaimh sceidealaithe, sa chrios ama seo.';
 
   @override
   String get theAgentWillIgnoreThisSkill =>
@@ -8013,11 +7967,11 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Níl aon rith críochnaithe fós ag an tasc seo, mar sin tosaíonn sé fós ag an ';
+      'Níl aon rith críochnaithe fós ag an ngnáthamh seo, mar sin tosaíonn sé fós ag an ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Ní bheidh an tasc seo ar siúl ach amháin nuair a bhrúnn tú Rith Anois.';
+      'Ní bheidh an gnáthamh seo ar siúl ach amháin nuair a bhrúnn tú Rith Anois.';
 
   @override
   String get thisWeek => 'an tseachtain seo';
@@ -8541,10 +8495,6 @@ class AppL10nGa extends AppL10n {
       'bain úsáid as, nó déan an rud céanna do do chomhpháirtithe.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Úsáid socruithe in aghaidh na catagóire thíos.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Úsáid réamhshocraithe Socruithe ($arg1)';
   }
@@ -8852,10 +8802,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'cé a bhainistíonn an cuntas seo múchta: ';
-
-  @override
   String get whoManagesWhom => 'Cé a bhainistíonn cé';
 
   @override
@@ -9011,7 +8957,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Ní dhéantar do shuíomh a rianú go leanúnach nó a stóráil ar ár bhfreastalaithe. Ní úsáidimid é ach go háitiúil chun seiceáil i gcoinne do thascanna gníomhacha.';
+      'Ní dhéantar do shuíomh a rianú go leanúnach nó a stóráil ar ár bhfreastalaithe. Ní úsáidimid é ach go háitiúil chun seiceáil i gcoinne do ghnáthaimh ghníomhacha.';
 
   @override
   String get yourManager => 'do bhainisteoir';
@@ -9086,10 +9032,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get readyToSignIn => 'Réidh le síniú isteach';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Athraigh go \"Réamhshocrú\" nó \"Iarr i gcónaí\" chun seiceálacha formheasa a athchumasú.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -9232,10 +9174,6 @@ class AppL10nGa extends AppL10n {
       'Níl aon chomhtháthú oifigiúil ar fáil go fóill.';
 
   @override
-  String get noMcpServersConfiguredYetAddOne =>
-      'Níl aon fhreastalaí MCP cumraithe fós. Cuir ceann amháin leis chun a chuid uirlisí a nochtadh.';
-
-  @override
   String get addAnMcpServerOrInstallA =>
       'Cuir freastalaí MCP leis nó suiteáil scil le tosú.';
 
@@ -9339,7 +9277,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Úsáideann tascanna AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.';
+      'Úsáideann gnáthaimh AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.';
 
   @override
   String get waitingForRunEvents => 'Ag fanacht le himeachtaí a rith...';
@@ -9380,7 +9318,7 @@ class AppL10nGa extends AppL10n {
   String get inProgress => 'Ar siúl';
 
   @override
-  String get taskTrigger => 'Truicear tasc';
+  String get taskTrigger => 'Truicear gnáthaimh';
 
   @override
   String get bearerToken => 'Comhartha iompróra';
@@ -10081,7 +10019,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Úsáidtear é nuair nach roghnaíonn comhrá nó tasc a mhúnla féin.';
+      'Úsáidtear é nuair nach roghnaíonn comhrá nó gnáthamh a mhúnla féin.';
 
   @override
   String get settingsModelPool => 'Samhail linn snámha';
@@ -10209,14 +10147,14 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Comharthaí a sheolann an guthán seo chuig do ghníomhairí ionas gur féidir le tascanna freagairt dóibh.';
+      'Comharthaí a sheolann an guthán seo chuig do ghníomhairí ionas gur féidir le gnáthaimh freagairt dóibh.';
 
   @override
   String get settingsLocationTriggers => 'Truicear suímh';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Seiceálann sé do shuíomh timpeall gach cúpla nóiméad i gcoinne na n-áiteanna a bhféachann do thascanna orthu.';
+      'Seiceálann sé do shuíomh timpeall gach cúpla nóiméad i gcoinne na n-áiteanna a bhféachann do ghnáthaimh orthu.';
 
   @override
   String get settingsNotificationTriggers => 'Spreagann fógra';
@@ -10449,7 +10387,7 @@ class AppL10nGa extends AppL10n {
   String get triggerSectionDevices => 'Gléasanna agus áiteanna';
 
   @override
-  String get triggerSectionTasks => 'Tascanna';
+  String get triggerSectionTasks => 'Gnáthaimh';
 
   @override
   String get messagingMemberJoined => 'Chuaigh ball isteach';
@@ -10642,11 +10580,11 @@ class AppL10nGa extends AppL10n {
       'Rith nuair a nascann nó nuair a dhícheanglaíonn do ghléas inchaite.';
 
   @override
-  String get taskRunFinished => 'Chríochnaigh tasc eile';
+  String get taskRunFinished => 'Chríochnaigh gnáthamh eile';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Rith tar éis tasc eile a chríochnú, a éiríonn, nó go mainneoidh sé.';
+      'Rith tar éis gnáthamh eile a chríochnú, a éiríonn, nó go mainneoidh sé.';
 
   @override
   String get appPackageOptional => 'Pacáiste aip (roghnach)';
@@ -10807,7 +10745,7 @@ class AppL10nGa extends AppL10n {
   String get wearableDisconnects => 'Dínascann';
 
   @override
-  String get sourceTask => 'Tar éis tasc';
+  String get sourceTask => 'Tar éis gnáthaimh';
 
   @override
   String get taskOutcome => 'Toradh';
@@ -10868,11 +10806,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get installingSkill => 'Ag suiteáil…';
-
-  @override
-  String installedSkillArg1(Object? arg1) {
-    return 'Suiteáilte $arg1';
-  }
 
   @override
   String skillsShInstallsArg1(Object? arg1) {
@@ -11217,7 +11150,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Na gnéithe atá socraithe agat, mar thascanna, scileanna agus comhtháthuithe';
+      'Na gnéithe atá socraithe agat, mar ghnáthaimh, scileanna agus comhtháthuithe';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11357,7 +11290,7 @@ class AppL10nGa extends AppL10n {
   String get sharedUsageFeatureAgents => 'Níos mó ná gníomhaire amháin';
 
   @override
-  String get sharedUsageFeatureTasks => 'Tascanna sceidealaithe';
+  String get sharedUsageFeatureTasks => 'Gnáthaimh';
 
   @override
   String get sharedUsageFeatureSkills => 'Scileanna';
@@ -11770,7 +11703,7 @@ class AppL10nGa extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11838,8 +11771,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12319,7 +12252,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12359,7 +12292,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -12685,12 +12618,6 @@ class AppL10nGa extends AppL10n {
   String get skillsOnSkillsSh => 'Ar skills.sh';
 
   @override
-  String get skillsBuiltinLibraries => 'Leabharlanna ionsuite';
-
-  @override
-  String get skillsBuiltinReinstall => 'Nuashonraigh';
-
-  @override
   String get skillsSearchHint => 'Cuardaigh scileanna nó skills.sh';
 
   @override
@@ -12763,42 +12690,8 @@ class AppL10nGa extends AppL10n {
   String get skillLibraryUpload => 'Uaslódáil leabharlann scileanna';
 
   @override
-  String get skillLibraryUploadSubtitle =>
-      'Zip d’fhillteáin scileanna, gach ceann le SKILL.md';
-
-  @override
-  String get skillLibraryUploadHint =>
-      'Cuir fillteán scileanna i zip, mar shampla fillteán .claude/skills nó stór iomlán. Déantar scil de gach fillteán a bhfuil SKILL.md ann, agus tagann na comhaid in aice leis leis. Má uaslódáiltear leabharlann arís, cuirtear í in ionad an tseanleagain.';
-
-  @override
-  String get skillLibraryChooseZip => 'Roghnaigh comhad .zip';
-
-  @override
-  String get skillLibraryChangeFile => 'Athraigh';
-
-  @override
-  String get skillLibraryName => 'Ainm na leabharlainne';
-
-  @override
-  String get skillLibraryNameHelp =>
-      'Fág folamh chun ainm an chomhaid a úsáid.';
-
-  @override
   String get skillLibraryUnreadable =>
       'Níorbh fhéidir an comhad a léamh. Bain triail as é a roghnú arís.';
-
-  @override
-  String skillLibraryInstalledCount(int count) {
-    return 'Scileanna suiteáilte: $count';
-  }
-
-  @override
-  String skillLibraryInstalledInto(int count, String library) {
-    return 'Suiteáilte i $library: $count';
-  }
-
-  @override
-  String get skillLibraryRemovedTitle => 'Bainte, níl siad sa zip a thuilleadh';
 
   @override
   String get skillLibrarySkippedTitle => 'Scipeáilte';
@@ -12806,19 +12699,6 @@ class AppL10nGa extends AppL10n {
   @override
   String skillLibrarySkillCount(int count) {
     return 'Scileanna: $count';
-  }
-
-  @override
-  String skillLibraryOffCount(int count) {
-    return 'As: $count';
-  }
-
-  @override
-  String get skillLibraryDelete => 'Scrios an leabharlann';
-
-  @override
-  String skillLibraryDeleteBody(int count, String library) {
-    return 'Baintear gach scil ó $library ($count).';
   }
 
   @override
@@ -13068,4 +12948,857 @@ class AppL10nGa extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+
+  @override
+  String get adminCreateUserPasswordHelp =>
+      'Empty generates a one-time password.';
+
+  @override
+  String get adminCreateUserOneTimePasswordHelp =>
+      'The person must change this one-time password after signing in.';
+
+  @override
+  String get passwordChangeRequiredTitle => 'Choose a new password';
+
+  @override
+  String get passwordChangeRequiredBody =>
+      'This account is using a one-time password. Choose a new password before continuing.';
+
+  @override
+  String get loginLinkTitle => 'Sign in with this link?';
+
+  @override
+  String get loginLinkBody =>
+      'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.';
+
+  @override
+  String get adminProvidersModels => 'AI models';
+
+  @override
+  String get adminProvidersFeatures => 'Features';
+
+  @override
+  String get adminProvidersAdvanced => 'Address overrides';
+
+  @override
+  String get adminModelSetupDone =>
+      'An AI model works now, so NeoAgent can answer again.';
+
+  @override
+  String get adminModelSetupBackToChat => 'Back to chat';
+
+  @override
+  String get adminModelSetupNoProvider =>
+      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+
+  @override
+  String get adminModelSetupNoModel =>
+      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+
+  @override
+  String get adminModelSetupOpenModels => 'Open Models';
+
+  @override
+  String get noAiModelChatBodyAdmin =>
+      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+
+  @override
+  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+
+  @override
+  String get noAiModelJustForMe => 'Just for me';
+
+  @override
+  String get onboardingEyebrowServer => 'Your server';
+
+  @override
+  String get onboardingServerTitle => 'Connect an AI for everyone.';
+
+  @override
+  String get onboardingServerDescription =>
+      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+
+  @override
+  String onboardingServerKeyNoModels(String providers) {
+    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+  }
+
+  @override
+  String get onboardingServerMoreProviders => 'More providers';
+
+  @override
+  String get onboardingServerJustForMe => 'Only for my account';
+
+  @override
+  String get onboardingServerJustForMeHint =>
+      'Sign in or use your own key. Other accounts won\'t use it.';
+
+  @override
+  String get onboardingServerLaterHint =>
+      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+
+  @override
+  String get onboardingServerNeedsKey => 'API key';
+
+  @override
+  String get onboardingServerNeedsAddress => 'Server address';
+
+  @override
+  String get replaceKey => 'Replace';
+
+  @override
+  String get onboardingModelNoSharedHint =>
+      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+
+  @override
+  String get onboardingAlmostDescriptionAdmin =>
+      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+
+  @override
+  String get onboardingOpenProviders => 'Set up providers';
+
+  @override
+  String get catalogCategoryEngineering => 'Engineering';
+
+  @override
+  String get catalogCategoryProductivity => 'Productivity';
+
+  @override
+  String get catalogCategoryDesign => 'Design';
+
+  @override
+  String get catalogCategoryFinance => 'Finance';
+
+  @override
+  String get catalogCategoryGrowth => 'Growth';
+
+  @override
+  String get catalogCategoryData => 'Data';
+
+  @override
+  String get catalogCategoryAutomation => 'Automation';
+
+  @override
+  String get catalogCategoryTools => 'Tools';
+
+  @override
+  String get catalogCategoryWeb => 'Web';
+
+  @override
+  String get catalogCategoryModels => 'Models';
+
+  @override
+  String get mcpApps => 'Apps';
+
+  @override
+  String get mcpSuggested => 'Suggested for you';
+
+  @override
+  String get mcpNotConnected => 'Not connected';
+
+  @override
+  String get mcpNoServersYet =>
+      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+
+  @override
+  String get mcpNoAppsMatch => 'No apps match.';
+
+  @override
+  String get mcpAuthSignIn => 'Sign in';
+
+  @override
+  String get mcpAuthToken => 'API token';
+
+  @override
+  String get mcpAuthOpen => 'No sign-in';
+
+  @override
+  String mcpAppConnected(String name) {
+    return '$name is connected';
+  }
+
+  @override
+  String mcpServersConnected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servers connected',
+      one: '1 server connected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcpConnectApp(String name) {
+    return 'Connect $name';
+  }
+
+  @override
+  String get mcpTokenHint =>
+      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+
+  @override
+  String get mcpWhereToGetToken => 'Where to get it';
+
+  @override
+  String get mcpConnectCustom => 'Connect custom MCP';
+
+  @override
+  String get mcpPasteSubtitle =>
+      'Paste a server URL, an mcp.json, or a claude mcp add command';
+
+  @override
+  String get mcpPasteHint => 'https://mcp.example.com/mcp';
+
+  @override
+  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+
+  @override
+  String get mcpPasteTokenMissing =>
+      'The snippet leaves the token out. Paste it here.';
+
+  @override
+  String mcpConnectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connect $count',
+      one: 'Connect',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcpSetUpManually => 'Set up manually';
+
+  @override
+  String get mcpSkippedLocalProcess =>
+      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+
+  @override
+  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+
+  @override
+  String get mcpToolsTitle => 'Tools';
+
+  @override
+  String get mcpToolsWhenRunning =>
+      'Start the server to choose which of its tools the agent may use.';
+
+  @override
+  String mcpToolsOnCount(int on, int total) {
+    return '$on of $total on';
+  }
+
+  @override
+  String get mcpToolsAllOn => 'Turn all on';
+
+  @override
+  String get mcpToolsAllOff => 'Turn all off';
+
+  @override
+  String get mcpTransport => 'Transport';
+
+  @override
+  String get mcpTransportStreamable => 'Streamable HTTP';
+
+  @override
+  String get mcpTransportSse => 'SSE';
+
+  @override
+  String get hubDiscoverTitle => 'Skill packs & plugins';
+
+  @override
+  String get hubNoMatches => 'No packages match.';
+
+  @override
+  String get hubKind => 'Kind';
+
+  @override
+  String get hubKindPlugins => 'Plugins';
+
+  @override
+  String get hubKindSkillPacks => 'Skill packs';
+
+  @override
+  String get hubSort => 'Sort';
+
+  @override
+  String get hubSortStars => 'Most starred';
+
+  @override
+  String get hubSortNewest => 'Newest';
+
+  @override
+  String get hubSortUpdated => 'Recently updated';
+
+  @override
+  String get hubTierVerified => 'Verified';
+
+  @override
+  String get hubTierCommunity => 'Community';
+
+  @override
+  String get hubCheckForUpdates => 'Check for updates';
+
+  @override
+  String hubUpdateAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Update $count',
+      one: 'Update 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubUpdateAllDone(int updated, int held) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated packages updated',
+      one: '1 package updated',
+      zero: 'Nothing updated',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      held,
+      locale: localeName,
+      other: ' · $held held for review',
+      zero: '',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get hubUpdateAvailable => 'Update';
+
+  @override
+  String get hubUpdateHeld => 'Update held';
+
+  @override
+  String get hubUpdateHeldBody =>
+      'This update was held because it looks riskier than the installed version.';
+
+  @override
+  String get hubUpdateNow => 'Update now';
+
+  @override
+  String get hubUpdateAnyway => 'Update anyway';
+
+  @override
+  String get hubReviewUpdate => 'Review update';
+
+  @override
+  String get hubAutoUpdate => 'Update automatically';
+
+  @override
+  String get hubViewSource => 'View source';
+
+  @override
+  String hubAddsServers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adds $count MCP servers',
+      one: 'Adds 1 MCP server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String hubRemoveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count skills and MCP servers are removed.',
+      one: 'Its skill and MCP servers are removed.',
+      zero: 'Its MCP servers are removed too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubPackageUpdated(String name) {
+    return '$name is updated';
+  }
+
+  @override
+  String hubPackageCurrent(String name) {
+    return '$name is up to date';
+  }
+
+  @override
+  String hubInstalled(String name) {
+    return '$name is installed';
+  }
+
+  @override
+  String get hubInstallFromLink => 'Install from link';
+
+  @override
+  String get hubInstallFromLinkSubtitle =>
+      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+
+  @override
+  String get hubInstallFromLinkHelp =>
+      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+
+  @override
+  String get hubCheckPackage => 'Check';
+
+  @override
+  String get hubChecking => 'Checking package';
+
+  @override
+  String get hubCheckingFiles => 'Downloading and checking every file…';
+
+  @override
+  String get hubInstallAnyway => 'Install anyway';
+
+  @override
+  String hubReplaces(String name) {
+    return 'Replaces the installed $name.';
+  }
+
+  @override
+  String get hubWhatItAdds => 'What it adds';
+
+  @override
+  String get hubHasSettings => 'Has a settings panel';
+
+  @override
+  String get hubContactsHosts => 'Talks to';
+
+  @override
+  String hubFindings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskNoneTitle => 'No issues found';
+
+  @override
+  String hubRiskNoneBody(int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: 'Checked $files files.',
+      one: 'Checked 1 file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskLowTitle => 'Minor notes';
+
+  @override
+  String hubRiskLowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things worth knowing, nothing that looks harmful.',
+      one: '1 thing worth knowing, nothing that looks harmful.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskMediumTitle => 'Review before installing';
+
+  @override
+  String hubRiskMediumBody(int count, int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files files',
+      one: '1 file',
+    );
+    return '$_temp0 in $_temp1. Read them before you continue.';
+  }
+
+  @override
+  String get hubRiskHighTitle => 'This looks risky';
+
+  @override
+  String hubRiskHighBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings match',
+      one: '1 finding matches',
+    );
+    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+  }
+
+  @override
+  String get hubSettingsSubtitle => 'Plugin settings';
+
+  @override
+  String get hubSettingsSaved => 'Settings saved';
+
+  @override
+  String get hubSettingsUnavailable =>
+      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+
+  @override
+  String get scanSecretFileAccess =>
+      'Reads secret files such as SSH keys or saved credentials';
+
+  @override
+  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+
+  @override
+  String get scanReverseShell => 'Opens a shell another computer can control';
+
+  @override
+  String get scanObfuscatedCode => 'Hides what its code does';
+
+  @override
+  String get scanDataExfiltration => 'Sends secrets or files to a server';
+
+  @override
+  String get scanSuspiciousEndpoint =>
+      'Talks to an address often used to collect data';
+
+  @override
+  String get scanPersistence => 'Sets itself to start automatically';
+
+  @override
+  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+
+  @override
+  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+
+  @override
+  String get scanPromptInjection =>
+      'Tells the agent to ignore its instructions or hide things';
+
+  @override
+  String get scanEmbeddedCredential => 'Contains a password or key';
+
+  @override
+  String get scanEncodedBlob => 'Contains a large encoded blob';
+
+  @override
+  String get scanBinaryExecutable => 'Ships a compiled program';
+
+  @override
+  String get scanUnsafeCommandTemplate =>
+      'Builds commands from unchecked input';
+
+  @override
+  String get scanUntrustedDependency =>
+      'Installs software from outside the usual registries';
+
+  @override
+  String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Bosca poist dá chuid féin; fanann freagraí sa snáithe';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Roghnaigh bosca poist nach n-úsáideann ach $agent. Freagraíonn sé ríomhphost nua ó dhaoine a cheadaíonn tú, sa snáithe céanna, agus ní scríobhann sé chuig aon duine eile.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Roghnaigh an bosca poist ar féidir le gach duine ar an bhfreastalaí seo scríobh chuige. Ní fhaigheann gach duine freagraí ach ag a sheoladh féin.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Bosca poist amháin ar féidir le duine ar bith ar an bhfreastalaí seo scríobh chuige';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Ní ghlacann an freastalaí ríomhphoist leis an síniú isteach seo a thuilleadh. Cruthaigh pasfhocal aip nua agus cuir isteach arís é.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Socraigh bosca poist';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Athraigh bosca poist';
+
+  @override
+  String get remoteAgents => 'Gníomhairí cianda';
+
+  @override
+  String get a2aConnectAgent => 'Ceangail gníomhaire';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Níl aon ghníomhairí cianda fós. Ceangail gníomhaire a labhraíonn A2A agus féadfaidh do cheann obair a thabhairt dó.';
+
+  @override
+  String get a2aReachable => 'Inrochtana ag gníomhairí eile';
+
+  @override
+  String get a2aReachableOff =>
+      'As. Cas air é agus féadfaidh gníomhairí a tógadh in áit eile tascanna a thabhairt do cheann de do ghníomhairí thar phrótacal A2A, le heochair a thugann tú amach.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Téann tascanna chuig $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Úsáideann eochair';
+
+  @override
+  String get a2aTurnOn => 'Cas air';
+
+  @override
+  String get a2aTurnOff => 'Cas as';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Dícheangail $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Ní féidir le do ghníomhaire obair a thabhairt dó a thuilleadh, agus scriostar a eochair stóráilte.';
+
+  @override
+  String get a2aTurnOffTitle => 'Cas as rochtain A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Cailleann gníomhairí a úsáideann an eochair reatha rochtain láithreach.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Cuir eochair nua in áit?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Stopann an eochair reatha ag obair láithreach. Tabhair an ceann nua do gach gníomhaire ar chóir rochtain a choinneáil.';
+
+  @override
+  String get a2aNewKey => 'Eochair nua';
+
+  @override
+  String get a2aCopied => 'Cóipeáilte';
+
+  @override
+  String get a2aCardUrl => 'Cárta gníomhaire';
+
+  @override
+  String get a2aKeyOnce =>
+      'Cóipeáil an eochair anois: ní thaispeántar í ach an uair seo. Seolann an gníomhaire eile í mar chomhartha Bearer.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Eochair a chríochnaíonn le $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Gníomhaire a labhraíonn prótacal A2A. Ritheann sé in áit eile: ní fhágann ach an rud a sheolann do ghníomhaire chuige an freastalaí seo.';
+
+  @override
+  String get a2aAddress => 'Seoladh an ghníomhaire nó URL an chárta';
+
+  @override
+  String get a2aApiKeyOptional => 'Eochair API, má iarrann sé ceann';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name ceangailte';
+  }
+
+  @override
+  String get rooms => 'Seomraí';
+
+  @override
+  String get newRoom => 'Seomra nua';
+
+  @override
+  String get editRoom => 'Cuir an seomra in eagar';
+
+  @override
+  String get createRoom => 'Cruthaigh seomra';
+
+  @override
+  String get roomName => 'Ainm';
+
+  @override
+  String get roomNameHint => 'Roghnach: ainmnithe as a ghníomhairí murach sin';
+
+  @override
+  String get roomAgents => 'Gníomhairí sa seomra (dhá cheann ar a laghad)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Labhair le roinnt gníomhairí le chéile. Luaigh ceann le @ chun go bhfreagróidh sé; tugann na gníomhairí an seal dá chéile ar an mbealach céanna.';
+
+  @override
+  String get roomsEmpty =>
+      'Cuir roinnt gníomhairí in aon chomhrá amháin agus luaigh cé ba chóir a fhreagairt.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Teastaíonn dhá ghníomhaire ar a laghad ó sheomraí. Cuir gníomhaire eile leis ar dtús.';
+
+  @override
+  String get roomComposerHint =>
+      'Scríobh chuig an seomra. Clóscríobh @ chun an freagróir a roghnú';
+
+  @override
+  String roomReplying(Object? name) {
+    return 'Tá $name ag freagairt';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Scrios $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Scriostar an seomra agus a theachtaireachtaí. Fanann na gníomhairí agus a gcomhráite féin.';
+
+  @override
+  String get runKindAll => 'Gach rud';
+
+  @override
+  String get runKindMessages => 'Teachtaireachtaí';
+
+  @override
+  String get runKindAutomated => 'Uathoibríoch';
+
+  @override
+  String get approvalMode => 'Ceaduithe';
+
+  @override
+  String get approvalModeDescription =>
+      'Conas a fhiafraíonn gach gníomhaire sula ritheann uirlisí íogaire.';
+
+  @override
+  String get approvalModeManual => 'Fiafraigh díom';
+
+  @override
+  String get approvalModeSmart => 'Cliste';
+
+  @override
+  String get approvalModeOff => 'As';
+
+  @override
+  String get approvalModeManualHint => 'Ceadaíonn tusa gach gníomh íogair.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Ceadaíonn samhail thapa an méid atá soiléir sábháilte; socraíonn tusa an chuid eile.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Ritheann gan fiafraí, ach amháin le comhaid chosanta agus spriocanna contúirteacha.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Teastaíonn samhail thapa faoi Socruithe › Múnlaí.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Baineann sé seo le comhad cosanta, mar eochracha nó dintiúir.';
+
+  @override
+  String get approvalRuleAdd => 'Cuir riail leis';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Ceadaigh $tool as seo amach';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Gach gníomhaire';
+
+  @override
+  String get approvalRuleEveryCall => 'Gach glao';
+
+  @override
+  String get approvalRulePattern => 'Patrún ordaithe nó cosáin';
+
+  @override
+  String get approvalRuleSave => 'Sábháil an riail';
+
+  @override
+  String get approvalRuleTool => 'Uirlis';
+
+  @override
+  String get approvalRules => 'Rialacha';
+
+  @override
+  String get approvalRulesDescription =>
+      'Ceadaigh nó blocáil uirlis d’orduithe nó cosáin a mheaitseálann. Buann rialacha blocála.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Níl rialacha ann fós. Roghnaigh “Ceadaigh i gcónaí” ar iarratas chun ceann a chur leis.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Ní raibh an tsamhail thapa cinnte go bhfuil sé seo sábháilte.';
+
+  @override
+  String get dictate => 'Deachtaigh';
+
+  @override
+  String get effortLow => 'Íseal';
+
+  @override
+  String get effortMedium => 'Meánach';
+
+  @override
+  String get effortHigh => 'Ard';
+
+  @override
+  String get reasoningEffort => 'Iarracht smaointeoireachta';
+
+  @override
+  String get logins => 'Logálacha isteach';
+
+  @override
+  String get passwordManagers => 'Bainisteoirí pasfhocal';
+
+  @override
+  String get savedLoginAdd => 'Cuir logáil isteach leis';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Fág folamh chun an pasfhocal sábháilte a choinneáil.';
+
+  @override
+  String get savedLoginName => 'Ainm (roghnach)';
+
+  @override
+  String get savedLoginSite => 'Suíomh gréasáin';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Is féidir le do ghníomhairí logáil isteach ar an suíomh seo gan an pasfhocal a fheiceáil riamh.';
+
+  @override
+  String get savedLogins => 'Logálacha isteach sábháilte';
+
+  @override
+  String get savedLoginsEmpty => 'Níl aon logáil isteach sábháilte fós.';
 }

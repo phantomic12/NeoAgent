@@ -72,7 +72,7 @@ func SetPasswordTx(ctx context.Context, tx *sql.Tx, id userid.ID, password strin
 	if err != nil {
 		return err
 	}
-	_, err = tx.ExecContext(ctx, `UPDATE users SET password = ?, password_login_enabled = 1 WHERE id = ?`, hash, n)
+	_, err = tx.ExecContext(ctx, `UPDATE users SET password = ?, password_login_enabled = 1, must_change_password = 0 WHERE id = ?`, hash, n)
 	return err
 }
 

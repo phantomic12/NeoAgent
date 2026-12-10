@@ -1,8 +1,10 @@
 part of 'main.dart';
 
-/// The three kinds of tool on the Tools page, one tab each. skills.sh lives
-/// inside the Skills tab, next to the skills already installed.
-enum _ToolsSegment { integrations, skills, mcp }
+/// The kinds of tool on the Tools page, one tab each. skills.sh lives inside
+/// the Skills tab, next to the skills already installed; remote agents are
+/// other agents (A2A) yours can hand work to; logins are the website logins
+/// and password managers the agent signs in with.
+enum _ToolsSegment { integrations, skills, mcp, remoteAgents, logins }
 
 class ToolsPanel extends StatefulWidget {
   const ToolsPanel({super.key, required this.controller});
@@ -18,17 +20,34 @@ class _ToolsPanelState extends State<ToolsPanel> {
   final FocusNode _searchFocus = FocusNode();
   late _ToolsSegment _segment;
   late AppSection _lastSection;
+  late Future<void> _remoteAgentsLoad;
+  late Future<List<_SavedLogin>> _savedLogins;
   String _query = '';
+  int _savedLoginCount = 0;
 
   @override
   void initState() {
     super.initState();
+    // The tab shows a failure when opened; until then it is not an error.
+    _loadRemoteAgents();
+    _loadSavedLogins();
     _lastSection = widget.controller.selectedSection;
     _segment = _segmentForSection(_lastSection);
     _searchController.addListener(() {
       final query = _searchController.text.trim();
       if (query != _query) setState(() => _query = query);
     });
+  }
+
+  void _loadRemoteAgents() {
+    _remoteAgentsLoad = widget.controller.refreshA2A()..ignore();
+  }
+
+  void _loadSavedLogins() {
+    _savedLogins = _fetchSavedLogins(widget.controller);
+    _savedLogins.then((logins) {
+      if (mounted) setState(() => _savedLoginCount = logins.length);
+    }, onError: (_) {});
   }
 
   @override
@@ -76,12 +95,8 @@ class _ToolsPanelState extends State<ToolsPanel> {
   List<OfficialIntegrationItem> _visibleIntegrations() {
     final items =
         widget.controller.officialIntegrations
-            .where(
-              (item) =>
-                  item.env.configured ||
-                  item.env.setupMode == 'user' ||
-                  item.isConnected,
-            )
+            .where(_integrationOffered)
+            .where((item) => !_isVaultIntegration(item))
             .where(
               (item) => _matches(<String>[
                 item.label,
@@ -158,6 +173,8 @@ class _ToolsPanelState extends State<ToolsPanel> {
                   _ToolsSegment.integrations: integrations.length,
                   _ToolsSegment.skills: _matchingSkillCount(),
                   _ToolsSegment.mcp: servers.length,
+                  _ToolsSegment.remoteAgents: controller.a2a.agents.length,
+                  _ToolsSegment.logins: _savedLoginCount,
                 },
               ),
               const SizedBox(height: 18),
@@ -171,9 +188,22 @@ class _ToolsPanelState extends State<ToolsPanel> {
                     controller: controller,
                     query: _query,
                   ),
-                  _ToolsSegment.mcp => ListView(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    children: _buildServers(controller, servers),
+                  _ToolsSegment.mcp => _McpTab(
+                    controller: controller,
+                    servers: servers,
+                    query: _query,
+                  ),
+                  _ToolsSegment.remoteAgents => _RemoteAgentsTab(
+                    controller: controller,
+                    load: _remoteAgentsLoad,
+                    onRetry: () => setState(_loadRemoteAgents),
+                    query: _query,
+                  ),
+                  _ToolsSegment.logins => _LoginsTab(
+                    controller: controller,
+                    logins: _savedLogins,
+                    onChanged: () => setState(_loadSavedLogins),
+                    query: _query,
                   ),
                 },
               ),
@@ -285,7 +315,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
         .toList();
     return <Widget>[
       if (connected.isNotEmpty) ...<Widget>[
-        _ToolsSectionHeader(
+        _ToolsSectionBar(
           title: appStrings.connected,
           count: connected.length,
         ),
@@ -293,33 +323,11 @@ class _ToolsPanelState extends State<ToolsPanel> {
         const SizedBox(height: 28),
       ],
       if (available.isNotEmpty) ...<Widget>[
-        _ToolsSectionHeader(
+        _ToolsSectionBar(
           title: appStrings.available,
           count: available.length,
         ),
         _IntegrationGrid(controller: controller, items: available),
-      ],
-    ];
-  }
-
-  List<Widget> _buildServers(
-    NeoAgentController controller,
-    List<McpServerItem> servers,
-  ) {
-    if (servers.isEmpty) {
-      return <Widget>[
-        _EmptyCard(
-          title: appStrings.nothingHereYet2,
-          subtitle: _query.isEmpty
-              ? appStrings.noMcpServersConfiguredYetAddOne
-              : appStrings.noMcpServersMatchThisSearch,
-        ),
-      ];
-    }
-    return <Widget>[
-      for (var index = 0; index < servers.length; index++) ...<Widget>[
-        _McpServerTile(controller: controller, server: servers[index]),
-        if (index < servers.length - 1) const SizedBox(height: 10),
       ],
     ];
   }
@@ -347,8 +355,13 @@ class _ToolsAddMenu extends StatelessWidget {
       menuChildren: <Widget>[
         MenuItemButton(
           leadingIcon: Icon(Icons.dns_outlined, size: 18),
-          onPressed: () => _openMcpEditor(context, controller),
+          onPressed: () => _openMcpPaste(context, controller),
           child: Text(appStrings.addMcpServer),
+        ),
+        MenuItemButton(
+          leadingIcon: Icon(Icons.hub_outlined, size: 18),
+          onPressed: () => _openConnectRemoteAgent(context, controller),
+          child: Text(appStrings.a2aConnectAgent),
         ),
         MenuItemButton(
           leadingIcon: Icon(Icons.auto_awesome_outlined, size: 18),
@@ -361,8 +374,13 @@ class _ToolsAddMenu extends StatelessWidget {
           child: Text(appStrings.addFromSkillsSh),
         ),
         MenuItemButton(
+          leadingIcon: Icon(Icons.link_rounded, size: 18),
+          onPressed: () => _openHubLinkInstall(context, controller),
+          child: Text(appStrings.hubInstallFromLink),
+        ),
+        MenuItemButton(
           leadingIcon: Icon(Icons.drive_folder_upload_outlined, size: 18),
-          onPressed: () => _openSkillLibraryUpload(context, controller),
+          onPressed: () => _openHubUpload(context, controller),
           child: Text(appStrings.skillLibraryUpload),
         ),
       ],
@@ -385,6 +403,8 @@ class _ToolsSegmentBar extends StatelessWidget {
     _ToolsSegment.integrations => appStrings.integrations,
     _ToolsSegment.skills => appStrings.skills,
     _ToolsSegment.mcp => appStrings.mcpServers,
+    _ToolsSegment.remoteAgents => appStrings.remoteAgents,
+    _ToolsSegment.logins => appStrings.logins,
   };
 
   @override
@@ -474,18 +494,25 @@ class _ToolsFilterMenu extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onSelected,
+    this.optionLabel,
   });
 
   final IconData icon;
   final String label;
   final String value;
+
+  /// The first option is the neutral one; any other shows as active.
   final List<String> options;
   final ValueChanged<String> onSelected;
+  final String Function(String option)? optionLabel;
 
-  static String _optionLabel(String option) {
+  String _optionLabel(String option) {
+    if (optionLabel != null) return optionLabel!(option);
     if (option == 'all') return appStrings.all;
     return option[0].toUpperCase() + option.substring(1);
   }
+
+  bool get _active => value != options.first;
 
   @override
   Widget build(BuildContext context) {
@@ -508,7 +535,7 @@ class _ToolsFilterMenu extends StatelessWidget {
           color: _bgSecondary,
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(
-            color: value == 'all' ? _border : _accent.withValues(alpha: 0.45),
+            color: _active ? _accent.withValues(alpha: 0.45) : _border,
           ),
         ),
         child: Row(
@@ -519,7 +546,7 @@ class _ToolsFilterMenu extends StatelessWidget {
             Text(
               appStrings.arg1Arg24(label, _optionLabel(value)),
               style: TextStyle(
-                color: value == 'all' ? _textSecondary : _accent,
+                color: _active ? _accent : _textSecondary,
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
               ),
@@ -536,53 +563,26 @@ class _ToolsFilterMenu extends StatelessWidget {
   }
 }
 
-class _ToolsSectionHeader extends StatelessWidget {
-  const _ToolsSectionHeader({required this.title, required this.count});
-
-  final String title;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: <Widget>[
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.4,
-              color: _textPrimary,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            '$count',
-            style: TextStyle(color: _textMuted, fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Rounded app-icon tile used by every Tools row so the list scans evenly.
 class _ToolIconTile extends StatelessWidget {
-  const _ToolIconTile({required this.color, required this.child});
+  const _ToolIconTile({
+    required this.color,
+    required this.child,
+    this.size = 48,
+  });
 
   final Color color;
   final Widget child;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 48,
-      height: 48,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(size * 0.3),
         border: Border.all(color: color.withValues(alpha: 0.34)),
       ),
       alignment: Alignment.center,
@@ -922,6 +922,11 @@ class _IntegrationCard extends StatelessWidget {
   }
 }
 
+/// Whether the Tools page offers an integration at all: set up on this
+/// server, set up per person, or already connected.
+bool _integrationOffered(OfficialIntegrationItem item) =>
+    item.env.configured || item.env.setupMode == 'user' || item.isConnected;
+
 /// Distinct connected accounts across every app of an integration. One Google
 /// account connected to Gmail and Calendar is one person, not two.
 List<String> _connectedAccountLabels(OfficialIntegrationItem item) {
@@ -960,16 +965,8 @@ class _McpServerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final running = server.status == 'running';
-    final icon = _ToolIconTile(
-      color: server.hasError ? _danger : _accentAlt,
-      child: Icon(
-        Icons.dns_rounded,
-        size: 22,
-        color: server.hasError ? _danger : _accentAlt,
-      ),
-    );
     return _ToolTile(
-      icon: icon,
+      icon: _McpServerIcon(server: server),
       title: server.name,
       subtitle: server.command.ifEmpty(appStrings.noServerUrlSet),
       statusColor: running
@@ -993,13 +990,7 @@ class _McpServerTile extends StatelessWidget {
             ? controller.stopMcpServer(server.id)
             : controller.startMcpServer(server.id),
       ),
-      onTap: () => _showToolDetail(
-        context,
-        icon: icon,
-        title: server.name,
-        subtitle: appStrings.mcpServer,
-        child: McpServerDetailView(controller: controller, serverId: server.id),
-      ),
+      onTap: () => _openMcpServerDetail(context, controller, server),
     );
   }
 }

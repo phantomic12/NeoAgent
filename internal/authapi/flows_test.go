@@ -248,9 +248,16 @@ func TestPasswordResetFlow(t *testing.T) {
 	if st, page := anon.postForm("/api/auth/password/reset", url.Values{"token": {token}, "password": {"password123"}, "confirmPassword": {"password123"}}); st != 400 || !strings.Contains(page, "Password is too weak") {
 		t.Fatalf("weak password: %d %s", st, page)
 	}
+	if _, err := s.db.W.Exec(`UPDATE users SET must_change_password = 1 WHERE username = 'neo'`); err != nil {
+		t.Fatal(err)
+	}
 	st, page := anon.postForm("/api/auth/password/reset", url.Values{"token": {token}, "password": {"An0ther&Strong-pass"}, "confirmPassword": {"An0ther&Strong-pass"}})
 	if st != 200 || !strings.Contains(page, "Password changed") {
 		t.Fatalf("%d %s", st, page)
+	}
+	var mustChange bool
+	if err := s.db.W.QueryRow(`SELECT must_change_password FROM users WHERE username = 'neo'`).Scan(&mustChange); err != nil || mustChange {
+		t.Fatalf("recovery must clear a temporary-password flag: %v %v", mustChange, err)
 	}
 
 	// Every session ended, the old password is gone, the link is spent, a notice went out.

@@ -751,8 +751,14 @@ class NeoAgentRoot extends StatelessWidget {
     if (controller.requiresBackendUrlSetup) {
       return BackendSetupView(controller: controller);
     }
+    if (controller.pendingLoginToken != null) {
+      return LoginLinkLandingView(controller: controller);
+    }
     if (!controller.isAuthenticated) {
       return AuthView(controller: controller);
+    }
+    if (controller.user?['mustChangePassword'] == true) {
+      return ForcedPasswordChangeView(controller: controller);
     }
     if (controller.showOnboarding) {
       return OnboardingShell(controller: controller);

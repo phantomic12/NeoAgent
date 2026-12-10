@@ -31,6 +31,15 @@ List<MessagingPlatformDescriptor> get messagingPlatforms =>
         ],
       ),
       MessagingPlatformDescriptor(
+        id: 'email',
+        label: appStrings.email,
+        subtitle: appStrings.emailChannelSubtitle,
+        accent: Color(0xFF4F7CFF),
+        connectMethod: MessagingConnectMethod.mailbox,
+        icon: Icons.alternate_email_rounded,
+        receivesViaWebhook: false,
+      ),
+      MessagingPlatformDescriptor(
         id: 'discord',
         label: 'Discord',
         subtitle: appStrings.botTokenAndServerChannelAccess,
@@ -524,8 +533,9 @@ List<MessagingConfigField> genericWebhookConfigFields =
     ];
 
 /// `integration` platforms sign in through an official integration's OAuth
-/// flow instead of asking for tokens in a form.
-enum MessagingConnectMethod { qr, config, integration }
+/// flow instead of asking for tokens in a form; `mailbox` platforms use the
+/// mail provider sign-in shared with the Email & Calendar integration.
+enum MessagingConnectMethod { qr, config, integration, mailbox }
 
 enum MessagingConfigFieldKind { text, password, multiline, boolean }
 
@@ -990,6 +1000,7 @@ class MessagingAccessRule {
       case 'user':
       case 'dm':
       case 'phone_number':
+      case 'email':
       case 'role':
         return false;
       default:
@@ -1004,6 +1015,8 @@ class MessagingAccessRule {
     switch (scope) {
       case 'phone_number':
         return 'Number';
+      case 'email':
+        return appStrings.email;
       case 'server':
         return appStrings.server;
       case 'channel':
@@ -1629,6 +1642,9 @@ MessagingAccessRule? _ruleFromPrefixedEntry(String platform, String entry) {
   if (normalized.isEmpty) return null;
   if (platform == 'whatsapp') {
     return MessagingAccessRule(scope: 'phone_number', value: normalized);
+  }
+  if (platform == 'email') {
+    return MessagingAccessRule(scope: 'email', value: normalized);
   }
   final match = RegExp(r'^([a-z_]+):(.*)$').firstMatch(normalized);
   if (match != null) {
@@ -2521,8 +2537,14 @@ class ChatEntry {
     );
   }
 
+  /// The member that wrote a group room message.
+  String? get roomSpeaker =>
+      platform == 'room' && (senderName?.isNotEmpty ?? false)
+      ? senderName
+      : null;
+
   String? get platformTag {
-    if (platform == 'agent_task') return null;
+    if (platform == 'agent_task' || platform == 'room') return null;
     if (platform == 'live') {
       return 'LIVE';
     }
@@ -2939,6 +2961,7 @@ class RunSummary {
     this.triggerType = 'user',
     this.completedAt,
     this.error = '',
+    this.parentRunId = '',
     this.metadata = const <String, dynamic>{},
   });
 
@@ -2960,6 +2983,7 @@ class RunSummary {
       createdAt: _parseTimestamp(json['created_at']?.toString()),
       completedAt: _parseOptionalTimestamp(json['completed_at']?.toString()),
       error: json['error']?.toString() ?? '',
+      parentRunId: json['parent_run_id']?.toString() ?? '',
       metadata: metadata,
     );
   }
@@ -2974,6 +2998,9 @@ class RunSummary {
   final DateTime createdAt;
   final DateTime? completedAt;
   final String error;
+
+  /// The run that started this one (a sub-agent's or delegation's parent).
+  final String parentRunId;
   final Map<String, dynamic> metadata;
 
   Map<String, dynamic> get deliverable => metadata['deliverable'] is Map
@@ -3213,83 +3240,6 @@ class SkillItem {
   );
 }
 
-/// A skill library shipped with the server, installed as one library.
-class BuiltinSkillLibrary {
-  const BuiltinSkillLibrary({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.homepage,
-    required this.license,
-    required this.skillNames,
-  });
-
-  factory BuiltinSkillLibrary.fromJson(Map<dynamic, dynamic> json) {
-    final skills = json['skills'];
-    return BuiltinSkillLibrary(
-      id: json['id']?.toString() ?? '',
-      title: json['title']?.toString() ?? '',
-      description: json['description']?.toString() ?? '',
-      homepage: json['homepage']?.toString() ?? '',
-      license: json['license']?.toString() ?? '',
-      skillNames: skills is List
-          ? skills
-                .whereType<Map>()
-                .map((skill) => skill['name']?.toString() ?? '')
-                .where((name) => name.isNotEmpty)
-                .toList()
-          : const <String>[],
-    );
-  }
-
-  /// Also the `library` tag its installed skills carry.
-  final String id;
-  final String title;
-  final String description;
-  final String homepage;
-  final String license;
-  final List<String> skillNames;
-}
-
-/// What uploading a skill library zip did.
-class SkillLibraryUploadResult {
-  const SkillLibraryUploadResult({
-    required this.library,
-    required this.installed,
-    required this.skipped,
-    required this.removed,
-  });
-
-  factory SkillLibraryUploadResult.fromJson(Map<dynamic, dynamic> json) {
-    List<String> names(Object? value) => value is List
-        ? value.map((item) => item.toString()).toList()
-        : const <String>[];
-    final skipped = json['skipped'];
-    return SkillLibraryUploadResult(
-      library: json['library']?.toString() ?? '',
-      installed: names(json['installed']),
-      removed: names(json['removed']),
-      skipped: skipped is List
-          ? skipped
-                .whereType<Map>()
-                .map(
-                  (item) => (
-                    name: item['name']?.toString() ?? '',
-                    reason: item['reason']?.toString() ?? '',
-                  ),
-                )
-                .toList()
-          : const <({String name, String reason})>[],
-    );
-  }
-
-  /// Empty when the zip held a single skill, which installs on its own.
-  final String library;
-  final List<String> installed;
-  final List<({String name, String reason})> skipped;
-  final List<String> removed;
-}
-
 /// A search hit from skills.sh. [installedName] is the local skill name when
 /// this user already installed it.
 class SkillsShItem {
@@ -3302,6 +3252,9 @@ class SkillsShItem {
     required this.installedName,
     this.official = false,
   });
+
+  /// What the hub installs this skill from.
+  String get hubSource => 'skills.sh:$source/$skillId';
 
   factory SkillsShItem.fromJson(Map<dynamic, dynamic> json) {
     return SkillsShItem(
@@ -4741,6 +4694,7 @@ class ComputerDeviceEntry {
     required this.hostname,
     required this.online,
     required this.paused,
+    this.hasScreen = true,
     this.lastSeenAt,
     this.control,
   });
@@ -4758,6 +4712,7 @@ class ComputerDeviceEntry {
       hostname: json['hostname']?.toString().trim() ?? '',
       online: json['online'] == true || json['status']?.toString() == 'online',
       paused: json['paused'] == true,
+      hasScreen: _hasScreen(json['capabilities']),
       lastSeenAt: _parseOptionalTimestamp(json['lastSeenAt']?.toString()),
       control: controlRaw is Map
           ? Map<String, dynamic>.from(controlRaw)
@@ -4771,8 +4726,15 @@ class ComputerDeviceEntry {
   final String hostname;
   final bool online;
   final bool paused;
+
+  /// False for a machine added with `neoagent connect`: commands and files,
+  /// nothing to see or click.
+  final bool hasScreen;
   final DateTime? lastSeenAt;
   final Map<String, dynamic>? control;
+
+  static bool _hasScreen(Object? capabilities) =>
+      capabilities is! Map || capabilities['screen'] != false;
 
   String get target => 'local:$deviceId';
 

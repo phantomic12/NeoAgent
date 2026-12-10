@@ -52,6 +52,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   static const int _initialSettleFrameBudget = 120;
 
   late final TextEditingController _composerController;
+  late final Future<List<_ChatCommand>> _chatCommands = _fetchChatCommands(
+    widget.controller,
+  ).catchError((Object _) => const <_ChatCommand>[]);
   final ScrollController _scrollController = ScrollController();
   List<SharedChatAttachment> _pendingSharedAttachments =
       const <SharedChatAttachment>[];
@@ -465,7 +468,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     final controller = widget.controller;
     if (_loadingOlderHistory ||
         controller.isLoadingOlderChatHistory ||
-        !controller.chatHistoryHasMore ||
+        !controller.chatHasOlderMessages ||
         !_isNearTop) {
       return;
     }
@@ -536,6 +539,25 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
           controller.saveSettingsPayload({'default_chat_model': v});
         },
       ),
+    );
+  }
+
+  Widget _buildDictationButton(BuildContext context) {
+    if (_isTranscribing) {
+      return const SizedBox(
+        width: 40,
+        height: 40,
+        child: Padding(
+          padding: EdgeInsets.all(10),
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      );
+    }
+    return _ChatComposerIconButton(
+      tooltip: _isDictating ? appStrings.stopTranscribe : appStrings.dictate,
+      icon: _isDictating ? Icons.stop_circle_outlined : Icons.mic_none_rounded,
+      color: _isDictating ? Theme.of(context).colorScheme.error : null,
+      onPressed: _isDictating ? _stopAndTranscribe : _startDictation,
     );
   }
 
@@ -643,6 +665,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final controller = widget.controller;
+    final room = controller.activeRoom;
     final messages = controller.visibleChatMessages;
     _maybeFollowChatContent(messages, controller);
     // The newest assistant reply carries the live face; while the typing
@@ -686,7 +709,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
         _ModelSetupCard(controller: controller),
         const SizedBox(height: 16),
       ],
-      if (controller.activeRun != null || controller.toolEvents.isNotEmpty)
+      if (room == null &&
+          (controller.activeRun != null || controller.toolEvents.isNotEmpty))
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: _RunStatusPanel(
@@ -695,14 +719,33 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
             activeDeviceLabel: controller.activeAgentDeviceLabel,
             onOpenDevices: () =>
                 controller.setSelectedSection(AppSection.devices),
+            runTree: controller.activeRun == null
+                ? null
+                : _RunTreeView(
+                    controller: controller,
+                    rootRunId: controller.activeRun!.runId,
+                    padding: const EdgeInsets.only(top: 14),
+                  ),
           ),
         ),
-      if (controller.backgroundTasks.isNotEmpty)
+      if (room == null && controller.backgroundTasks.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: _BackgroundTasksPanel(controller: controller),
         ),
-      if (messages.isEmpty)
+      if (room != null && messages.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 48),
+          child: Center(
+            child: controller.isLoadingRoom
+                ? const CircularProgressIndicator()
+                : _EmptyState(
+                    title: room.title,
+                    subtitle: appStrings.roomEditorSubtitle,
+                  ),
+          ),
+        )
+      else if (messages.isEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 24, bottom: 8),
           child: Column(
@@ -881,6 +924,11 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                         onReview: controller.reviewPendingApproval,
                       ),
                     ),
+                  _ComposerSuggestions(
+                    composer: _composerController,
+                    commands: _chatCommands,
+                    room: room,
+                  ),
                   if (_pendingSharedAttachments.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -923,12 +971,17 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: <Widget>[
-                        _ChatComposerIconButton(
-                          tooltip: appStrings.attachFiles,
-                          icon: Icons.attach_file_rounded,
-                          onPressed: _attachFiles,
-                        ),
-                        const SizedBox(width: 8),
+                        // A room takes text only: its members answer in
+                        // turn, with no live run to attach to or call.
+                        if (room == null) ...<Widget>[
+                          _ChatComposerIconButton(
+                            tooltip: appStrings.attachFiles,
+                            icon: Icons.attach_file_rounded,
+                            onPressed: _attachFiles,
+                          ),
+                          const SizedBox(width: 8),
+                        ] else
+                          const SizedBox(width: 8),
                         Expanded(
                           child: CallbackShortcuts(
                             bindings: <ShortcutActivator, VoidCallback>{
@@ -966,52 +1019,59 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        _isTranscribing
-                            ? const SizedBox(
-                                width: 40,
-                                height: 40,
-                                child: Padding(
-                                  padding: EdgeInsets.all(10),
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
+                        // Empty, the composer offers dictation and a call;
+                        // with something to send, both give way to Send.
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _composerController,
+                          builder: (context, value, _) {
+                            final voice =
+                                _isDictating ||
+                                _isTranscribing ||
+                                (value.text.trim().isEmpty &&
+                                    _pendingSharedAttachments.isEmpty);
+                            return AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 160),
+                              transitionBuilder: (child, animation) =>
+                                  ScaleTransition(
+                                    scale: animation,
+                                    child: child,
                                   ),
-                                ),
-                              )
-                            : _ChatComposerIconButton(
-                                tooltip: _isDictating
-                                    ? appStrings.stopTranscribe
-                                    : 'Dictate',
-                                icon: _isDictating
-                                    ? Icons.stop_circle_outlined
-                                    : Icons.mic_none_rounded,
-                                color: _isDictating
-                                    ? Theme.of(context).colorScheme.error
-                                    : null,
-                                onPressed: _isDictating
-                                    ? _stopAndTranscribe
-                                    : _startDictation,
-                              ),
-                        const SizedBox(width: 6),
-                        _ChatComposerIconButton(
-                          tooltip: appStrings.callAgent,
-                          icon: Icons.call_rounded,
-                          color: Colors.white,
-                          backgroundColor: _success,
-                          onPressed: () => controller.setSelectedSection(
-                            AppSection.voiceAssistant,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        _ChatComposerIconButton(
-                          tooltip: appStrings.send2,
-                          icon: controller.hasLiveRun
-                              ? Icons.alt_route_rounded
-                              : Icons.north_east_rounded,
-                          color: Colors.white,
-                          backgroundColor: _accent,
-                          onPressed: _isSendingChatMessage
-                              ? null
-                              : sendComposerMessage,
+                              child: voice
+                                  ? Row(
+                                      key: const ValueKey<String>('voice'),
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        _buildDictationButton(context),
+                                        if (room == null) ...<Widget>[
+                                          const SizedBox(width: 6),
+                                          _ChatComposerIconButton(
+                                            tooltip: appStrings.callAgent,
+                                            icon: Icons.call_rounded,
+                                            color: Colors.white,
+                                            backgroundColor: _success,
+                                            onPressed: () =>
+                                                controller.setSelectedSection(
+                                                  AppSection.voiceAssistant,
+                                                ),
+                                          ),
+                                        ],
+                                      ],
+                                    )
+                                  : _ChatComposerIconButton(
+                                      key: const ValueKey<String>('send'),
+                                      tooltip: appStrings.send2,
+                                      icon:
+                                          controller.hasLiveRun && room == null
+                                          ? Icons.alt_route_rounded
+                                          : Icons.north_east_rounded,
+                                      color: Colors.white,
+                                      backgroundColor: _accent,
+                                      onPressed: _isSendingChatMessage
+                                          ? null
+                                          : sendComposerMessage,
+                                    ),
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -1057,48 +1117,54 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                           ),
                         ),
                       ],
-                      const SizedBox(width: 12),
-                      GestureDetector(
-                        onTap: controller.hasLiveRun ? null : _openModelPicker,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 9,
-                            vertical: 4,
-                          ),
-                          constraints: const BoxConstraints(maxWidth: 200),
-                          decoration: BoxDecoration(
-                            color: _bgCard,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: _border),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Flexible(
-                                child: Text(
-                                  controller.hasLiveRun
-                                      ? appStrings.steeringMode
-                                      : controller.modelIndicator,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.geistMono(
-                                    fontSize: 11.5,
-                                    color: _textSecondary,
+                      if (room == null) ...<Widget>[
+                        const SizedBox(width: 12),
+                        GestureDetector(
+                          onTap: controller.hasLiveRun
+                              ? null
+                              : _openModelPicker,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 9,
+                              vertical: 4,
+                            ),
+                            constraints: const BoxConstraints(maxWidth: 200),
+                            decoration: BoxDecoration(
+                              color: _bgCard,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: _border),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Flexible(
+                                  child: Text(
+                                    controller.hasLiveRun
+                                        ? appStrings.steeringMode
+                                        : controller.modelIndicator,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.geistMono(
+                                      fontSize: 11.5,
+                                      color: _textSecondary,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 5),
-                              Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                size: 13,
-                                color: controller.hasLiveRun
-                                    ? _textMuted
-                                    : _textSecondary,
-                              ),
-                            ],
+                                const SizedBox(width: 5),
+                                Icon(
+                                  Icons.keyboard_arrow_down_rounded,
+                                  size: 13,
+                                  color: controller.hasLiveRun
+                                      ? _textMuted
+                                      : _textSecondary,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
+                        const SizedBox(width: 6),
+                        _ReasoningEffortChip(controller: controller),
+                      ],
                     ],
                   ),
                 ],
@@ -1267,13 +1333,23 @@ class _ChatTopBar extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              '/ ${controller.activeAgentLabel} / ${controller.modelIndicator}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.geistMono(fontSize: 11, color: _textMuted),
-            ),
+            child: switch (controller.activeRoom) {
+              final room? => _RoomTopBarDetails(
+                controller: controller,
+                room: room,
+              ),
+              null => Text(
+                '/ ${controller.activeAgentLabel} / ${controller.modelIndicator}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.geistMono(fontSize: 11, color: _textMuted),
+              ),
+            },
           ),
+          if (controller.activeRoom == null) ...<Widget>[
+            const SizedBox(width: 8),
+            _ApprovalModeChip(controller: controller),
+          ],
         ],
       ),
     );
@@ -1282,6 +1358,7 @@ class _ChatTopBar extends StatelessWidget {
 
 class _ChatComposerIconButton extends StatelessWidget {
   const _ChatComposerIconButton({
+    super.key,
     required this.tooltip,
     required this.icon,
     required this.onPressed,
@@ -1472,7 +1549,10 @@ class _SharedAttachmentTray extends StatelessWidget {
 }
 
 class _TypingIndicatorBubble extends StatefulWidget {
-  const _TypingIndicatorBubble();
+  const _TypingIndicatorBubble({this.speaker});
+
+  /// The room member replying; the agent's own face when null.
+  final String? speaker;
 
   @override
   State<_TypingIndicatorBubble> createState() => _TypingIndicatorBubbleState();
@@ -1502,8 +1582,11 @@ class _TypingIndicatorBubbleState extends State<_TypingIndicatorBubble>
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        const ExcludeSemantics(
-          child: NeoMascot(mood: MascotMood.thinking, size: 34),
+        ExcludeSemantics(
+          child: switch (widget.speaker) {
+            final speaker? => _ToolLetterBadge(name: speaker, size: 34),
+            null => const NeoMascot(mood: MascotMood.thinking, size: 34),
+          },
         ),
         const SizedBox(width: 12),
         Flexible(
@@ -1568,6 +1651,7 @@ class _ModelSetupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final admin = controller.isAdmin;
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -1596,21 +1680,39 @@ class _ModelSetupCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            appStrings.noAiModelChatBody,
+            admin
+                ? appStrings.noAiModelChatBodyAdmin
+                : appStrings.noAiModelChatBody,
             style: TextStyle(color: _textSecondary, height: 1.45),
           ),
-          if (controller.isAdmin) ...<Widget>[
-            const SizedBox(height: 6),
-            Text(
-              appStrings.noAiModelAdminHint,
-              style: TextStyle(color: _textMuted, height: 1.45),
-            ),
-          ],
           const SizedBox(height: 14),
-          FilledButton.icon(
-            onPressed: () => controller.openSettings(SettingsPage.models),
-            icon: const Icon(Icons.add_rounded, size: 18),
-            label: Text(appStrings.addApiKey),
+          // An admin can fix it for everyone, which is usually the point;
+          // their own key stays a step away.
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              if (admin)
+                FilledButton.icon(
+                  onPressed: () => controller.openAdmin(
+                    tab: 'providers',
+                    returnToChat: true,
+                  ),
+                  icon: const Icon(Icons.dns_outlined, size: 18),
+                  label: Text(appStrings.noAiModelSetUpForEveryone),
+                ),
+              if (admin)
+                OutlinedButton(
+                  onPressed: () => controller.openSettings(SettingsPage.models),
+                  child: Text(appStrings.noAiModelJustForMe),
+                )
+              else
+                FilledButton.icon(
+                  onPressed: () => controller.openSettings(SettingsPage.models),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(appStrings.addApiKey),
+                ),
+            ],
           ),
         ],
       ),
@@ -3551,6 +3653,8 @@ class _AccessRuleSection extends StatelessWidget {
         return Icons.meeting_room_outlined;
       case 'phone_number':
         return Icons.phone_outlined;
+      case 'email':
+        return Icons.alternate_email_rounded;
       case 'role':
         return Icons.badge_outlined;
       case 'user':
@@ -4146,6 +4250,9 @@ Future<void> _openPersonalMessagingConfig(
 ) async {
   if (platform.connectMethod == MessagingConnectMethod.integration) {
     return _connectIntegrationMessagingPlatform(context, controller, platform);
+  }
+  if (platform.connectMethod == MessagingConnectMethod.mailbox) {
+    return _openMailboxMessagingConfig(context, controller, platform);
   }
   switch (platform.id) {
     case 'whatsapp':

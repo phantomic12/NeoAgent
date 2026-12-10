@@ -24,6 +24,9 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:neolabs_flutter/neolabs_flutter.dart'
     show
         NeoBootSplash,
+        NeoSystemGrant,
+        NeoSystemGrantNotice,
+        NeoSystemGrants,
         NeoSidebarButton,
         NeoAuthQrPlate,
         NeoAuthBackdrop,
@@ -110,6 +113,8 @@ import 'src/web_app_update_monitor.dart';
 import 'src/webauthn_client.dart';
 
 import 'features/a2ui/a2ui_question.dart';
+import 'features/computer_devices/add_computer_sheet.dart';
+import 'features/hub/hub_models.dart';
 import 'features/location/location_service.dart';
 import 'features/notifications/notification_interceptor.dart';
 import 'features/onboarding/onboarding_shell.dart';
@@ -120,6 +125,8 @@ import 'features/messaging_hub/messaging_hub_models.dart';
 import 'features/shared_messaging/shared_link_dialog.dart';
 import 'features/shared_messaging/shared_link_flow.dart';
 import 'features/shared_messaging/shared_messaging_models.dart';
+import 'features/shared_messaging/shared_messaging_widgets.dart'
+    show InlineNotice, NoticeTone;
 import 'features/tasks/task_recommendations.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 import 'package:neoagent_flutter/src/l10n/widget_localizations.dart';
@@ -136,8 +143,12 @@ part 'main_integrations.dart';
 part 'main_integrations_tailscale.dart';
 part 'main_integrations_oauth_app.dart';
 part 'main_integrations_email.dart';
+part 'main_mailbox_setup.dart';
 part 'main_integrations_dialog.dart';
+part 'main_tools_kit.dart';
 part 'main_skills.dart';
+part 'main_hub.dart';
+part 'main_mcp_catalog.dart';
 part 'main_phone_sync.dart';
 part 'main_phone_sync_setup.dart';
 part 'main_models.dart';
@@ -154,9 +165,14 @@ part 'main_runtime.dart';
 part 'main_controller.dart';
 part 'main_devices.dart';
 part 'main_chat.dart';
+part 'main_chat_composer.dart';
 part 'main_messaging_hub.dart';
 part 'main_group_decisions.dart';
 part 'main_runs.dart';
+part 'main_run_tree.dart';
+part 'main_remote_agents.dart';
+part 'main_logins.dart';
+part 'main_rooms.dart';
 part 'main_account_settings.dart';
 part 'main_data_sharing.dart';
 part 'main_settings.dart';
@@ -165,6 +181,7 @@ part 'main_settings_web_shares.dart';
 part 'main_byok_settings.dart';
 part 'main_neorouter.dart';
 part 'main_security.dart';
+part 'main_approvals.dart';
 part 'main_model_picker.dart';
 part 'main_operations.dart';
 part 'main_task_triggers.dart';

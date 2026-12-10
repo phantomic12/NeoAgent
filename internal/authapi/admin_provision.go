@@ -63,6 +63,7 @@ func (a *API) adminProvisioner() *account.AdminProvisioner {
 		Directory:     agentDir{a.Users},
 		Revoker:       agentRevoker{a.Records},
 		RequireEmail:  false,
+		PublicURL:     a.Cfg.PublicURL,
 		LoginLinkPath: "/app/",
 		HashPassword: func(password string) (string, error) {
 			return passhash.Hash(password, accounts.PasswordCost)
@@ -75,6 +76,10 @@ func (a *API) adminProvisioner() *account.AdminProvisioner {
 			return nil
 		},
 		InsertUser: func(ctx context.Context, in account.CreateUserInput, hash string, mustChange bool) (account.Account, any, error) {
+			needsConfirmation := in.Email != "" && a.Cfg.Mail.RequireSignupConfirmation
+			if needsConfirmation && !a.Recovery.Enabled() {
+				return account.Account{}, nil, &account.Error{Status: http.StatusServiceUnavailable, Message: "Service email is not configured for account confirmation"}
+			}
 			tx, err := a.Users.DB.W.BeginTx(ctx, nil)
 			if err != nil {
 				return account.Account{}, nil, fmt.Errorf("authapi: begin admin create: %w", err)
@@ -105,10 +110,14 @@ func (a *API) adminProvisioner() *account.AdminProvisioner {
 			if in.Email != "" {
 				emailVal = in.Email
 			}
+			verified := 0
+			if in.Email != "" && !needsConfirmation {
+				verified = 1
+			}
 			res, err := tx.ExecContext(ctx,
-				`INSERT INTO users (username, display_name, email, password, password_login_enabled, is_admin, must_change_password)
-				 VALUES (?, ?, ?, ?, 1, ?, ?)`,
-				in.Username, in.DisplayName, emailVal, hash, isAdminInt, mustFlag)
+				`INSERT INTO users (username, display_name, email, email_verified_at, password, password_login_enabled, is_admin, must_change_password)
+				 VALUES (?, ?, ?, CASE WHEN ? = 1 THEN datetime('now') ELSE NULL END, ?, 1, ?, ?)`,
+				in.Username, in.DisplayName, emailVal, verified, hash, isAdminInt, mustFlag)
 			if err != nil {
 				return account.Account{}, nil, fmt.Errorf("authapi: insert user: %w", err)
 			}
@@ -120,13 +129,22 @@ func (a *API) adminProvisioner() *account.AdminProvisioner {
 				return account.Account{}, nil, err
 			}
 			acc := account.Account{ID: userid.FromInt(id), Username: in.Username, Email: in.Email, Admin: in.Admin}
+			if needsConfirmation {
+				if err := a.Recovery.SendSignupConfirmation(ctx, acc); err != nil {
+					if derr := a.Users.Discard(ctx, id); derr != nil {
+						a.Log.Error("discarding unconfirmable admin-created account failed", "error", derr)
+					}
+					return account.Account{}, nil, &account.Error{Status: http.StatusServiceUnavailable, Message: "Could not send confirmation email"}
+				}
+			}
 			return acc, map[string]any{
-				"id":                 id,
-				"username":           in.Username,
-				"displayName":        in.DisplayName,
-				"email":              in.Email,
-				"isAdmin":            in.Admin,
-				"mustChangePassword": mustChange,
+				"id":                        id,
+				"username":                  in.Username,
+				"displayName":               in.DisplayName,
+				"email":                     in.Email,
+				"isAdmin":                   in.Admin,
+				"mustChangePassword":        mustChange,
+				"emailConfirmationRequired": needsConfirmation,
 			}, nil
 		},
 		SetPassword: func(ctx context.Context, id userid.ID, hash string, mustChange bool) error {

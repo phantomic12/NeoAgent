@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
@@ -126,6 +127,9 @@ type Session struct {
 	recoveryNotes      int
 	recoveryDisarmed   bool
 	codingGuidanceSent bool
+	// nested guards what calls made from inside a call share (CallTool).
+	nested    sync.Mutex
+	nestedSeq int
 }
 
 func (s *Session) recovery() *FailureRecovery {
@@ -605,13 +609,13 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			return *req.result, nil
 		}
 
-		if env.AfterModelTurn != nil {
-			env.AfterModelTurn()
-		}
 		response := req.turn.Response
 		tokens := usageTokens(response.Usage)
 		s.TotalTokens += tokens
 		s.Guards.RecordTokens(tokens)
+		if env.AfterModelTurn != nil {
+			env.AfterModelTurn()
+		}
 		content := response.Content
 		if content == "" {
 			content = req.turn.Streamed
@@ -638,13 +642,30 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			continue
 
 		case DecisionAnswer:
-			// Some models write a tool call out as text. That is not an answer.
+			// Some models write a tool call out as text, or an upstream provider
+			// leaks a tool-call schema validation error as assistant text. Neither
+			// is a user-facing answer.
 			if IsRawToolCall(decision.Content) {
 				markupRetries++
 				if markupRetries > maxMarkupRetries {
 					return LoopResult{Type: "wrap_up", Reason: "malformed_output"}, nil
 				}
 				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/raw_tool_call.md", nil)})
+				continue
+			}
+			if len(s.Tools) > 0 && IsLeakedToolCallError(decision.Content) {
+				markupRetries++
+				if markupRetries > maxMarkupRetries {
+					return LoopResult{Type: "wrap_up", Reason: "malformed_output"}, nil
+				}
+				s.Messages = append(s.Messages, llm.Message{
+					Role: "system",
+					Content: fmt.Sprintf(
+						"Your previous tool call was rejected by the model provider because of invalid JSON argument types (%s). "+
+							"Retry the tool call using strict JSON types matching the tool schema: pass booleans as unquoted true/false and numbers as unquoted numeric literals, not strings.",
+						ClampRunContext(decision.Content, 240),
+					),
+				})
 				continue
 			}
 			// If a recoverable tool failure occurred and retry budget remains,

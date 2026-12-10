@@ -118,6 +118,9 @@ The tools a run codes with work through the workspace service and `executeCliCom
 | `edit_file` | Exact-text edits to one file | All or nothing; a failed match reports the nearby lines; `services/workspace/text_edits.js` |
 | `repo_diff` | Changed files and a bounded diff | By default the run's own changes, read from its checkpoints; `services/workspace/repo_diff.js` |
 | `run_tests` | Runs the tests, returns counts and only the failures | The full log is an artifact; asks for approval as `shell` does; `services/workspace/run_tests.js` |
+| `execute_command` with `background` | Starts a server, watcher or long build and returns at once with a process id | The computer keeps up to 8 running and 24 in all, with the newest 256 KiB of each one's output |
+| `process_manage` | Lists background processes, reads their new output (optionally waiting for it), types a line into one, or stops one and what it started | Typing a line asks for approval as `shell` does |
+| `execute_code` | Runs a Python script whose `tools.<name>(...)` calls run the agent's own tools | Each call goes through the same gate, approvals and step record as a direct one; only what the script prints comes back |
 
 - **Containment.** The read tools run without approval, so their scripts check the physical path and refuse anything outside the workspace. `run_tests` is approved as `shell` is, and `repo_diff` follows the repositories the run itself changed, so those two may leave it.
 - **No state change.** `repo_overview` and `repo_diff` leave the tree, index, and branch alone. `repo_diff` reads the working tree through a throwaway index, which writes only unreachable objects, as a checkpoint does.
@@ -150,11 +153,12 @@ The tools a run codes with work through the workspace service and `executeCliCom
 | Setting | Values | Stored in |
 |---|---|---|
 | Category policy | `allow`, `deny`, `require_approval` | `tool_policies` |
-| Security mode | `default`, `allow_all`, `always_ask` | `tool_security_mode` user setting, or `NEOAGENT_TOOL_SECURITY_MODE` for the process |
+| Approval mode | `manual`, `smart`, `off` | `approval_mode` agent setting, or `NEOAGENT_TOOL_SECURITY_MODE` for the process |
+| Allow / deny rule | tool, optional command or path pattern, one agent or all | `approval_rules` |
 
 The approval gate also asks when `services/security/trust_policy.js` flags a call:
 
-- **Audience review.** Someone other than the owner is steering the run; applies even in `allow_all`.
+- **Audience review.** Someone other than the owner is steering the run; applies even in `off` mode.
 - **Taint review.** The run read outside content, and the call would reach a new recipient or host, persist an instruction, or send a credential.
 
 - **Delivery.** Approvals arrive as `tool:approval_required` and resolve as `tool:approval_resolved`. A run that came from a chat also asks there; the first answer from either place decides.
@@ -183,7 +187,7 @@ Typed answers also work where the approval has buttons or a poll, by word (numbe
 ## Credential broker
 
 - **Tools.** `credential_fill_browser`, `credential_submit_browser`, `credential_cancel_browser`, `credential_http_request`.
-- **Source.** Bitwarden items bound to an HTTPS origin and path prefix (`credential_bindings`).
+- **Source.** Bitwarden items bound to an HTTPS origin and path prefix (`credential_bindings`), or website logins saved in NeoAgent under Tools › Logins (`saved_logins`, sealed, one origin each, browser fill only). Without a `binding_id`, the fill uses the one credential saved for the page.
 - **Secrecy.** The model handles an opaque fill ID or the HTTP response, never the secret; each use is logged in `credential_usage_audit`.
 
 :::warning No destination-level egress filtering
