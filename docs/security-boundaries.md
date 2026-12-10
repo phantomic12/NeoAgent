@@ -16,7 +16,7 @@ Set them under **Settings › Permissions**. Built-in tools outside these catego
 
 | Category | Tools | Default |
 | --- | --- | --- |
-| Shell Commands | `execute_command` | Ask me |
+| Shell Commands | `execute_command`, `execute_code`, `process_manage` typing into a process | Ask me |
 | File Writes | `write_file`, `edit_file`, `replace_file_range` | Ask me |
 | Android Control | `android_shell`, `android_install_apk`, `android_open_intent`, `android_open_app` | Ask me |
 | Desktop Control | `desktop_click`, `desktop_type`, `desktop_press_key`, `desktop_drag`, `desktop_launch_app`, `desktop_observe` | Ask me |
@@ -24,6 +24,7 @@ Set them under **Settings › Permissions**. Built-in tools outside these catego
 | Credential Use | `credential_fill_browser`, `credential_http_request` | Ask me |
 | Network Write Requests | `http_request` with any method except GET, HEAD or OPTIONS | Ask me |
 | Call User | `call_user` | Ask me |
+| Chat Moderation | `discord_admin` deleting messages, channels or roles, changing members’ roles, timeouts, kicks and bans | Ask me |
 | Skill Changes | `create_skill`, `update_skill`, `delete_skill` | Block |
 | External & MCP Tools | Integration tools, MCP tools and any other tool not built into NeoAgent | Ask me |
 
@@ -38,18 +39,23 @@ When a run pauses, the prompt states why and offers four answers:
 - **Deny.** The call is blocked and the model is told not to retry.
 - **Allow once.** This call only.
 - **Allow session.** This tool for the rest of the run.
-- **Always allow.** Sets the whole category to Allow.
+- **Always allow.** Saves an allow rule for this agent: the command and its subcommand (`git push *`), the file's folder (`src/*`), or the whole tool. You can edit the pattern, or make it hold for every agent, before saving.
 - **30-second timeout.** An unanswered prompt blocks the call.
 
-### Global security mode
+### Approval mode
+
+Each agent has its own mode, switched from the chat header or **Settings › Permissions**.
 
 | Mode | Behaviour |
 | --- | --- |
-| Default (recommended) | The category settings above apply |
-| Always ask | Every categorized tool asks; Block still blocks |
-| Allow all | No prompts and no Block; only manager limits and who-is-asking checks remain |
+| Manual (default) | The category settings above apply |
+| Smart | The agent's fast model (**Settings › Models › Fast model**) runs the calls it is sure are routine and asks you about the rest. It never settles who-is-asking checks, agent restrictions or protected files. Needs a fast model |
+| Off | No category prompts and no Block; manager limits, who-is-asking checks, deny rules and protected files remain |
 
-- **Server override.** `NEOAGENT_TOOL_SECURITY_MODE` (`default`, `always_ask` or `allow_all`) forces one mode for every account.
+- **Rules.** Allow and deny rules narrow a tool to a shell command or a file path (`*` matches anything). A deny rule wins over everything but manager limits. A chained shell command (`a && b`, `a | b`) is allowed only when every part is, and never when it substitutes another command (`$(…)`).
+- **Protected files.** Writing `.env` files, keys (`*.pem`, `id_ed25519`), `~/.ssh`, `~/.aws`, `.git/config` and other credential files, or naming one in a shell command, always asks, in every mode. "Always allow" on such a call lasts only the run.
+- **Denial limit.** After three gated calls in a row are refused, the run stops asking and has to ask you how to proceed.
+- **Server override.** `NEOAGENT_TOOL_SECURITY_MODE` (`manual`, `smart` or `off`) forces one mode for every agent; `neoagent exec --allow-all-tools` sets `off`.
 - **Managers win.** A category a [manager](agents-and-users.md) switched off stays off in every mode.
 
 ## 🧭 Run trust {#run-trust}
@@ -60,7 +66,7 @@ Server code tracks who each run acts for and what it has read, so a persuaded mo
 
 | Run started from | Acts for |
 | --- | --- |
-| The app, CLI, voice, wearable, your own tasks, your WhatsApp self-chat, a DM from an approved sender | You |
+| The app (group rooms included), CLI, an editor over ACP, voice, wearable, your own tasks, your WhatsApp self-chat, a DM from an approved sender | You |
 | A group chat, or a DM let in by an **Anyone** policy | Someone else |
 | A GitHub mention thread | The public, limited to a fixed tool list |
 
@@ -71,7 +77,7 @@ Server code tracks who each run acts for and what it has read, so a persuaded mo
 
 ### What it has read
 
-A run becomes **tainted** once it reads outside content (any tool result except the agent's own bookkeeping, or an event-triggered task's payload), and then asks you before it:
+A run becomes **tainted** once it reads outside content (any tool result except the agent's own bookkeeping, an event-triggered task's payload, a task another agent sent over A2A, or a group-room turn that reads another agent's reply), and then asks you before it:
 
 | Call | Why |
 | --- | --- |

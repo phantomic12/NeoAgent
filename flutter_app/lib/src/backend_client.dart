@@ -1419,6 +1419,25 @@ class BackendClient {
     );
   }
 
+  /// A one-time code another machine uses with `neoagent connect`.
+  Future<Map<String, dynamic>> startComputerPairing(String baseUrl) {
+    return postMap(
+      baseUrl,
+      '/api/computer/devices/pairing',
+      const <String, dynamic>{},
+    );
+  }
+
+  Future<Map<String, dynamic>> computerPairingStatus(
+    String baseUrl,
+    String code,
+  ) {
+    return getMap(
+      baseUrl,
+      '/api/computer/devices/pairing/${Uri.encodeComponent(code)}',
+    );
+  }
+
   Future<Map<String, dynamic>> pauseAgentRun(String baseUrl, String runId) {
     return _postEmpty(
       baseUrl,
@@ -1952,66 +1971,6 @@ class BackendClient {
     );
   }
 
-  /// Installs a zip of skill folders as one skill library. [name] defaults to
-  /// the zip's file name on the server.
-  Future<Map<String, dynamic>> uploadSkillLibrary(
-    String baseUrl, {
-    required String filename,
-    required Uint8List bytes,
-    String? name,
-  }) async {
-    final query = name == null || name.trim().isEmpty
-        ? ''
-        : '?name=${Uri.encodeQueryComponent(name.trim())}';
-    final response = await _httpClient.postMultipart(
-      _resolveUri(baseUrl, '/api/skills/library$query'),
-      fieldName: 'archive',
-      filename: filename,
-      bytes: bytes,
-    );
-    _throwIfError(response);
-    return _asMap(_decodeJson(response.body));
-  }
-
-  Future<Map<String, dynamic>> setSkillLibraryEnabled(
-    String baseUrl, {
-    required String library,
-    required bool enabled,
-  }) {
-    return putMap(
-      baseUrl,
-      '/api/skills/library/${Uri.encodeComponent(library)}',
-      <String, dynamic>{'enabled': enabled},
-    );
-  }
-
-  Future<Map<String, dynamic>> deleteSkillLibrary(
-    String baseUrl,
-    String library,
-  ) {
-    return deleteMap(
-      baseUrl,
-      '/api/skills/library/${Uri.encodeComponent(library)}',
-    );
-  }
-
-  /// Skill libraries shipped with the server.
-  Future<List<Map<String, dynamic>>> builtinSkillLibraries(String baseUrl) {
-    return getList(baseUrl, '/api/skills/builtin-libraries');
-  }
-
-  /// Installs or reinstalls every skill of a built-in library.
-  Future<Map<String, dynamic>> installBuiltinSkillLibrary(
-    String baseUrl,
-    String id,
-  ) {
-    return postMap(
-      baseUrl,
-      '/api/skills/builtin-libraries/${Uri.encodeComponent(id)}',
-      const <String, dynamic>{},
-    );
-  }
-
   /// A skills.sh leaderboard: `popular` (all time) or `trending`.
   Future<List<Map<String, dynamic>>> featuredSkillsSh(
     String baseUrl,
@@ -2023,17 +1982,117 @@ class BackendClient {
     );
   }
 
-  Future<Map<String, dynamic>> installSkillsShSkill(
-    String baseUrl, {
-    required String source,
-    required String skillId,
-    required String name,
+  // ── Skills & plugins hub ──────────────────────────────────────────────
+
+  Future<Map<String, dynamic>> fetchHubCatalog(String baseUrl) {
+    return getMap(baseUrl, '/api/hub/catalog');
+  }
+
+  Future<Map<String, dynamic>> fetchHubInstalled(String baseUrl) {
+    return getMap(baseUrl, '/api/hub/installed');
+  }
+
+  /// Asks every package's source for a newer revision.
+  Future<Map<String, dynamic>> checkHubUpdates(String baseUrl) {
+    return postMap(baseUrl, '/api/hub/check', const <String, dynamic>{});
+  }
+
+  /// Fetches and scans a package from a source (a git URL, `registry:<id>`,
+  /// `skills.sh:<ref>`) without installing it.
+  Future<Map<String, dynamic>> inspectHubSource(
+    String baseUrl,
+    String source, {
+    String? agentId,
   }) {
-    return postMap(baseUrl, '/api/skills/skills-sh/install', <String, dynamic>{
-      'source': source,
-      'skillId': skillId,
-      'name': name,
+    return postMap(
+      baseUrl,
+      '/api/hub/inspect',
+      _withAgentId(<String, dynamic>{'source': source}, agentId),
+    );
+  }
+
+  /// Scans an uploaded zip of skill folders without installing it.
+  Future<Map<String, dynamic>> inspectHubArchive(
+    String baseUrl, {
+    required String filename,
+    required Uint8List bytes,
+    String? agentId,
+  }) async {
+    final response = await _httpClient.postMultipart(
+      _resolveUri(baseUrl, _withAgentQuery('/api/hub/inspect', agentId)),
+      fieldName: 'archive',
+      filename: filename,
+      bytes: bytes,
+    );
+    _throwIfError(response);
+    return _asMap(_decodeJson(response.body));
+  }
+
+  /// Installs what an inspection staged. [accept] confirms a high-risk scan.
+  Future<Map<String, dynamic>> installHubPackage(
+    String baseUrl, {
+    required String token,
+    required bool accept,
+  }) {
+    return postMap(baseUrl, '/api/hub/install', <String, dynamic>{
+      'token': token,
+      'accept': accept,
     });
+  }
+
+  Future<Map<String, dynamic>> updateHubPackage(
+    String baseUrl,
+    String id, {
+    bool accept = false,
+  }) {
+    return postMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}/update',
+      <String, dynamic>{'accept': accept},
+    );
+  }
+
+  Future<Map<String, dynamic>> updateAllHubPackages(String baseUrl) {
+    return postMap(baseUrl, '/api/hub/update-all', const <String, dynamic>{});
+  }
+
+  Future<Map<String, dynamic>> setHubPackageSwitches(
+    String baseUrl,
+    String id, {
+    bool? enabled,
+    bool? autoUpdate,
+  }) {
+    return putMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}',
+      <String, dynamic>{
+        if (enabled != null) 'enabled': enabled,
+        if (autoUpdate != null) 'autoUpdate': autoUpdate,
+      },
+    );
+  }
+
+  Future<void> removeHubPackage(String baseUrl, String id) async {
+    await deleteMap(baseUrl, '/api/hub/packages/${Uri.encodeComponent(id)}');
+  }
+
+  Future<Map<String, dynamic>> fetchHubSettings(String baseUrl, String id) {
+    return getMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}/settings',
+    );
+  }
+
+  Future<Map<String, dynamic>> saveHubSettings(
+    String baseUrl,
+    String id,
+    Map<String, dynamic> values,
+  ) {
+    return putMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}/settings',
+      <String, dynamic>{'values': values},
+    );
   }
 
   Future<Map<String, dynamic>> connectOfficialIntegration(
@@ -2682,6 +2741,34 @@ class BackendClient {
     await deleteMap(baseUrl, '/api/mcp/$id');
   }
 
+  /// The registry's remote MCP apps, with the agent's connections marked.
+  Future<Map<String, dynamic>> fetchMcpCatalog(
+    String baseUrl, {
+    String? agentId,
+  }) {
+    return getMap(baseUrl, _withAgentQuery('/api/mcp/catalog', agentId));
+  }
+
+  /// The servers a pasted URL, mcp.json or CLI line names.
+  Future<Map<String, dynamic>> parseMcpPaste(String baseUrl, String text) {
+    return postMap(baseUrl, '/api/mcp/parse', <String, dynamic>{'text': text});
+  }
+
+  Future<List<Map<String, dynamic>>> fetchMcpTools(String baseUrl, int id) {
+    return getList(baseUrl, '/api/mcp/$id/tools');
+  }
+
+  /// Switches tools of a server off for the agent; the rest stay on.
+  Future<Map<String, dynamic>> setMcpDisabledTools(
+    String baseUrl,
+    int id,
+    List<String> disabled,
+  ) {
+    return putMap(baseUrl, '/api/mcp/$id/tools', <String, dynamic>{
+      'disabled': disabled,
+    });
+  }
+
   Future<Map<String, dynamic>> getMap(
     String baseUrl,
     String path, {
@@ -2996,17 +3083,88 @@ class BackendClient {
     return getMap(baseUrl, '/api/security/policies');
   }
 
-  Future<Map<String, dynamic>> fetchSecurityMode(String baseUrl) async {
-    return getMap(baseUrl, '/api/security/mode');
+  /// An agent's approval mode: `{agentId, mode, smartAvailable}`.
+  Future<Map<String, dynamic>> fetchApprovalMode(
+    String baseUrl, {
+    String? agentId,
+  }) {
+    return getMap(baseUrl, _withAgentQuery('/api/security/mode', agentId));
   }
 
-  Future<Map<String, dynamic>> saveSecurityMode(
+  Future<Map<String, dynamic>> saveApprovalMode(
     String baseUrl,
-    String mode,
-  ) async {
-    return putMap(baseUrl, '/api/security/mode', <String, dynamic>{
-      'mode': mode,
+    String mode, {
+    String? agentId,
+  }) {
+    return putMap(
+      baseUrl,
+      '/api/security/mode',
+      _withAgentId(<String, dynamic>{'mode': mode}, agentId),
+    );
+  }
+
+  Future<Map<String, dynamic>> fetchApprovalRules(String baseUrl) {
+    return getMap(baseUrl, '/api/security/rules');
+  }
+
+  /// Saves an allow or deny rule; an empty [agentId] makes it hold for every
+  /// agent.
+  Future<Map<String, dynamic>> addApprovalRule(
+    String baseUrl, {
+    required String effect,
+    required String tool,
+    String pattern = '',
+    String agentId = '',
+  }) {
+    return postMap(baseUrl, '/api/security/rules', <String, dynamic>{
+      'effect': effect,
+      'tool': tool,
+      'pattern': pattern,
+      'agentId': agentId,
     });
+  }
+
+  Future<Map<String, dynamic>> deleteApprovalRule(String baseUrl, String id) {
+    return deleteMap(
+      baseUrl,
+      '/api/security/rules/${Uri.encodeComponent(id)}',
+    );
+  }
+
+  /// The owner's website logins kept in NeoAgent; never their passwords.
+  Future<Map<String, dynamic>> fetchSavedLogins(String baseUrl) {
+    return getMap(baseUrl, '/api/credentials/logins');
+  }
+
+  /// Creates a login ([id] empty) or changes one; an empty [password] keeps
+  /// the stored one.
+  Future<Map<String, dynamic>> saveSavedLogin(
+    String baseUrl, {
+    String id = '',
+    required String url,
+    required String username,
+    String password = '',
+    String label = '',
+  }) {
+    final payload = <String, dynamic>{
+      'url': url,
+      'username': username,
+      'label': label,
+      if (password.isNotEmpty) 'password': password,
+    };
+    if (id.isEmpty) return postMap(baseUrl, '/api/credentials/logins', payload);
+    return putMap(
+      baseUrl,
+      '/api/credentials/logins/${Uri.encodeComponent(id)}',
+      payload,
+    );
+  }
+
+  Future<Map<String, dynamic>> deleteSavedLogin(String baseUrl, String id) {
+    return deleteMap(
+      baseUrl,
+      '/api/credentials/logins/${Uri.encodeComponent(id)}',
+    );
   }
 
   Future<Map<String, dynamic>> saveSecurityPolicy(
@@ -3028,6 +3186,8 @@ class BackendClient {
     String? runId,
     String? toolName,
     Map<String, dynamic>? toolArgs,
+    String? rulePattern,
+    bool ruleForAllAgents = false,
   }) async {
     return postMap(
       baseUrl,
@@ -3038,6 +3198,8 @@ class BackendClient {
         if (runId != null) 'runId': runId,
         if (toolName != null) 'toolName': toolName,
         if (toolArgs != null) 'toolArgs': toolArgs,
+        if (rulePattern != null) 'pattern': rulePattern,
+        if (ruleForAllAgents) 'allAgents': true,
       },
     );
   }

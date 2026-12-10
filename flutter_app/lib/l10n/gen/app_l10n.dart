@@ -213,12 +213,6 @@ abstract class AppL10n {
   /// **'NeoAgent needs an AI model to answer. Add an API key from a provider such as OpenAI, Anthropic or Google.'**
   String get noAiModelChatBody;
 
-  /// No description provided for @noAiModelAdminHint.
-  ///
-  /// In en, this message translates to:
-  /// **'As an admin you can also set up providers for everyone under Admin → Providers.'**
-  String get noAiModelAdminHint;
-
   /// No description provided for @addApiKey.
   ///
   /// In en, this message translates to:
@@ -810,7 +804,7 @@ abstract class AppL10n {
   /// No description provided for @addTask.
   ///
   /// In en, this message translates to:
-  /// **'Add Task'**
+  /// **'Add Routine'**
   String get addTask;
 
   /// No description provided for @addTests.
@@ -1035,12 +1029,6 @@ abstract class AppL10n {
   /// **'All time'**
   String get allTime;
 
-  /// No description provided for @allToolsAreAllowedTheAgent.
-  ///
-  /// In en, this message translates to:
-  /// **'All tools are allowed — the agent can use any capability without asking. '**
-  String get allToolsAreAllowedTheAgent;
-
   /// No description provided for @allow.
   ///
   /// In en, this message translates to:
@@ -1142,18 +1130,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Always allow'**
   String get alwaysAllow;
-
-  /// No description provided for @alwaysAllowSavesThePolicyPermanently.
-  ///
-  /// In en, this message translates to:
-  /// **'\"Always allow\" saves the policy permanently — you can change it in Settings.'**
-  String get alwaysAllowSavesThePolicyPermanently;
-
-  /// No description provided for @alwaysAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'Always ask'**
-  String get alwaysAsk;
 
   /// No description provided for @alwaysEngage.
   ///
@@ -3118,7 +3094,7 @@ abstract class AppL10n {
   /// No description provided for @chooseHowThisTaskShouldStart.
   ///
   /// In en, this message translates to:
-  /// **'Choose how this task should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.'**
+  /// **'Choose how this routine should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.'**
   String get chooseHowThisTaskShouldStart;
 
   /// No description provided for @chooseOneToGetStartedNow.
@@ -4201,12 +4177,6 @@ abstract class AppL10n {
   /// **'create a password or link another provider before removing this sign-in method'**
   String get createAPasswordOrLinkAnother;
 
-  /// No description provided for @createATaskWhileThisAgent.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a task while this agent is selected.'**
-  String get createATaskWhileThisAgent;
-
   /// No description provided for @createLink.
   ///
   /// In en, this message translates to:
@@ -4501,12 +4471,6 @@ abstract class AppL10n {
   /// **'Default rate limits saved.'**
   String get defaultRateLimitsSaved;
 
-  /// No description provided for @defaultRecommended.
-  ///
-  /// In en, this message translates to:
-  /// **'Default (recommended)'**
-  String get defaultRecommended;
-
   /// No description provided for @defaultRouting.
   ///
   /// In en, this message translates to:
@@ -4624,7 +4588,7 @@ abstract class AppL10n {
   /// No description provided for @deleteTask.
   ///
   /// In en, this message translates to:
-  /// **'Delete task?'**
+  /// **'Delete routine?'**
   String get deleteTask;
 
   /// No description provided for @deletedArg1.
@@ -5050,7 +5014,7 @@ abstract class AppL10n {
   /// No description provided for @editTask.
   ///
   /// In en, this message translates to:
-  /// **'Edit Task'**
+  /// **'Edit Routine'**
   String get editTask;
 
   /// No description provided for @editedArg1.
@@ -5376,18 +5340,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Every run on this server, all time.'**
   String get everyRunOnThisServerAll;
-
-  /// No description provided for @everySensitiveToolRequiresApprovalEvery.
-  ///
-  /// In en, this message translates to:
-  /// **'Every sensitive tool requires approval, every time.'**
-  String get everySensitiveToolRequiresApprovalEvery;
-
-  /// No description provided for @everyToolRunsWithoutAskingExcept.
-  ///
-  /// In en, this message translates to:
-  /// **'Every tool runs without asking, except the ones the person '**
-  String get everyToolRunsWithoutAskingExcept;
 
   /// No description provided for @everyoneInTheseGroupsChannelsOr.
   ///
@@ -6000,12 +5952,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'GitHub username that opened the issue'**
   String get githubUsernameThatOpenedTheIssue;
-
-  /// No description provided for @globalSecurityMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Global security mode'**
-  String get globalSecurityMode;
 
   /// No description provided for @gmailMessageReceived.
   ///
@@ -8413,12 +8359,6 @@ abstract class AppL10n {
   /// **'No AI provider is configured, so chat and messaging '**
   String get noAiProviderIsConfiguredSo;
 
-  /// No description provided for @noApprovalPromptsAgentRunsWithout.
-  ///
-  /// In en, this message translates to:
-  /// **'No approval prompts — agent runs without interruption.'**
-  String get noApprovalPromptsAgentRunsWithout;
-
   /// No description provided for @noArg1ReleaseAssetMatchedThis.
   ///
   /// In en, this message translates to:
@@ -8857,12 +8797,6 @@ abstract class AppL10n {
   /// **'No summary available.'**
   String get noSummaryAvailable;
 
-  /// No description provided for @noTasksForArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'No tasks for {arg1}'**
-  String noTasksForArg1(Object? arg1);
-
   /// No description provided for @noToolMatchesArg1.
   ///
   /// In en, this message translates to:
@@ -8994,12 +8928,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Nothing here yet.'**
   String get nothingHereYet;
-
-  /// No description provided for @nothingHereYet2.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get nothingHereYet2;
 
   /// No description provided for @nothingMatches.
   ///
@@ -9388,7 +9316,7 @@ abstract class AppL10n {
   /// No description provided for @orBuildYourOwnTask.
   ///
   /// In en, this message translates to:
-  /// **'Or build your own task'**
+  /// **'Or build your own routine'**
   String get orBuildYourOwnTask;
 
   /// No description provided for @orContinueWith.
@@ -9592,7 +9520,7 @@ abstract class AppL10n {
   /// No description provided for @pauseTaskLoop.
   ///
   /// In en, this message translates to:
-  /// **'Pause task loop'**
+  /// **'Pause routine loop'**
   String get pauseTaskLoop;
 
   /// No description provided for @paused.
@@ -9712,7 +9640,7 @@ abstract class AppL10n {
   /// No description provided for @pickOneToFillInThe.
   ///
   /// In en, this message translates to:
-  /// **'Pick one to fill in the task. You can tweak everything afterwards.'**
+  /// **'Pick one to fill in the routine. You can tweak everything afterwards.'**
   String get pickOneToFillInThe;
 
   /// No description provided for @picksUpWhereYouLeftOff.
@@ -9772,7 +9700,7 @@ abstract class AppL10n {
   /// No description provided for @pleaseEnterATaskName.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a task name.'**
+  /// **'Please enter a routine name.'**
   String get pleaseEnterATaskName;
 
   /// No description provided for @pleaseEnterTheMemoryContent.
@@ -9784,7 +9712,7 @@ abstract class AppL10n {
   /// No description provided for @pleaseEnterWhenTheTaskShould.
   ///
   /// In en, this message translates to:
-  /// **'Please enter when the task should run.'**
+  /// **'Please enter when the routine should run.'**
   String get pleaseEnterWhenTheTaskShould;
 
   /// No description provided for @pleaseSelectAnAccountOrEnter.
@@ -10320,12 +10248,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Refuse to send unless the connection upgrades to TLS.'**
   String get refuseToSendUnlessTheConnection;
-
-  /// No description provided for @regardlessOfPerCategorySettingsBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'regardless of per-category settings below.'**
-  String get regardlessOfPerCategorySettingsBelow;
 
   /// No description provided for @registerArg1ForTheAssistantSummon.
   ///
@@ -11437,6 +11359,18 @@ abstract class AppL10n {
   /// **'Send POST / PUT / DELETE requests to external APIs.'**
   String get sendPostPutDeleteRequestsTo;
 
+  /// No description provided for @chatModerationCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat moderation'**
+  String get chatModerationCategory;
+
+  /// No description provided for @chatModerationCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete messages, channels and roles, change members’ roles, and time out, kick or ban people in your Discord servers.'**
+  String get chatModerationCategoryHint;
+
   /// No description provided for @sendThisLinkOnlyToThe.
   ///
   /// In en, this message translates to:
@@ -11920,7 +11854,7 @@ abstract class AppL10n {
   /// No description provided for @skipThisTaskBeforeItCalls.
   ///
   /// In en, this message translates to:
-  /// **'Skip this task before it calls the model.'**
+  /// **'Skip this routine before it calls the model.'**
   String get skipThisTaskBeforeItCalls;
 
   /// No description provided for @slackMessageReceived.
@@ -12196,7 +12130,7 @@ abstract class AppL10n {
   /// No description provided for @startWithARecommendedTask.
   ///
   /// In en, this message translates to:
-  /// **'Start with a recommended task'**
+  /// **'Start with a recommended routine'**
   String get startWithARecommendedTask;
 
   /// No description provided for @startingAndroid.
@@ -12373,17 +12307,17 @@ abstract class AppL10n {
   /// **'Sub-agent'**
   String get subAgent;
 
+  /// No description provided for @subAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-agents'**
+  String get subAgents;
+
   /// No description provided for @subagentUpdate.
   ///
   /// In en, this message translates to:
   /// **'Subagent update'**
   String get subagentUpdate;
-
-  /// No description provided for @subagentUpdate2.
-  ///
-  /// In en, this message translates to:
-  /// **'Subagent update.'**
-  String get subagentUpdate2;
 
   /// No description provided for @successRate.
   ///
@@ -12466,13 +12400,13 @@ abstract class AppL10n {
   /// No description provided for @tasks.
   ///
   /// In en, this message translates to:
-  /// **'Tasks'**
+  /// **'Routines'**
   String get tasks;
 
   /// No description provided for @tasksRunOnTheirOwnAnd.
   ///
   /// In en, this message translates to:
-  /// **'Tasks run on their own and message you with the '**
+  /// **'Routines run on their own and message you with the '**
   String get tasksRunOnTheirOwnAnd;
 
   /// No description provided for @teach.
@@ -12604,14 +12538,8 @@ abstract class AppL10n {
   /// No description provided for @theAgentReadsTimesYouMention.
   ///
   /// In en, this message translates to:
-  /// **'The agent reads times you mention, and runs scheduled tasks, in this time zone.'**
+  /// **'The agent reads times you mention, and runs scheduled routines, in this time zone.'**
   String get theAgentReadsTimesYouMention;
-
-  /// No description provided for @theAgentWillAskBeforeEvery.
-  ///
-  /// In en, this message translates to:
-  /// **'The agent will ask before every sensitive tool, '**
-  String get theAgentWillAskBeforeEvery;
 
   /// No description provided for @theAgentWillIgnoreThisSkill.
   ///
@@ -13288,13 +13216,13 @@ abstract class AppL10n {
   /// No description provided for @thisTaskHasNoCompletedRun.
   ///
   /// In en, this message translates to:
-  /// **'This task has no completed run yet, so it still starts at the '**
+  /// **'This routine has no completed run yet, so it still starts at the '**
   String get thisTaskHasNoCompletedRun;
 
   /// No description provided for @thisTaskWillOnlyRunWhen.
   ///
   /// In en, this message translates to:
-  /// **'This task will only run when you press Run Now.'**
+  /// **'This routine will only run when you press Run Now.'**
   String get thisTaskWillOnlyRunWhen;
 
   /// No description provided for @thisWeek.
@@ -14155,12 +14083,6 @@ abstract class AppL10n {
   /// **'use, or do the same for your teammates.'**
   String get useOrDoTheSameFor;
 
-  /// No description provided for @usePerCategorySettingsBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'Use per-category settings below.'**
-  String get usePerCategorySettingsBelow;
-
   /// No description provided for @useSettingsDefaultArg1.
   ///
   /// In en, this message translates to:
@@ -14677,12 +14599,6 @@ abstract class AppL10n {
   /// **'Who can talk to {arg1} in a group, channel, or room.'**
   String whoCanTalkToArg1In(Object? arg1);
 
-  /// No description provided for @whoManagesThisAccountTurnedOff.
-  ///
-  /// In en, this message translates to:
-  /// **'who manages this account turned off: '**
-  String get whoManagesThisAccountTurnedOff;
-
   /// No description provided for @whoManagesWhom.
   ///
   /// In en, this message translates to:
@@ -14938,7 +14854,7 @@ abstract class AppL10n {
   /// No description provided for @yourLocationIsNeverTrackedContinuously.
   ///
   /// In en, this message translates to:
-  /// **'Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active tasks.'**
+  /// **'Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active routines.'**
   String get yourLocationIsNeverTrackedContinuously;
 
   /// No description provided for @yourManager.
@@ -15072,12 +14988,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Ready to sign in'**
   String get readyToSignIn;
-
-  /// No description provided for @switchToDefaultOrAlwaysAskTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to \"Default\" or \"Always ask\" to re-enable approval checks.'**
-  String get switchToDefaultOrAlwaysAskTo;
 
   /// No description provided for @sendASteeringUpdateOrNextUp.
   ///
@@ -15319,12 +15229,6 @@ abstract class AppL10n {
   /// **'No official integrations are available yet.'**
   String get noOfficialIntegrationsAreAvailableYet;
 
-  /// No description provided for @noMcpServersConfiguredYetAddOne.
-  ///
-  /// In en, this message translates to:
-  /// **'No MCP servers configured yet. Add one to expose its tools.'**
-  String get noMcpServersConfiguredYetAddOne;
-
   /// No description provided for @addAnMcpServerOrInstallA.
   ///
   /// In en, this message translates to:
@@ -15508,7 +15412,7 @@ abstract class AppL10n {
   /// No description provided for @aiCreatedAndUnspecifiedTasksUseThe.
   ///
   /// In en, this message translates to:
-  /// **'AI-created and unspecified tasks use the current default.'**
+  /// **'AI-created and unspecified routines use the current default.'**
   String get aiCreatedAndUnspecifiedTasksUseThe;
 
   /// No description provided for @waitingForRunEvents.
@@ -15586,7 +15490,7 @@ abstract class AppL10n {
   /// No description provided for @taskTrigger.
   ///
   /// In en, this message translates to:
-  /// **'Task trigger'**
+  /// **'Routine trigger'**
   String get taskTrigger;
 
   /// No description provided for @bearerToken.
@@ -16678,7 +16582,7 @@ abstract class AppL10n {
   /// No description provided for @settingsDefaultModelsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Used whenever a chat or task doesn\'t pick its own model.'**
+  /// **'Used whenever a chat or routine doesn\'t pick its own model.'**
   String get settingsDefaultModelsDescription;
 
   /// No description provided for @settingsModelPool.
@@ -16906,7 +16810,7 @@ abstract class AppL10n {
   /// No description provided for @settingsPhoneTriggersDescription.
   ///
   /// In en, this message translates to:
-  /// **'Signals this phone sends to your agents so tasks can react to them.'**
+  /// **'Signals this phone sends to your agents so routines can react to them.'**
   String get settingsPhoneTriggersDescription;
 
   /// No description provided for @settingsLocationTriggers.
@@ -16918,7 +16822,7 @@ abstract class AppL10n {
   /// No description provided for @settingsLocationTriggersDescription.
   ///
   /// In en, this message translates to:
-  /// **'Checks your approximate location every few minutes against the places your tasks watch.'**
+  /// **'Checks your approximate location every few minutes against the places your routines watch.'**
   String get settingsLocationTriggersDescription;
 
   /// No description provided for @settingsNotificationTriggers.
@@ -17326,7 +17230,7 @@ abstract class AppL10n {
   /// No description provided for @triggerSectionTasks.
   ///
   /// In en, this message translates to:
-  /// **'Tasks'**
+  /// **'Routines'**
   String get triggerSectionTasks;
 
   /// No description provided for @messagingMemberJoined.
@@ -17656,13 +17560,13 @@ abstract class AppL10n {
   /// No description provided for @taskRunFinished.
   ///
   /// In en, this message translates to:
-  /// **'Another task finished'**
+  /// **'Another routine finished'**
   String get taskRunFinished;
 
   /// No description provided for @runWhenAnotherTaskFinishes.
   ///
   /// In en, this message translates to:
-  /// **'Run after another task finishes, succeeds, or fails.'**
+  /// **'Run after another routine finishes, succeeds, or fails.'**
   String get runWhenAnotherTaskFinishes;
 
   /// No description provided for @appPackageOptional.
@@ -17974,7 +17878,7 @@ abstract class AppL10n {
   /// No description provided for @sourceTask.
   ///
   /// In en, this message translates to:
-  /// **'After task'**
+  /// **'After routine'**
   String get sourceTask;
 
   /// No description provided for @taskOutcome.
@@ -18084,12 +17988,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Installing…'**
   String get installingSkill;
-
-  /// No description provided for @installedSkillArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Installed {arg1}'**
-  String installedSkillArg1(Object? arg1);
 
   /// No description provided for @skillsShInstallsArg1.
   ///
@@ -18646,7 +18544,7 @@ abstract class AppL10n {
   /// No description provided for @dataSharingIncludedFeatures.
   ///
   /// In en, this message translates to:
-  /// **'Which features you have set up, like tasks, skills and integrations'**
+  /// **'Which features you have set up, like routines, skills and integrations'**
   String get dataSharingIncludedFeatures;
 
   /// No description provided for @dataSharingIncludedRuns.
@@ -18880,7 +18778,7 @@ abstract class AppL10n {
   /// No description provided for @sharedUsageFeatureTasks.
   ///
   /// In en, this message translates to:
-  /// **'Scheduled tasks'**
+  /// **'Routines'**
   String get sharedUsageFeatureTasks;
 
   /// No description provided for @sharedUsageFeatureSkills.
@@ -19582,7 +19480,7 @@ abstract class AppL10n {
   /// No description provided for @agentImportPartTasks.
   ///
   /// In en, this message translates to:
-  /// **'Automations'**
+  /// **'Routines'**
   String get agentImportPartTasks;
 
   /// No description provided for @agentImportPartMcp.
@@ -19630,7 +19528,7 @@ abstract class AppL10n {
   /// No description provided for @agentImportCountTasks.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 automation} other{{count} automations}}'**
+  /// **'{count, plural, =1{1 routine} other{{count} routines}}'**
   String agentImportCountTasks(int count);
 
   /// No description provided for @agentImportCountMcp.
@@ -20380,7 +20278,7 @@ abstract class AppL10n {
   /// No description provided for @uxTaskEnabledHint.
   ///
   /// In en, this message translates to:
-  /// **'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.'**
+  /// **'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.'**
   String get uxTaskEnabledHint;
 
   /// No description provided for @uxSettingsSaveHint.
@@ -20452,7 +20350,7 @@ abstract class AppL10n {
   /// No description provided for @uxModelSkipHint.
   ///
   /// In en, this message translates to:
-  /// **'You can explore first, but chat and tasks need a model before they can run.'**
+  /// **'You can explore first, but chat and routines need a model before they can run.'**
   String get uxModelSkipHint;
 
   /// No description provided for @taskDeliverySharedTitle.
@@ -20989,18 +20887,6 @@ abstract class AppL10n {
   /// **'On skills.sh'**
   String get skillsOnSkillsSh;
 
-  /// No description provided for @skillsBuiltinLibraries.
-  ///
-  /// In en, this message translates to:
-  /// **'Built-in libraries'**
-  String get skillsBuiltinLibraries;
-
-  /// No description provided for @skillsBuiltinReinstall.
-  ///
-  /// In en, this message translates to:
-  /// **'Update'**
-  String get skillsBuiltinReinstall;
-
   /// No description provided for @skillsSearchHint.
   ///
   /// In en, this message translates to:
@@ -21133,65 +21019,11 @@ abstract class AppL10n {
   /// **'Upload skill library'**
   String get skillLibraryUpload;
 
-  /// No description provided for @skillLibraryUploadSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A zip of skill folders, each with a SKILL.md'**
-  String get skillLibraryUploadSubtitle;
-
-  /// No description provided for @skillLibraryUploadHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Zip a folder of skills, such as a .claude/skills folder or a whole repository. Every folder with a SKILL.md becomes a skill, and the files next to it come along. Uploading a library again replaces it.'**
-  String get skillLibraryUploadHint;
-
-  /// No description provided for @skillLibraryChooseZip.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a .zip file'**
-  String get skillLibraryChooseZip;
-
-  /// No description provided for @skillLibraryChangeFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get skillLibraryChangeFile;
-
-  /// No description provided for @skillLibraryName.
-  ///
-  /// In en, this message translates to:
-  /// **'Library name'**
-  String get skillLibraryName;
-
-  /// No description provided for @skillLibraryNameHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave empty to use the file name.'**
-  String get skillLibraryNameHelp;
-
   /// No description provided for @skillLibraryUnreadable.
   ///
   /// In en, this message translates to:
   /// **'This file could not be read. Try choosing it again.'**
   String get skillLibraryUnreadable;
-
-  /// No description provided for @skillLibraryInstalledCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No skills installed} =1{1 skill installed} other{{count} skills installed}}'**
-  String skillLibraryInstalledCount(int count);
-
-  /// No description provided for @skillLibraryInstalledInto.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No skills installed into {library}} =1{1 skill installed into {library}} other{{count} skills installed into {library}}}'**
-  String skillLibraryInstalledInto(int count, String library);
-
-  /// No description provided for @skillLibraryRemovedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Removed, no longer in the zip'**
-  String get skillLibraryRemovedTitle;
 
   /// No description provided for @skillLibrarySkippedTitle.
   ///
@@ -21204,24 +21036,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 skill} other{{count} skills}}'**
   String skillLibrarySkillCount(int count);
-
-  /// No description provided for @skillLibraryOffCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} off'**
-  String skillLibraryOffCount(int count);
-
-  /// No description provided for @skillLibraryDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete library'**
-  String get skillLibraryDelete;
-
-  /// No description provided for @skillLibraryDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{The 1 skill from {library} is removed.} other{All {count} skills from {library} are removed.}}'**
-  String skillLibraryDeleteBody(int count, String library);
 
   /// No description provided for @bitwardenVault.
   ///
@@ -21672,6 +21486,1296 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.'**
   String get loginLinkBody;
+
+  /// No description provided for @adminProvidersModels.
+  ///
+  /// In en, this message translates to:
+  /// **'AI models'**
+  String get adminProvidersModels;
+
+  /// No description provided for @adminProvidersFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get adminProvidersFeatures;
+
+  /// No description provided for @adminProvidersAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Address overrides'**
+  String get adminProvidersAdvanced;
+
+  /// No description provided for @adminModelSetupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'An AI model works now, so NeoAgent can answer again.'**
+  String get adminModelSetupDone;
+
+  /// No description provided for @adminModelSetupBackToChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to chat'**
+  String get adminModelSetupBackToChat;
+
+  /// No description provided for @adminModelSetupNoProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.'**
+  String get adminModelSetupNoProvider;
+
+  /// No description provided for @adminModelSetupNoModel.
+  ///
+  /// In en, this message translates to:
+  /// **'A provider is connected, but no chat model works right now. Check which models are switched on.'**
+  String get adminModelSetupNoModel;
+
+  /// No description provided for @adminModelSetupOpenModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Models'**
+  String get adminModelSetupOpenModels;
+
+  /// No description provided for @noAiModelChatBodyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.'**
+  String get noAiModelChatBodyAdmin;
+
+  /// No description provided for @noAiModelSetUpForEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up for everyone'**
+  String get noAiModelSetUpForEveryone;
+
+  /// No description provided for @noAiModelJustForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for me'**
+  String get noAiModelJustForMe;
+
+  /// No description provided for @onboardingEyebrowServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server'**
+  String get onboardingEyebrowServer;
+
+  /// No description provided for @onboardingServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an AI for everyone.'**
+  String get onboardingServerTitle;
+
+  /// No description provided for @onboardingServerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.'**
+  String get onboardingServerDescription;
+
+  /// No description provided for @onboardingServerKeyNoModels.
+  ///
+  /// In en, this message translates to:
+  /// **'A key for {providers} is saved, but no model works with it yet. Check the key or try another provider.'**
+  String onboardingServerKeyNoModels(String providers);
+
+  /// No description provided for @onboardingServerMoreProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'More providers'**
+  String get onboardingServerMoreProviders;
+
+  /// No description provided for @onboardingServerJustForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for my account'**
+  String get onboardingServerJustForMe;
+
+  /// No description provided for @onboardingServerJustForMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or use your own key. Other accounts won\'t use it.'**
+  String get onboardingServerJustForMeHint;
+
+  /// No description provided for @onboardingServerLaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add more providers, choose which models people may use and set limits any time under Admin.'**
+  String get onboardingServerLaterHint;
+
+  /// No description provided for @onboardingServerNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get onboardingServerNeedsKey;
+
+  /// No description provided for @onboardingServerNeedsAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get onboardingServerNeedsAddress;
+
+  /// No description provided for @replaceKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replaceKey;
+
+  /// No description provided for @onboardingModelNoSharedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.'**
+  String get onboardingModelNoSharedHint;
+
+  /// No description provided for @onboardingAlmostDescriptionAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.'**
+  String get onboardingAlmostDescriptionAdmin;
+
+  /// No description provided for @onboardingOpenProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up providers'**
+  String get onboardingOpenProviders;
+
+  /// No description provided for @catalogCategoryEngineering.
+  ///
+  /// In en, this message translates to:
+  /// **'Engineering'**
+  String get catalogCategoryEngineering;
+
+  /// No description provided for @catalogCategoryProductivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity'**
+  String get catalogCategoryProductivity;
+
+  /// No description provided for @catalogCategoryDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Design'**
+  String get catalogCategoryDesign;
+
+  /// No description provided for @catalogCategoryFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get catalogCategoryFinance;
+
+  /// No description provided for @catalogCategoryGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth'**
+  String get catalogCategoryGrowth;
+
+  /// No description provided for @catalogCategoryData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get catalogCategoryData;
+
+  /// No description provided for @catalogCategoryAutomation.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation'**
+  String get catalogCategoryAutomation;
+
+  /// No description provided for @catalogCategoryTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get catalogCategoryTools;
+
+  /// No description provided for @catalogCategoryWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get catalogCategoryWeb;
+
+  /// No description provided for @catalogCategoryModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get catalogCategoryModels;
+
+  /// No description provided for @mcpApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get mcpApps;
+
+  /// No description provided for @mcpSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get mcpSuggested;
+
+  /// No description provided for @mcpNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get mcpNotConnected;
+
+  /// No description provided for @mcpNoServersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No servers yet. Connect an app below, or paste a server\'s URL or config.'**
+  String get mcpNoServersYet;
+
+  /// No description provided for @mcpNoAppsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps match.'**
+  String get mcpNoAppsMatch;
+
+  /// No description provided for @mcpAuthSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get mcpAuthSignIn;
+
+  /// No description provided for @mcpAuthToken.
+  ///
+  /// In en, this message translates to:
+  /// **'API token'**
+  String get mcpAuthToken;
+
+  /// No description provided for @mcpAuthOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'No sign-in'**
+  String get mcpAuthOpen;
+
+  /// No description provided for @mcpAppConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is connected'**
+  String mcpAppConnected(String name);
+
+  /// No description provided for @mcpServersConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 server connected} other{{count} servers connected}}'**
+  String mcpServersConnected(int count);
+
+  /// No description provided for @mcpConnectApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {name}'**
+  String mcpConnectApp(String name);
+
+  /// No description provided for @mcpTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the API token from this app\'s settings. It is stored encrypted on your server.'**
+  String get mcpTokenHint;
+
+  /// No description provided for @mcpWhereToGetToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to get it'**
+  String get mcpWhereToGetToken;
+
+  /// No description provided for @mcpConnectCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect custom MCP'**
+  String get mcpConnectCustom;
+
+  /// No description provided for @mcpPasteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a server URL, an mcp.json, or a claude mcp add command'**
+  String get mcpPasteSubtitle;
+
+  /// No description provided for @mcpPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://mcp.example.com/mcp'**
+  String get mcpPasteHint;
+
+  /// No description provided for @mcpPasteNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No MCP server found in this text.'**
+  String get mcpPasteNothingFound;
+
+  /// No description provided for @mcpPasteTokenMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The snippet leaves the token out. Paste it here.'**
+  String get mcpPasteTokenMissing;
+
+  /// No description provided for @mcpConnectCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Connect} other{Connect {count}}}'**
+  String mcpConnectCount(int count);
+
+  /// No description provided for @mcpSetUpManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up manually'**
+  String get mcpSetUpManually;
+
+  /// No description provided for @mcpSkippedLocalProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs a program on the computer. NeoAgent connects to remote servers only.'**
+  String get mcpSkippedLocalProcess;
+
+  /// No description provided for @mcpSkippedInvalidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid https address.'**
+  String get mcpSkippedInvalidUrl;
+
+  /// No description provided for @mcpToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get mcpToolsTitle;
+
+  /// No description provided for @mcpToolsWhenRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the server to choose which of its tools the agent may use.'**
+  String get mcpToolsWhenRunning;
+
+  /// No description provided for @mcpToolsOnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{on} of {total} on'**
+  String mcpToolsOnCount(int on, int total);
+
+  /// No description provided for @mcpToolsAllOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn all on'**
+  String get mcpToolsAllOn;
+
+  /// No description provided for @mcpToolsAllOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn all off'**
+  String get mcpToolsAllOff;
+
+  /// No description provided for @mcpTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get mcpTransport;
+
+  /// No description provided for @mcpTransportStreamable.
+  ///
+  /// In en, this message translates to:
+  /// **'Streamable HTTP'**
+  String get mcpTransportStreamable;
+
+  /// No description provided for @mcpTransportSse.
+  ///
+  /// In en, this message translates to:
+  /// **'SSE'**
+  String get mcpTransportSse;
+
+  /// No description provided for @hubDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill packs & plugins'**
+  String get hubDiscoverTitle;
+
+  /// No description provided for @hubNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No packages match.'**
+  String get hubNoMatches;
+
+  /// No description provided for @hubKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get hubKind;
+
+  /// No description provided for @hubKindPlugins.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins'**
+  String get hubKindPlugins;
+
+  /// No description provided for @hubKindSkillPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill packs'**
+  String get hubKindSkillPacks;
+
+  /// No description provided for @hubSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get hubSort;
+
+  /// No description provided for @hubSortStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Most starred'**
+  String get hubSortStars;
+
+  /// No description provided for @hubSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get hubSortNewest;
+
+  /// No description provided for @hubSortUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently updated'**
+  String get hubSortUpdated;
+
+  /// No description provided for @hubTierVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get hubTierVerified;
+
+  /// No description provided for @hubTierCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get hubTierCommunity;
+
+  /// No description provided for @hubCheckForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get hubCheckForUpdates;
+
+  /// No description provided for @hubUpdateAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Update 1} other{Update {count}}}'**
+  String hubUpdateAll(int count);
+
+  /// No description provided for @hubUpdateAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{updated, plural, =0{Nothing updated} =1{1 package updated} other{{updated} packages updated}}{held, plural, =0{} other{ · {held} held for review}}'**
+  String hubUpdateAllDone(int updated, int held);
+
+  /// No description provided for @hubUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get hubUpdateAvailable;
+
+  /// No description provided for @hubUpdateHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Update held'**
+  String get hubUpdateHeld;
+
+  /// No description provided for @hubUpdateHeldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This update was held because it looks riskier than the installed version.'**
+  String get hubUpdateHeldBody;
+
+  /// No description provided for @hubUpdateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get hubUpdateNow;
+
+  /// No description provided for @hubUpdateAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Update anyway'**
+  String get hubUpdateAnyway;
+
+  /// No description provided for @hubReviewUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Review update'**
+  String get hubReviewUpdate;
+
+  /// No description provided for @hubAutoUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update automatically'**
+  String get hubAutoUpdate;
+
+  /// No description provided for @hubViewSource.
+  ///
+  /// In en, this message translates to:
+  /// **'View source'**
+  String get hubViewSource;
+
+  /// No description provided for @hubAddsServers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Adds 1 MCP server} other{Adds {count} MCP servers}}'**
+  String hubAddsServers(int count);
+
+  /// No description provided for @hubRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String hubRemoveTitle(String name);
+
+  /// No description provided for @hubRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Its MCP servers are removed too.} =1{Its skill and MCP servers are removed.} other{Its {count} skills and MCP servers are removed.}}'**
+  String hubRemoveBody(int count);
+
+  /// No description provided for @hubPackageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is updated'**
+  String hubPackageUpdated(String name);
+
+  /// No description provided for @hubPackageCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is up to date'**
+  String hubPackageCurrent(String name);
+
+  /// No description provided for @hubInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is installed'**
+  String hubInstalled(String name);
+
+  /// No description provided for @hubInstallFromLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Install from link'**
+  String get hubInstallFromLink;
+
+  /// No description provided for @hubInstallFromLinkSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh'**
+  String get hubInstallFromLinkSubtitle;
+
+  /// No description provided for @hubInstallFromLinkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.'**
+  String get hubInstallFromLinkHelp;
+
+  /// No description provided for @hubCheckPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get hubCheckPackage;
+
+  /// No description provided for @hubChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking package'**
+  String get hubChecking;
+
+  /// No description provided for @hubCheckingFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading and checking every file…'**
+  String get hubCheckingFiles;
+
+  /// No description provided for @hubInstallAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Install anyway'**
+  String get hubInstallAnyway;
+
+  /// No description provided for @hubReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces the installed {name}.'**
+  String hubReplaces(String name);
+
+  /// No description provided for @hubWhatItAdds.
+  ///
+  /// In en, this message translates to:
+  /// **'What it adds'**
+  String get hubWhatItAdds;
+
+  /// No description provided for @hubHasSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a settings panel'**
+  String get hubHasSettings;
+
+  /// No description provided for @hubContactsHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Talks to'**
+  String get hubContactsHosts;
+
+  /// No description provided for @hubFindings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 finding} other{{count} findings}}'**
+  String hubFindings(int count);
+
+  /// No description provided for @hubRiskNoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No issues found'**
+  String get hubRiskNoneTitle;
+
+  /// No description provided for @hubRiskNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{files, plural, =1{Checked 1 file.} other{Checked {files} files.}}'**
+  String hubRiskNoneBody(int files);
+
+  /// No description provided for @hubRiskLowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor notes'**
+  String get hubRiskLowTitle;
+
+  /// No description provided for @hubRiskLowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing worth knowing, nothing that looks harmful.} other{{count} things worth knowing, nothing that looks harmful.}}'**
+  String hubRiskLowBody(int count);
+
+  /// No description provided for @hubRiskMediumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before installing'**
+  String get hubRiskMediumTitle;
+
+  /// No description provided for @hubRiskMediumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 finding} other{{count} findings}} in {files, plural, =1{1 file} other{{files} files}}. Read them before you continue.'**
+  String hubRiskMediumBody(int count, int files);
+
+  /// No description provided for @hubRiskHighTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks risky'**
+  String get hubRiskHighTitle;
+
+  /// No description provided for @hubRiskHighBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 finding matches} other{{count} findings match}} what harmful packages do. Install only if you trust the source.'**
+  String hubRiskHighBody(int count);
+
+  /// No description provided for @hubSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin settings'**
+  String get hubSettingsSubtitle;
+
+  /// No description provided for @hubSettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved'**
+  String get hubSettingsSaved;
+
+  /// No description provided for @hubSettingsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This plugin\'s settings panel can\'t be shown in this version of the app.'**
+  String get hubSettingsUnavailable;
+
+  /// No description provided for @scanSecretFileAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads secret files such as SSH keys or saved credentials'**
+  String get scanSecretFileAccess;
+
+  /// No description provided for @scanRemoteCodeExecution.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads code and runs it'**
+  String get scanRemoteCodeExecution;
+
+  /// No description provided for @scanReverseShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a shell another computer can control'**
+  String get scanReverseShell;
+
+  /// No description provided for @scanObfuscatedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Hides what its code does'**
+  String get scanObfuscatedCode;
+
+  /// No description provided for @scanDataExfiltration.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends secrets or files to a server'**
+  String get scanDataExfiltration;
+
+  /// No description provided for @scanSuspiciousEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Talks to an address often used to collect data'**
+  String get scanSuspiciousEndpoint;
+
+  /// No description provided for @scanPersistence.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets itself to start automatically'**
+  String get scanPersistence;
+
+  /// No description provided for @scanDestructiveCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes or overwrites files broadly'**
+  String get scanDestructiveCommand;
+
+  /// No description provided for @scanPrivilegeEscalation.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for administrator rights'**
+  String get scanPrivilegeEscalation;
+
+  /// No description provided for @scanPromptInjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells the agent to ignore its instructions or hide things'**
+  String get scanPromptInjection;
+
+  /// No description provided for @scanEmbeddedCredential.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains a password or key'**
+  String get scanEmbeddedCredential;
+
+  /// No description provided for @scanEncodedBlob.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains a large encoded blob'**
+  String get scanEncodedBlob;
+
+  /// No description provided for @scanBinaryExecutable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ships a compiled program'**
+  String get scanBinaryExecutable;
+
+  /// No description provided for @scanUnsafeCommandTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds commands from unchecked input'**
+  String get scanUnsafeCommandTemplate;
+
+  /// No description provided for @scanUntrustedDependency.
+  ///
+  /// In en, this message translates to:
+  /// **'Installs software from outside the usual registries'**
+  String get scanUntrustedDependency;
+
+  /// No description provided for @scanPathEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Points outside its own folder'**
+  String get scanPathEscape;
+
+  /// No description provided for @emailChannelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A mailbox of its own; replies stay in the thread'**
+  String get emailChannelSubtitle;
+
+  /// No description provided for @emailChannelIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a mailbox only {agent} uses. It answers new mail from people you allow, in the same thread, and never writes to anyone else.'**
+  String emailChannelIntro(Object? agent);
+
+  /// No description provided for @sharedMailboxIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the mailbox everyone on this server can write to. Each person is answered only at their own address.'**
+  String get sharedMailboxIntro;
+
+  /// No description provided for @sharedAccountEmailPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'One mailbox that anyone on this server can write to'**
+  String get sharedAccountEmailPitch;
+
+  /// No description provided for @sharedAccountEmailFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The mail server stopped accepting this sign-in. Create a new app password and enter it again.'**
+  String get sharedAccountEmailFailed;
+
+  /// No description provided for @sharedAccountSetUpMailbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up mailbox'**
+  String get sharedAccountSetUpMailbox;
+
+  /// No description provided for @sharedAccountChangeMailbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Change mailbox'**
+  String get sharedAccountChangeMailbox;
+
+  /// No description provided for @remoteAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote agents'**
+  String get remoteAgents;
+
+  /// No description provided for @a2aConnectAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect agent'**
+  String get a2aConnectAgent;
+
+  /// No description provided for @a2aNoRemoteAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'No remote agents yet. Connect an agent that speaks A2A and yours can hand it work.'**
+  String get a2aNoRemoteAgents;
+
+  /// No description provided for @a2aReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachable by other agents'**
+  String get a2aReachable;
+
+  /// No description provided for @a2aReachableOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Turn it on and agents built elsewhere can give one of your agents tasks over the A2A protocol, with a key you hand out.'**
+  String get a2aReachableOff;
+
+  /// No description provided for @a2aTasksGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks go to {agent}'**
+  String a2aTasksGoTo(Object? agent);
+
+  /// No description provided for @a2aWithKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses a key'**
+  String get a2aWithKey;
+
+  /// No description provided for @a2aTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get a2aTurnOn;
+
+  /// No description provided for @a2aTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get a2aTurnOff;
+
+  /// No description provided for @a2aDisconnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {name}?'**
+  String a2aDisconnectTitle(Object? name);
+
+  /// No description provided for @a2aDisconnectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent can no longer hand it work, and its stored key is deleted.'**
+  String get a2aDisconnectBody;
+
+  /// No description provided for @a2aTurnOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off A2A access?'**
+  String get a2aTurnOffTitle;
+
+  /// No description provided for @a2aTurnOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents using the current key lose access at once.'**
+  String get a2aTurnOffBody;
+
+  /// No description provided for @a2aReplaceKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the key?'**
+  String get a2aReplaceKeyTitle;
+
+  /// No description provided for @a2aReplaceKeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The current key stops working at once. Give the new one to every agent that should keep access.'**
+  String get a2aReplaceKeyBody;
+
+  /// No description provided for @a2aNewKey.
+  ///
+  /// In en, this message translates to:
+  /// **'New key'**
+  String get a2aNewKey;
+
+  /// No description provided for @a2aCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get a2aCopied;
+
+  /// No description provided for @a2aCardUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent card'**
+  String get a2aCardUrl;
+
+  /// No description provided for @a2aKeyOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the key now: it is shown only this once. The other agent sends it as a Bearer token.'**
+  String get a2aKeyOnce;
+
+  /// No description provided for @a2aKeyEndingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Key ending in {hint}'**
+  String a2aKeyEndingIn(Object? hint);
+
+  /// No description provided for @a2aConnectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An agent that speaks the A2A protocol. It runs elsewhere: only what your agent sends it leaves this server.'**
+  String get a2aConnectSubtitle;
+
+  /// No description provided for @a2aAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent address or card URL'**
+  String get a2aAddress;
+
+  /// No description provided for @a2aApiKeyOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'API key, if it asks for one'**
+  String get a2aApiKeyOptional;
+
+  /// No description provided for @a2aAgentConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} connected'**
+  String a2aAgentConnected(Object? name);
+
+  /// No description provided for @rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get rooms;
+
+  /// No description provided for @newRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get newRoom;
+
+  /// No description provided for @editRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit room'**
+  String get editRoom;
+
+  /// No description provided for @createRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Create room'**
+  String get createRoom;
+
+  /// No description provided for @roomName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get roomName;
+
+  /// No description provided for @roomNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: named after its agents'**
+  String get roomNameHint;
+
+  /// No description provided for @roomAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents in the room (at least two)'**
+  String get roomAgents;
+
+  /// No description provided for @roomEditorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to several agents at once. Mention one with @ to have it answer; agents can hand the turn to each other the same way.'**
+  String get roomEditorSubtitle;
+
+  /// No description provided for @roomsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Put several agents in one chat and mention who should answer.'**
+  String get roomsEmpty;
+
+  /// No description provided for @roomsNeedTwoAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms need at least two agents. Add another agent first.'**
+  String get roomsNeedTwoAgents;
+
+  /// No description provided for @roomComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message the room. Type @ to choose who answers'**
+  String get roomComposerHint;
+
+  /// No description provided for @roomReplying.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is replying'**
+  String roomReplying(Object? name);
+
+  /// No description provided for @deleteRoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String deleteRoomTitle(Object? title);
+
+  /// No description provided for @deleteRoomBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The room and its messages are deleted. The agents and their own chats stay.'**
+  String get deleteRoomBody;
+
+  /// No description provided for @runKindAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get runKindAll;
+
+  /// No description provided for @runKindMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get runKindMessages;
+
+  /// No description provided for @runKindAutomated.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated'**
+  String get runKindAutomated;
+
+  /// No description provided for @approvalMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get approvalMode;
+
+  /// No description provided for @approvalModeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How each agent asks before sensitive tools run.'**
+  String get approvalModeDescription;
+
+  /// No description provided for @approvalModeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me'**
+  String get approvalModeManual;
+
+  /// No description provided for @approvalModeSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart'**
+  String get approvalModeSmart;
+
+  /// No description provided for @approvalModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get approvalModeOff;
+
+  /// No description provided for @approvalModeManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You approve every sensitive action.'**
+  String get approvalModeManualHint;
+
+  /// No description provided for @approvalModeSmartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A fast model approves the clearly safe ones; you decide the rest.'**
+  String get approvalModeSmartHint;
+
+  /// No description provided for @approvalModeOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs without asking, except for protected files and risky targets.'**
+  String get approvalModeOffHint;
+
+  /// No description provided for @approvalModeSmartNeedsModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a fast model under Settings › Models.'**
+  String get approvalModeSmartNeedsModel;
+
+  /// No description provided for @approvalProtectedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This touches a protected file, such as keys or credentials.'**
+  String get approvalProtectedFile;
+
+  /// No description provided for @approvalRuleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rule'**
+  String get approvalRuleAdd;
+
+  /// No description provided for @approvalRuleAllowFromNowOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow {tool} from now on'**
+  String approvalRuleAllowFromNowOn(String tool);
+
+  /// No description provided for @approvalRuleEveryAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Every agent'**
+  String get approvalRuleEveryAgent;
+
+  /// No description provided for @approvalRuleEveryCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Every call'**
+  String get approvalRuleEveryCall;
+
+  /// No description provided for @approvalRulePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Command or path pattern'**
+  String get approvalRulePattern;
+
+  /// No description provided for @approvalRuleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rule'**
+  String get approvalRuleSave;
+
+  /// No description provided for @approvalRuleTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool'**
+  String get approvalRuleTool;
+
+  /// No description provided for @approvalRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get approvalRules;
+
+  /// No description provided for @approvalRulesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow or block a tool for matching commands or paths. Block rules win.'**
+  String get approvalRulesDescription;
+
+  /// No description provided for @approvalRulesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules yet. Choose “Always allow” on a request to add one.'**
+  String get approvalRulesEmpty;
+
+  /// No description provided for @approvalSmartUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'The fast model wasn’t sure this is safe.'**
+  String get approvalSmartUnsure;
+
+  /// No description provided for @dictate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictate;
+
+  /// No description provided for @effortLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get effortLow;
+
+  /// No description provided for @effortMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get effortMedium;
+
+  /// No description provided for @effortHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get effortHigh;
+
+  /// No description provided for @reasoningEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking effort'**
+  String get reasoningEffort;
+
+  /// No description provided for @logins.
+  ///
+  /// In en, this message translates to:
+  /// **'Logins'**
+  String get logins;
+
+  /// No description provided for @passwordManagers.
+  ///
+  /// In en, this message translates to:
+  /// **'Password managers'**
+  String get passwordManagers;
+
+  /// No description provided for @savedLoginAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add login'**
+  String get savedLoginAdd;
+
+  /// No description provided for @savedLoginKeepPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to keep the saved password.'**
+  String get savedLoginKeepPassword;
+
+  /// No description provided for @savedLoginName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get savedLoginName;
+
+  /// No description provided for @savedLoginSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get savedLoginSite;
+
+  /// No description provided for @savedLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agents can sign in to this site without ever seeing the password.'**
+  String get savedLoginSubtitle;
+
+  /// No description provided for @savedLogins.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved logins'**
+  String get savedLogins;
+
+  /// No description provided for @savedLoginsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved logins yet.'**
+  String get savedLoginsEmpty;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

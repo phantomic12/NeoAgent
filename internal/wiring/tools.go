@@ -18,6 +18,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
+	"github.com/NeoLabs-Systems/neoagent/internal/hub"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
@@ -52,6 +53,7 @@ type toolSources struct {
 	Messaging    *messaging.Manager
 	Tasks        *tasks.Runtime
 	Skills       *skills.Runner
+	Hub          *hub.Service
 	MCP          *mcpserver.Manager
 	Integrations *integrations.Manager
 	Credentials  *credentials.Broker
@@ -85,8 +87,10 @@ type toolSources struct {
 	// no embedding provider answers.
 	Embed              func(ctx context.Context, text string) ([]float32, error)
 	SetRunDeviceTarget func(runID, target string)
-	Getenv             func(string) string
-	Version            string
+	// RemoteAgents backs the a2a_* tools.
+	RemoteAgents handlers.RemoteAgents
+	Getenv       func(string) string
+	Version      string
 }
 
 // buildToolBackend turns the domain services into the tool backend.
@@ -96,6 +100,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		getenv = os.Getenv
 	}
 	d := handlers.Deps{
+		RemoteAgents:       s.RemoteAgents,
 		Engine:             s.Engine,
 		DB:                 s.DB,
 		Tools:              s.Tools,
@@ -130,7 +135,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		d.Tasks = toolTasks{r: s.Tasks}
 	}
 	if s.Skills != nil {
-		d.Skills = toolSkills{r: s.Skills}
+		d.Skills = toolSkills{r: s.Skills, hub: s.Hub}
 	}
 	if s.MCP != nil {
 		d.MCP = toolMCP{m: s.MCP}
@@ -220,6 +225,10 @@ func (r toolRuntime) ExecuteCommand(ctx context.Context, userID int64, command s
 		opts.StdinInput = &s
 	}
 	return guestMap(r.m.ExecuteCLICommand(ctx, userKey(userID), command, o.DeviceTarget, opts))
+}
+
+func (r toolRuntime) Process(ctx context.Context, userID int64, deviceTarget string, req map[string]any) (dyn.Map, error) {
+	return guestMap(r.m.Process(ctx, userKey(userID), deviceTarget, req))
 }
 
 func (r toolRuntime) GuestHostAddress(int64, string) string { return r.m.GuestHostAddress() }
@@ -549,6 +558,10 @@ func (t toolMessaging) SendReaction(ctx context.Context, userID int64, agentID, 
 	return t.m.SendReaction(ctx, userID, agentID, platform, chatID, messageID, emoji, runID)
 }
 
+func (t toolMessaging) Administer(ctx context.Context, userID int64, agentID, platform, action string, args dyn.Map) (any, error) {
+	return t.m.Administer(ctx, userID, agentID, platform, action, args)
+}
+
 func (t toolMessaging) PlatformStatus(ctx context.Context, userID int64, agentID, platform string) string {
 	status, _ := t.m.GetPlatformStatus(ctx, userID, agentID, platform)["status"].(string)
 	return status
@@ -615,8 +628,12 @@ func (t toolTasks) ConfigHint(triggerType string) string {
 	return ""
 }
 
-// toolSkills is the skill runner.
-type toolSkills struct{ r *skills.Runner }
+// toolSkills is the skill runner. A skill a plugin installed carries the
+// settings the person saved for that plugin.
+type toolSkills struct {
+	r   *skills.Runner
+	hub *hub.Service
+}
 
 func skillMeta(m dyn.Map) skills.Meta {
 	if m == nil {
@@ -639,7 +656,11 @@ func (t toolSkills) Get(userID int64, name string) (dyn.Map, bool) {
 	if !ok {
 		return nil, false
 	}
-	return dyn.Map{"name": s.Name, "description": s.Description, "metadata": toAny(s.Metadata), "instructions": s.Instructions}, true
+	instructions := s.Instructions
+	if t.hub != nil {
+		instructions += t.hub.SkillNotes(context.Background(), userID, dyn.String(s.Metadata.Value("library")))
+	}
+	return dyn.Map{"name": s.Name, "description": s.Description, "metadata": toAny(s.Metadata), "instructions": instructions}, true
 }
 
 func (t toolSkills) All(userID int64) []any {
@@ -749,20 +770,26 @@ func (t toolIntegrations) Execute(ctx context.Context, run *handlers.Run, name s
 // toolCredentials is the credential broker.
 type toolCredentials struct{ b *credentials.Broker }
 
-func (t toolCredentials) FillBrowser(ctx context.Context, userID int64, agentID string, args dyn.Map, runID string) (any, error) {
-	return t.b.FillBrowser(ctx, userID, agentID, args, credentials.RunContext{RunID: runID})
+// credentialRun is the run a credential use belongs to; browser fills go to
+// the computer the run drives, not the user's default one.
+func credentialRun(run *handlers.Run) credentials.RunContext {
+	return credentials.RunContext{RunID: run.RunID, DeviceTarget: run.DeviceTarget}
 }
 
-func (t toolCredentials) SubmitProtected(ctx context.Context, userID int64, agentID string, fillID any, runID string) (any, error) {
-	return t.b.SubmitProtected(ctx, userID, agentID, dyn.Str(fillID), credentials.RunContext{RunID: runID})
+func (t toolCredentials) FillBrowser(ctx context.Context, run *handlers.Run, args dyn.Map) (any, error) {
+	return t.b.FillBrowser(ctx, run.UserID, run.AgentID, args, credentialRun(run))
 }
 
-func (t toolCredentials) CancelProtected(ctx context.Context, userID int64, agentID string, fillID any, runID string) (any, error) {
-	return t.b.CancelProtected(ctx, userID, agentID, dyn.Str(fillID), credentials.RunContext{RunID: runID})
+func (t toolCredentials) SubmitProtected(ctx context.Context, run *handlers.Run, fillID any) (any, error) {
+	return t.b.SubmitProtected(ctx, run.UserID, run.AgentID, dyn.Str(fillID), credentialRun(run))
 }
 
-func (t toolCredentials) HTTPRequest(ctx context.Context, userID int64, agentID string, args dyn.Map, runID string) (any, error) {
-	return t.b.HTTPRequest(ctx, userID, agentID, args, credentials.RunContext{RunID: runID})
+func (t toolCredentials) CancelProtected(ctx context.Context, run *handlers.Run, fillID any) (any, error) {
+	return t.b.CancelProtected(ctx, run.UserID, run.AgentID, dyn.Str(fillID), credentialRun(run))
+}
+
+func (t toolCredentials) HTTPRequest(ctx context.Context, run *handlers.Run, args dyn.Map) (any, error) {
+	return t.b.HTTPRequest(ctx, run.UserID, run.AgentID, args, credentialRun(run))
 }
 
 // toolArtifacts is the artifact store.

@@ -50,10 +50,6 @@ class AppL10nLv extends AppL10n {
       'Lai atbildētu, NeoAgent ir nepieciešams AI modelis. Pievienojiet API atslēgu no pakalpojumu sniedzēja, piemēram, OpenAI, Anthropic vai Google.';
 
   @override
-  String get noAiModelAdminHint =>
-      'Kā administrators varat arī iestatīt pakalpojumu sniedzējus ikvienam sadaļā Administrēšana → Pakalpojumu sniedzēji.';
-
-  @override
   String get addApiKey => 'Pievienojiet API atslēgu';
 
   @override
@@ -398,7 +394,7 @@ class AppL10nLv extends AppL10n {
   String get addSomeoneOrAGroup => 'Pievienojiet kādu personu vai grupu';
 
   @override
-  String get addTask => 'Pievienot uzdevumu';
+  String get addTask => 'Pievienot rutīnu';
 
   @override
   String get addTests => 'Pievienojiet testus';
@@ -537,10 +533,6 @@ class AppL10nLv extends AppL10n {
   String get allTime => 'Visu laiku';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Visi rīki ir atļauti — aģents var izmantot jebkuru iespēju bez prasīšanas. ';
-
-  @override
   String get allow => 'Atļaut';
 
   @override
@@ -594,13 +586,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get alwaysAllow => 'Vienmēr atļaut';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Izmantojot opciju Vienmēr atļaut, politika tiek saglabāta neatgriezeniski — to varat mainīt sadaļā Iestatījumi.';
-
-  @override
-  String get alwaysAsk => 'Vienmēr jautājiet';
 
   @override
   String get alwaysEngage => 'Vienmēr iesaistieties';
@@ -1969,7 +1954,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Izvēlieties, kā šis uzdevums jāsāk. Manuāli darbojas tikai palaist tūlīt. Grafiks ir balstīts uz laiku. Integrācija aktivizē pievienoto oficiālo lietotņu darbību.';
+      'Izvēlieties, kā šai rutīnai jāsākas. Manuāli tā darbojas tikai ar Palaist tūlīt. Grafiks ir balstīts uz laiku. Integrācijas aktivizētāji iedarbojas no pievienotajām oficiālajām lietotnēm.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2605,10 +2590,6 @@ class AppL10nLv extends AppL10n {
       'pirms šīs pierakstīšanās metodes noņemšanas izveidojiet paroli vai izveidojiet saiti ar citu pakalpojumu sniedzēju';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Izveidojiet uzdevumu, kamēr ir atlasīts šis aģents.';
-
-  @override
   String get createLink => 'Izveidot saiti';
 
   @override
@@ -2776,9 +2757,6 @@ class AppL10nLv extends AppL10n {
       'Noklusējuma ātruma ierobežojumi ir saglabāti.';
 
   @override
-  String get defaultRecommended => 'Noklusējums (ieteicams)';
-
-  @override
   String get defaultRouting => 'Noklusējuma maršrutēšana';
 
   @override
@@ -2843,7 +2821,7 @@ class AppL10nLv extends AppL10n {
   String get deleteSkill => 'Vai dzēst prasmi?';
 
   @override
-  String get deleteTask => 'Vai dzēst uzdevumu?';
+  String get deleteTask => 'Vai dzēst rutīnu?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3087,7 +3065,7 @@ class AppL10nLv extends AppL10n {
   String get editMcpServer => 'Rediģēt MCP serveri';
 
   @override
-  String get editTask => 'Rediģēt uzdevumu';
+  String get editTask => 'Rediģēt rutīnu';
 
   @override
   String editedArg1(Object? arg1) {
@@ -3273,14 +3251,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get everyRunOnThisServerAll => 'Katru reizi šajā serverī, visu laiku.';
-
-  @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Katram jutīgam rīkam ir nepieciešams apstiprinājums katru reizi.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Katrs rīks darbojas bez prasīšanas, izņemot tos, ko izmanto persona ';
 
   @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
@@ -3654,9 +3624,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub lietotājvārds, kas atklāja problēmu';
-
-  @override
-  String get globalSecurityMode => 'Globālais drošības režīms';
 
   @override
   String get gmailMessageReceived => 'Gmail ziņa saņemta';
@@ -5074,10 +5041,6 @@ class AppL10nLv extends AppL10n {
       'Nav konfigurēts neviens AI nodrošinātājs, tāpēc tērzējiet un sūtiet ziņojumus ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Nav apstiprinājuma uzvedņu — aģents darbojas bez pārtraukuma.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Šai platformai neatbilst neviens $arg1 izlaišanas līdzeklis.';
   }
@@ -5342,11 +5305,6 @@ class AppL10nLv extends AppL10n {
   String get noSummaryAvailable => 'Nav pieejams kopsavilkums.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return '$arg1 nav uzdevumu';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Neviens rīks neatbilst \"$arg1\".';
   }
@@ -5415,9 +5373,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get nothingHereYet => 'Šeit vēl nekas nav.';
-
-  @override
-  String get nothingHereYet2 => 'Šeit vēl nekas nav';
 
   @override
   String get nothingMatches => 'Nekas neatbilst';
@@ -5650,7 +5605,7 @@ class AppL10nLv extends AppL10n {
   String get orAnswerInYourOwnWords => 'Vai arī atbildiet saviem vārdiem';
 
   @override
-  String get orBuildYourOwnTask => 'Vai arī izveidojiet savu uzdevumu';
+  String get orBuildYourOwnTask => 'Vai arī izveidojiet savu rutīnu';
 
   @override
   String get orContinueWith => 'vai turpināt ar';
@@ -5762,7 +5717,7 @@ class AppL10nLv extends AppL10n {
   String get pauseLiveUpdates => 'Pārtraukt tiešraides atjauninājumus';
 
   @override
-  String get pauseTaskLoop => 'Pauzēt uzdevumu cilpu';
+  String get pauseTaskLoop => 'Pauzēt rutīnu cilpu';
 
   @override
   String get paused => 'Pauzēts';
@@ -5837,7 +5792,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Izvēlieties vienu, lai aizpildītu uzdevumu. Pēc tam visu var pielāgot.';
+      'Izvēlieties vienu, lai aizpildītu rutīnu. Pēc tam visu var pielāgot.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Atsāk no vietas, kur pārtraucāt';
@@ -5869,14 +5824,14 @@ class AppL10nLv extends AppL10n {
   String get pleaseEnterAPrompt => 'Lūdzu, ievadiet uzvedni.';
 
   @override
-  String get pleaseEnterATaskName => 'Lūdzu, ievadiet uzdevuma nosaukumu.';
+  String get pleaseEnterATaskName => 'Lūdzu, ievadiet rutīnas nosaukumu.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Lūdzu, ievadiet atmiņas saturu.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Lūdzu, ievadiet uzdevuma izpildes laiku.';
+      'Lūdzu, ievadiet rutīnas izpildes laiku.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6186,10 +6141,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Atteikties sūtīt, ja vien savienojums netiek jaunināts uz TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'neatkarīgi no tālāk norādītajiem katras kategorijas iestatījumiem.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -6848,6 +6799,13 @@ class AppL10nLv extends AppL10n {
       'Nosūtiet POST / PUT / DELETE pieprasījumus ārējām API.';
 
   @override
+  String get chatModerationCategory => 'Tērzēšanas moderēšana';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Dzēst ziņas, kanālus un lomas, mainīt dalībnieku lomas un īslaicīgi apklusināt, izmest vai bloķēt cilvēkus tavos Discord serveros.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Nosūtiet šo saiti tikai tai personai, kurai tā ir paredzēta. Tas tiek parādīts vienu reizi; ';
 
@@ -7137,7 +7095,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Izlaidiet šo uzdevumu, pirms tas izsauc modeli.';
+      'Izlaidiet šo rutīnu, pirms tā izsauc modeli.';
 
   @override
   String get slackMessageReceived => 'Saņemta vāja ziņa';
@@ -7291,7 +7249,7 @@ class AppL10nLv extends AppL10n {
       'Sāciet serveri vēlāk no saraksta, kad konfigurācija ir saglabāta.';
 
   @override
-  String get startWithARecommendedTask => 'Sāciet ar ieteicamo uzdevumu';
+  String get startWithARecommendedTask => 'Sāciet ar ieteicamo rutīnu';
 
   @override
   String get startingAndroid => 'Android palaišana';
@@ -7396,10 +7354,10 @@ class AppL10nLv extends AppL10n {
   String get subAgent => 'Apakšaģents';
 
   @override
-  String get subagentUpdate => 'Subagent atjauninājums';
+  String get subAgents => 'Apakšaģenti';
 
   @override
-  String get subagentUpdate2 => 'Subagent atjauninājums.';
+  String get subagentUpdate => 'Subagent atjauninājums';
 
   @override
   String get successRate => 'Veiksmes rādītājs';
@@ -7445,11 +7403,11 @@ class AppL10nLv extends AppL10n {
   String get tagsOnly => 'Tikai atzīmes';
 
   @override
-  String get tasks => 'Uzdevumi';
+  String get tasks => 'Rutīnas';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Uzdevumi tiek izpildīti atsevišķi un ziņo jums ar ';
+      'Rutīnas tiek izpildītas patstāvīgi un ziņo jums ar ';
 
   @override
   String get teach => 'Mācīt';
@@ -7527,11 +7485,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Aģents nolasa jūsu pieminētos laikus un izpilda ieplānotos uzdevumus šajā laika joslā.';
-
-  @override
-  String get theAgentWillAskBeforeEvery =>
-      'Aģents jautās pirms katra jutīga instrumenta, ';
+      'Aģents nolasa jūsu pieminētos laikus un izpilda ieplānotās rutīnas šajā laika joslā.';
 
   @override
   String get theAgentWillIgnoreThisSkill => 'Aģents ignorēs šo prasmi.';
@@ -7973,11 +7927,11 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Šis uzdevums vēl nav pabeigts, tāpēc tas joprojām sākas plkst ';
+      'Šai rutīnai vēl nav pabeigtas izpildes, tāpēc tā joprojām sākas plkst ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Šis uzdevums darbosies tikai tad, kad nospiedīsit Palaist tūlīt.';
+      'Šī rutīna darbosies tikai tad, kad nospiedīsit Palaist tūlīt.';
 
   @override
   String get thisWeek => 'Šonedēļ';
@@ -8500,10 +8454,6 @@ class AppL10nLv extends AppL10n {
       'izmantojiet vai dariet to pašu saviem komandas biedriem.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Tālāk izmantojiet katras kategorijas iestatījumus.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Izmantot noklusējuma iestatījumus ($arg1)';
   }
@@ -8811,10 +8761,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'kurš pārvalda šo kontu ir izslēgts: ';
-
-  @override
   String get whoManagesWhom => 'Kurš kuru pārvalda';
 
   @override
@@ -8970,7 +8916,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Jūsu atrašanās vieta nekad netiek nepārtraukti izsekota vai saglabāta mūsu serveros. Mēs to izmantojam tikai lokāli, lai pārbaudītu atbilstību jūsu aktīvajiem uzdevumiem.';
+      'Jūsu atrašanās vieta nekad netiek nepārtraukti izsekota vai saglabāta mūsu serveros. Mēs to izmantojam tikai lokāli, lai pārbaudītu atbilstību jūsu aktīvajām rutīnām.';
 
   @override
   String get yourManager => 'jūsu menedžeris';
@@ -9045,10 +8991,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get readyToSignIn => 'Gatavs pierakstīties';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Pārslēdzieties uz “Noklusējums” vai “Vienmēr jautāt”, lai atkārtoti iespējotu apstiprinājuma pārbaudes.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -9191,10 +9133,6 @@ class AppL10nLv extends AppL10n {
       'Oficiāla integrācija vēl nav pieejama.';
 
   @override
-  String get noMcpServersConfiguredYetAddOne =>
-      'Vēl nav konfigurēts neviens MCP serveris. Pievienojiet vienu, lai atklātu tā rīkus.';
-
-  @override
   String get addAnMcpServerOrInstallA =>
       'Lai sāktu, pievienojiet MCP serveri vai instalējiet prasmi.';
 
@@ -9297,7 +9235,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'AI izveidotie un nenoteiktie uzdevumi izmanto pašreizējo noklusējuma iestatījumu.';
+      'AI izveidotās un nenoteiktās rutīnas izmanto pašreizējo noklusējuma iestatījumu.';
 
   @override
   String get waitingForRunEvents => 'Gaidām skriešanas pasākumus...';
@@ -9338,7 +9276,7 @@ class AppL10nLv extends AppL10n {
   String get inProgress => 'Notiek';
 
   @override
-  String get taskTrigger => 'Uzdevuma aktivizētājs';
+  String get taskTrigger => 'Rutīnas aktivizētājs';
 
   @override
   String get bearerToken => 'Uzrādītāja žetons';
@@ -10034,7 +9972,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Izmanto ikreiz, kad tērzēšanai vai uzdevumam nav izvēlēts savs modelis.';
+      'Izmanto ikreiz, kad tērzēšanai vai rutīnai nav izvēlēts savs modelis.';
 
   @override
   String get settingsModelPool => 'Modeļa baseins';
@@ -10162,14 +10100,14 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signāli, ko šis tālrunis sūta jūsu aģentiem, lai uzdevumi varētu uz tiem reaģēt.';
+      'Signāli, ko šis tālrunis sūta jūsu aģentiem, lai rutīnas varētu uz tiem reaģēt.';
 
   @override
   String get settingsLocationTriggers => 'Atrašanās vietas aktivizētāji';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Ik pēc dažām minūtēm pārbauda jūsu aptuveno atrašanās vietu salīdzinājumā ar vietām, kuras skatās jūsu uzdevumi.';
+      'Ik pēc dažām minūtēm pārbauda jūsu aptuveno atrašanās vietu salīdzinājumā ar vietām, kuras uzrauga jūsu rutīnas.';
 
   @override
   String get settingsNotificationTriggers => 'Paziņojumu aktivizētāji';
@@ -10398,7 +10336,7 @@ class AppL10nLv extends AppL10n {
   String get triggerSectionDevices => 'Ierīces un vietas';
 
   @override
-  String get triggerSectionTasks => 'Uzdevumi';
+  String get triggerSectionTasks => 'Rutīnas';
 
   @override
   String get messagingMemberJoined => 'Biedrs pievienojās';
@@ -10593,11 +10531,11 @@ class AppL10nLv extends AppL10n {
       'Palaist, kad jūsu valkājamais savienojums tiek izveidots vai atvienots.';
 
   @override
-  String get taskRunFinished => 'Vēl viens uzdevums pabeigts';
+  String get taskRunFinished => 'Vēl viena rutīna pabeigta';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Palaist pēc tam, kad cits uzdevums ir pabeigts, izdodas vai neizdodas.';
+      'Palaist pēc tam, kad cita rutīna ir pabeigta, izdodas vai neizdodas.';
 
   @override
   String get appPackageOptional => 'Lietotņu pakotne (pēc izvēles)';
@@ -10757,7 +10695,7 @@ class AppL10nLv extends AppL10n {
   String get wearableDisconnects => 'Atvienojas';
 
   @override
-  String get sourceTask => 'Pēc uzdevuma';
+  String get sourceTask => 'Pēc rutīnas';
 
   @override
   String get taskOutcome => 'Rezultāts';
@@ -10820,11 +10758,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get installingSkill => 'Notiek instalēšana…';
-
-  @override
-  String installedSkillArg1(Object? arg1) {
-    return 'Uzstādīts $arg1';
-  }
 
   @override
   String skillsShInstallsArg1(Object? arg1) {
@@ -11167,7 +11100,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Kuras funkcijas esat iestatījis, piemēram, uzdevumi, prasmes un integrācijas';
+      'Kuras funkcijas esat iestatījis, piemēram, rutīnas, prasmes un integrācijas';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11306,7 +11239,7 @@ class AppL10nLv extends AppL10n {
   String get sharedUsageFeatureAgents => 'Vairāk nekā viens aģents';
 
   @override
-  String get sharedUsageFeatureTasks => 'Ieplānotie uzdevumi';
+  String get sharedUsageFeatureTasks => 'Rutīnas';
 
   @override
   String get sharedUsageFeatureSkills => 'Prasmes';
@@ -11716,7 +11649,7 @@ class AppL10nLv extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11784,8 +11717,8 @@ class AppL10nLv extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12265,7 +12198,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12305,7 +12238,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -12631,12 +12564,6 @@ class AppL10nLv extends AppL10n {
   String get skillsOnSkillsSh => 'Vietnē skills.sh';
 
   @override
-  String get skillsBuiltinLibraries => 'Iebūvētās bibliotēkas';
-
-  @override
-  String get skillsBuiltinReinstall => 'Atjaunināt';
-
-  @override
   String get skillsSearchHint => 'Meklēt prasmes vai skills.sh';
 
   @override
@@ -12709,42 +12636,8 @@ class AppL10nLv extends AppL10n {
   String get skillLibraryUpload => 'Augšupielādēt prasmju bibliotēku';
 
   @override
-  String get skillLibraryUploadSubtitle =>
-      'Prasmju mapju zip, katrā mapē ir SKILL.md';
-
-  @override
-  String get skillLibraryUploadHint =>
-      'Saarhivējiet prasmju mapi, piemēram, .claude/skills mapi vai visu repozitoriju. Katra mape ar SKILL.md kļūst par prasmi, un blakus esošie faili tiek pievienoti. Atkārtota bibliotēkas augšupielāde to aizstāj.';
-
-  @override
-  String get skillLibraryChooseZip => 'Izvēlieties .zip failu';
-
-  @override
-  String get skillLibraryChangeFile => 'Mainīt';
-
-  @override
-  String get skillLibraryName => 'Bibliotēkas nosaukums';
-
-  @override
-  String get skillLibraryNameHelp =>
-      'Atstājiet tukšu, lai izmantotu faila nosaukumu.';
-
-  @override
   String get skillLibraryUnreadable =>
       'Failu nevarēja nolasīt. Mēģiniet to izvēlēties vēlreiz.';
-
-  @override
-  String skillLibraryInstalledCount(int count) {
-    return 'Instalētās prasmes: $count';
-  }
-
-  @override
-  String skillLibraryInstalledInto(int count, String library) {
-    return 'Instalēts bibliotēkā $library: $count';
-  }
-
-  @override
-  String get skillLibraryRemovedTitle => 'Noņemtas, vairs nav zip failā';
 
   @override
   String get skillLibrarySkippedTitle => 'Izlaistas';
@@ -12752,19 +12645,6 @@ class AppL10nLv extends AppL10n {
   @override
   String skillLibrarySkillCount(int count) {
     return 'Prasmes: $count';
-  }
-
-  @override
-  String skillLibraryOffCount(int count) {
-    return 'Izslēgtas: $count';
-  }
-
-  @override
-  String get skillLibraryDelete => 'Dzēst bibliotēku';
-
-  @override
-  String skillLibraryDeleteBody(int count, String library) {
-    return 'Tiek noņemtas visas $library prasmes ($count).';
   }
 
   @override
@@ -13035,4 +12915,835 @@ class AppL10nLv extends AppL10n {
   @override
   String get loginLinkBody =>
       'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.';
+
+  @override
+  String get adminProvidersModels => 'AI models';
+
+  @override
+  String get adminProvidersFeatures => 'Features';
+
+  @override
+  String get adminProvidersAdvanced => 'Address overrides';
+
+  @override
+  String get adminModelSetupDone =>
+      'An AI model works now, so NeoAgent can answer again.';
+
+  @override
+  String get adminModelSetupBackToChat => 'Back to chat';
+
+  @override
+  String get adminModelSetupNoProvider =>
+      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+
+  @override
+  String get adminModelSetupNoModel =>
+      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+
+  @override
+  String get adminModelSetupOpenModels => 'Open Models';
+
+  @override
+  String get noAiModelChatBodyAdmin =>
+      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+
+  @override
+  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+
+  @override
+  String get noAiModelJustForMe => 'Just for me';
+
+  @override
+  String get onboardingEyebrowServer => 'Your server';
+
+  @override
+  String get onboardingServerTitle => 'Connect an AI for everyone.';
+
+  @override
+  String get onboardingServerDescription =>
+      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+
+  @override
+  String onboardingServerKeyNoModels(String providers) {
+    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+  }
+
+  @override
+  String get onboardingServerMoreProviders => 'More providers';
+
+  @override
+  String get onboardingServerJustForMe => 'Only for my account';
+
+  @override
+  String get onboardingServerJustForMeHint =>
+      'Sign in or use your own key. Other accounts won\'t use it.';
+
+  @override
+  String get onboardingServerLaterHint =>
+      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+
+  @override
+  String get onboardingServerNeedsKey => 'API key';
+
+  @override
+  String get onboardingServerNeedsAddress => 'Server address';
+
+  @override
+  String get replaceKey => 'Replace';
+
+  @override
+  String get onboardingModelNoSharedHint =>
+      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+
+  @override
+  String get onboardingAlmostDescriptionAdmin =>
+      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+
+  @override
+  String get onboardingOpenProviders => 'Set up providers';
+
+  @override
+  String get catalogCategoryEngineering => 'Engineering';
+
+  @override
+  String get catalogCategoryProductivity => 'Productivity';
+
+  @override
+  String get catalogCategoryDesign => 'Design';
+
+  @override
+  String get catalogCategoryFinance => 'Finance';
+
+  @override
+  String get catalogCategoryGrowth => 'Growth';
+
+  @override
+  String get catalogCategoryData => 'Data';
+
+  @override
+  String get catalogCategoryAutomation => 'Automation';
+
+  @override
+  String get catalogCategoryTools => 'Tools';
+
+  @override
+  String get catalogCategoryWeb => 'Web';
+
+  @override
+  String get catalogCategoryModels => 'Models';
+
+  @override
+  String get mcpApps => 'Apps';
+
+  @override
+  String get mcpSuggested => 'Suggested for you';
+
+  @override
+  String get mcpNotConnected => 'Not connected';
+
+  @override
+  String get mcpNoServersYet =>
+      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+
+  @override
+  String get mcpNoAppsMatch => 'No apps match.';
+
+  @override
+  String get mcpAuthSignIn => 'Sign in';
+
+  @override
+  String get mcpAuthToken => 'API token';
+
+  @override
+  String get mcpAuthOpen => 'No sign-in';
+
+  @override
+  String mcpAppConnected(String name) {
+    return '$name is connected';
+  }
+
+  @override
+  String mcpServersConnected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servers connected',
+      one: '1 server connected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcpConnectApp(String name) {
+    return 'Connect $name';
+  }
+
+  @override
+  String get mcpTokenHint =>
+      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+
+  @override
+  String get mcpWhereToGetToken => 'Where to get it';
+
+  @override
+  String get mcpConnectCustom => 'Connect custom MCP';
+
+  @override
+  String get mcpPasteSubtitle =>
+      'Paste a server URL, an mcp.json, or a claude mcp add command';
+
+  @override
+  String get mcpPasteHint => 'https://mcp.example.com/mcp';
+
+  @override
+  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+
+  @override
+  String get mcpPasteTokenMissing =>
+      'The snippet leaves the token out. Paste it here.';
+
+  @override
+  String mcpConnectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connect $count',
+      one: 'Connect',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcpSetUpManually => 'Set up manually';
+
+  @override
+  String get mcpSkippedLocalProcess =>
+      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+
+  @override
+  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+
+  @override
+  String get mcpToolsTitle => 'Tools';
+
+  @override
+  String get mcpToolsWhenRunning =>
+      'Start the server to choose which of its tools the agent may use.';
+
+  @override
+  String mcpToolsOnCount(int on, int total) {
+    return '$on of $total on';
+  }
+
+  @override
+  String get mcpToolsAllOn => 'Turn all on';
+
+  @override
+  String get mcpToolsAllOff => 'Turn all off';
+
+  @override
+  String get mcpTransport => 'Transport';
+
+  @override
+  String get mcpTransportStreamable => 'Streamable HTTP';
+
+  @override
+  String get mcpTransportSse => 'SSE';
+
+  @override
+  String get hubDiscoverTitle => 'Skill packs & plugins';
+
+  @override
+  String get hubNoMatches => 'No packages match.';
+
+  @override
+  String get hubKind => 'Kind';
+
+  @override
+  String get hubKindPlugins => 'Plugins';
+
+  @override
+  String get hubKindSkillPacks => 'Skill packs';
+
+  @override
+  String get hubSort => 'Sort';
+
+  @override
+  String get hubSortStars => 'Most starred';
+
+  @override
+  String get hubSortNewest => 'Newest';
+
+  @override
+  String get hubSortUpdated => 'Recently updated';
+
+  @override
+  String get hubTierVerified => 'Verified';
+
+  @override
+  String get hubTierCommunity => 'Community';
+
+  @override
+  String get hubCheckForUpdates => 'Check for updates';
+
+  @override
+  String hubUpdateAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Update $count',
+      one: 'Update 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubUpdateAllDone(int updated, int held) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated packages updated',
+      one: '1 package updated',
+      zero: 'Nothing updated',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      held,
+      locale: localeName,
+      other: ' · $held held for review',
+      zero: '',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get hubUpdateAvailable => 'Update';
+
+  @override
+  String get hubUpdateHeld => 'Update held';
+
+  @override
+  String get hubUpdateHeldBody =>
+      'This update was held because it looks riskier than the installed version.';
+
+  @override
+  String get hubUpdateNow => 'Update now';
+
+  @override
+  String get hubUpdateAnyway => 'Update anyway';
+
+  @override
+  String get hubReviewUpdate => 'Review update';
+
+  @override
+  String get hubAutoUpdate => 'Update automatically';
+
+  @override
+  String get hubViewSource => 'View source';
+
+  @override
+  String hubAddsServers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adds $count MCP servers',
+      one: 'Adds 1 MCP server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String hubRemoveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count skills and MCP servers are removed.',
+      one: 'Its skill and MCP servers are removed.',
+      zero: 'Its MCP servers are removed too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubPackageUpdated(String name) {
+    return '$name is updated';
+  }
+
+  @override
+  String hubPackageCurrent(String name) {
+    return '$name is up to date';
+  }
+
+  @override
+  String hubInstalled(String name) {
+    return '$name is installed';
+  }
+
+  @override
+  String get hubInstallFromLink => 'Install from link';
+
+  @override
+  String get hubInstallFromLinkSubtitle =>
+      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+
+  @override
+  String get hubInstallFromLinkHelp =>
+      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+
+  @override
+  String get hubCheckPackage => 'Check';
+
+  @override
+  String get hubChecking => 'Checking package';
+
+  @override
+  String get hubCheckingFiles => 'Downloading and checking every file…';
+
+  @override
+  String get hubInstallAnyway => 'Install anyway';
+
+  @override
+  String hubReplaces(String name) {
+    return 'Replaces the installed $name.';
+  }
+
+  @override
+  String get hubWhatItAdds => 'What it adds';
+
+  @override
+  String get hubHasSettings => 'Has a settings panel';
+
+  @override
+  String get hubContactsHosts => 'Talks to';
+
+  @override
+  String hubFindings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskNoneTitle => 'No issues found';
+
+  @override
+  String hubRiskNoneBody(int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: 'Checked $files files.',
+      one: 'Checked 1 file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskLowTitle => 'Minor notes';
+
+  @override
+  String hubRiskLowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things worth knowing, nothing that looks harmful.',
+      one: '1 thing worth knowing, nothing that looks harmful.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskMediumTitle => 'Review before installing';
+
+  @override
+  String hubRiskMediumBody(int count, int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files files',
+      one: '1 file',
+    );
+    return '$_temp0 in $_temp1. Read them before you continue.';
+  }
+
+  @override
+  String get hubRiskHighTitle => 'This looks risky';
+
+  @override
+  String hubRiskHighBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings match',
+      one: '1 finding matches',
+    );
+    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+  }
+
+  @override
+  String get hubSettingsSubtitle => 'Plugin settings';
+
+  @override
+  String get hubSettingsSaved => 'Settings saved';
+
+  @override
+  String get hubSettingsUnavailable =>
+      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+
+  @override
+  String get scanSecretFileAccess =>
+      'Reads secret files such as SSH keys or saved credentials';
+
+  @override
+  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+
+  @override
+  String get scanReverseShell => 'Opens a shell another computer can control';
+
+  @override
+  String get scanObfuscatedCode => 'Hides what its code does';
+
+  @override
+  String get scanDataExfiltration => 'Sends secrets or files to a server';
+
+  @override
+  String get scanSuspiciousEndpoint =>
+      'Talks to an address often used to collect data';
+
+  @override
+  String get scanPersistence => 'Sets itself to start automatically';
+
+  @override
+  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+
+  @override
+  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+
+  @override
+  String get scanPromptInjection =>
+      'Tells the agent to ignore its instructions or hide things';
+
+  @override
+  String get scanEmbeddedCredential => 'Contains a password or key';
+
+  @override
+  String get scanEncodedBlob => 'Contains a large encoded blob';
+
+  @override
+  String get scanBinaryExecutable => 'Ships a compiled program';
+
+  @override
+  String get scanUnsafeCommandTemplate =>
+      'Builds commands from unchecked input';
+
+  @override
+  String get scanUntrustedDependency =>
+      'Installs software from outside the usual registries';
+
+  @override
+  String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Sava pastkaste; atbildes paliek pavedienā';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Izvēlieties pastkasti, ko izmanto tikai $agent. Tā atbild uz jauniem e-pastiem no jūsu atļautām personām tajā pašā pavedienā un nekad neraksta nevienam citam.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Izvēlieties pastkasti, uz kuru var rakstīt ikviens šajā serverī. Katrs saņem atbildes tikai uz savu adresi.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Viena pastkaste, uz kuru var rakstīt ikviens šajā serverī';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Pasta serveris vairs nepieņem šo pieteikšanos. Izveidojiet jaunu lietotnes paroli un ievadiet to vēlreiz.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Iestatīt pastkasti';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Mainīt pastkasti';
+
+  @override
+  String get remoteAgents => 'Attālie aģenti';
+
+  @override
+  String get a2aConnectAgent => 'Savienot aģentu';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Attālo aģentu vēl nav. Savienojiet aģentu, kas atbalsta A2A, un jūsējais varēs tam nodot darbu.';
+
+  @override
+  String get a2aReachable => 'Sasniedzams citiem aģentiem';
+
+  @override
+  String get a2aReachableOff =>
+      'Izslēgts. Ieslēdziet, un citur veidoti aģenti varēs ar A2A protokolu dot uzdevumus kādam no jūsu aģentiem, izmantojot jūsu izsniegtu atslēgu.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Uzdevumi nonāk pie $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Izmanto atslēgu';
+
+  @override
+  String get a2aTurnOn => 'Ieslēgt';
+
+  @override
+  String get a2aTurnOff => 'Izslēgt';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Atvienot $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Jūsu aģents vairs nevarēs tam nodot darbu, un tā saglabātā atslēga tiek dzēsta.';
+
+  @override
+  String get a2aTurnOffTitle => 'Izslēgt A2A piekļuvi?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Aģenti, kas izmanto pašreizējo atslēgu, nekavējoties zaudē piekļuvi.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Aizstāt atslēgu?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Pašreizējā atslēga nekavējoties pārstāj darboties. Iedodiet jauno katram aģentam, kam jāsaglabā piekļuve.';
+
+  @override
+  String get a2aNewKey => 'Jauna atslēga';
+
+  @override
+  String get a2aCopied => 'Nokopēts';
+
+  @override
+  String get a2aCardUrl => 'Aģenta karte';
+
+  @override
+  String get a2aKeyOnce =>
+      'Nokopējiet atslēgu tagad: tā tiek rādīta tikai šoreiz. Otrs aģents to sūta kā Bearer marķieri.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Atslēga, kas beidzas ar $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Aģents, kas atbalsta A2A protokolu. Tas darbojas citur: no šī servera aiziet tikai tas, ko jūsu aģents tam nosūta.';
+
+  @override
+  String get a2aAddress => 'Aģenta adrese vai kartes URL';
+
+  @override
+  String get a2aApiKeyOptional => 'API atslēga, ja tā tiek prasīta';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name savienots';
+  }
+
+  @override
+  String get rooms => 'Telpas';
+
+  @override
+  String get newRoom => 'Jauna telpa';
+
+  @override
+  String get editRoom => 'Rediģēt telpu';
+
+  @override
+  String get createRoom => 'Izveidot telpu';
+
+  @override
+  String get roomName => 'Nosaukums';
+
+  @override
+  String get roomNameHint => 'Neobligāti: citādi pēc aģentiem';
+
+  @override
+  String get roomAgents => 'Aģenti telpā (vismaz divi)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Runājiet ar vairākiem aģentiem vienlaikus. Pieminiet aģentu ar @, lai tas atbildētu; aģenti tāpat nodod vārdu cits citam.';
+
+  @override
+  String get roomsEmpty =>
+      'Apvienojiet vairākus aģentus vienā tērzēšanā un pieminiet, kuram jāatbild.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Telpām vajag vismaz divus aģentus. Vispirms pievienojiet vēl vienu.';
+
+  @override
+  String get roomComposerHint =>
+      'Rakstiet telpai. Ierakstiet @, lai izvēlētos, kurš atbild';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name atbild';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Dzēst $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Telpa un tās ziņas tiek dzēstas. Aģenti un to pašu tērzēšanas paliek.';
+
+  @override
+  String get runKindAll => 'Viss';
+
+  @override
+  String get runKindMessages => 'Ziņas';
+
+  @override
+  String get runKindAutomated => 'Automātiskie';
+
+  @override
+  String get approvalMode => 'Apstiprinājumi';
+
+  @override
+  String get approvalModeDescription =>
+      'Kā katrs aģents jautā pirms jutīgu rīku palaišanas.';
+
+  @override
+  String get approvalModeManual => 'Jautāt man';
+
+  @override
+  String get approvalModeSmart => 'Viedais';
+
+  @override
+  String get approvalModeOff => 'Izslēgts';
+
+  @override
+  String get approvalModeManualHint => 'Jūs apstiprināt katru jutīgu darbību.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Ātrs modelis apstiprina acīmredzami drošo; pārējo izlemjat jūs.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Darbojas bez jautāšanas, izņemot aizsargātus failus un riskantus mērķus.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Nepieciešams ātrs modelis sadaļā Iestatījumi › Modeļi.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Tas skar aizsargātu failu, piemēram, atslēgas vai akreditācijas datus.';
+
+  @override
+  String get approvalRuleAdd => 'Pievienot noteikumu';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Turpmāk atļaut $tool';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Katrs aģents';
+
+  @override
+  String get approvalRuleEveryCall => 'Katrs izsaukums';
+
+  @override
+  String get approvalRulePattern => 'Komandas vai ceļa šablons';
+
+  @override
+  String get approvalRuleSave => 'Saglabāt noteikumu';
+
+  @override
+  String get approvalRuleTool => 'Rīks';
+
+  @override
+  String get approvalRules => 'Noteikumi';
+
+  @override
+  String get approvalRulesDescription =>
+      'Atļaujiet vai bloķējiet rīku atbilstošām komandām vai ceļiem. Bloķēšanas noteikumi ir prioritāri.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Noteikumu vēl nav. Pieprasījumā izvēlieties “Vienmēr atļaut”, lai pievienotu.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Ātrais modelis nebija pārliecināts, ka tas ir droši.';
+
+  @override
+  String get dictate => 'Diktēt';
+
+  @override
+  String get effortLow => 'Zema';
+
+  @override
+  String get effortMedium => 'Vidēja';
+
+  @override
+  String get effortHigh => 'Augsta';
+
+  @override
+  String get reasoningEffort => 'Domāšanas piepūle';
+
+  @override
+  String get logins => 'Pieteikšanās dati';
+
+  @override
+  String get passwordManagers => 'Paroļu pārvaldnieki';
+
+  @override
+  String get savedLoginAdd => 'Pievienot pieteikšanās datus';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Atstājiet tukšu, lai paturētu saglabāto paroli.';
+
+  @override
+  String get savedLoginName => 'Nosaukums (neobligāti)';
+
+  @override
+  String get savedLoginSite => 'Vietne';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Jūsu aģenti var pieteikties šajā vietnē, nekad neredzot paroli.';
+
+  @override
+  String get savedLogins => 'Saglabātie pieteikšanās dati';
+
+  @override
+  String get savedLoginsEmpty => 'Saglabātu pieteikšanās datu vēl nav.';
 }

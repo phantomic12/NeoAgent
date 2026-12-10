@@ -49,10 +49,6 @@ class AppL10nSk extends AppL10n {
       'NeoAgent potrebuje na odpoveď model AI. Pridajte kľúč API od poskytovateľa, ako je OpenAI, Anthropic alebo Google.';
 
   @override
-  String get noAiModelAdminHint =>
-      'Ako správca môžete tiež nastaviť poskytovateľov pre všetkých v časti Správca → Poskytovatelia.';
-
-  @override
   String get addApiKey => 'Pridať kľúč API';
 
   @override
@@ -397,7 +393,7 @@ class AppL10nSk extends AppL10n {
   String get addSomeoneOrAGroup => 'Pridajte niekoho alebo skupinu';
 
   @override
-  String get addTask => 'Pridať úlohu';
+  String get addTask => 'Pridať rutinu';
 
   @override
   String get addTests => 'Pridajte testy';
@@ -536,10 +532,6 @@ class AppL10nSk extends AppL10n {
   String get allTime => 'Celý čas';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Všetky nástroje sú povolené – agent môže použiť akúkoľvek schopnosť bez pýtania. ';
-
-  @override
   String get allow => 'Povoliť';
 
   @override
@@ -594,13 +586,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get alwaysAllow => 'Vždy povoľte';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Možnosť „Vždy povoliť“ uloží politiku natrvalo – môžete ju zmeniť v Nastaveniach.';
-
-  @override
-  String get alwaysAsk => 'Vždy sa pýtajte';
 
   @override
   String get alwaysEngage => 'Vždy zapojte';
@@ -1968,7 +1953,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Vyberte, ako sa má táto úloha začať. Manuálne sa spúšťajú iba v režime Spustiť teraz. Rozvrh je založený na čase. Integrácia spúšťa spustenie z pripojených oficiálnych aplikácií.';
+      'Vyberte, ako sa má táto rutina začať. Manuálne sa spúšťa iba cez Spustiť teraz. Plán je založený na čase. Spúšťače integrácií reagujú na pripojené oficiálne aplikácie.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2603,10 +2588,6 @@ class AppL10nSk extends AppL10n {
       'pred odstránením tohto spôsobu prihlásenia vytvorte heslo alebo prepojte iného poskytovateľa';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Vytvorte úlohu, kým je vybratý tento agent.';
-
-  @override
   String get createLink => 'Vytvoriť odkaz';
 
   @override
@@ -2774,9 +2755,6 @@ class AppL10nSk extends AppL10n {
       'Predvolené limity sadzieb boli uložené.';
 
   @override
-  String get defaultRecommended => 'Predvolené (odporúčané)';
-
-  @override
   String get defaultRouting => 'Predvolené smerovanie';
 
   @override
@@ -2841,7 +2819,7 @@ class AppL10nSk extends AppL10n {
   String get deleteSkill => 'Odstrániť zručnosť?';
 
   @override
-  String get deleteTask => 'Odstrániť úlohu?';
+  String get deleteTask => 'Odstrániť rutinu?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3086,7 +3064,7 @@ class AppL10nSk extends AppL10n {
   String get editMcpServer => 'Upraviť server MCP';
 
   @override
-  String get editTask => 'Upraviť úlohu';
+  String get editTask => 'Upraviť rutinu';
 
   @override
   String editedArg1(Object? arg1) {
@@ -3273,14 +3251,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get everyRunOnThisServerAll => 'Pri každom spustení na tomto serveri.';
-
-  @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Každý citlivý nástroj si vždy vyžaduje schválenie.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Každý nástroj beží bez opýtania, okrem tých, ktoré osoba ';
 
   @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
@@ -3655,9 +3625,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Používateľské meno GitHub, ktoré otvorilo problém';
-
-  @override
-  String get globalSecurityMode => 'Globálny bezpečnostný režim';
 
   @override
   String get gmailMessageReceived => 'Správa Gmail bola prijatá';
@@ -5074,10 +5041,6 @@ class AppL10nSk extends AppL10n {
       'Nie je nakonfigurovaný žiadny poskytovateľ AI, takže chat a správy ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Žiadne výzvy na schválenie – agent beží bez prerušenia.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Tejto platforme nezodpovedá žiadny zdroj vydania $arg1.';
   }
@@ -5342,11 +5305,6 @@ class AppL10nSk extends AppL10n {
   String get noSummaryAvailable => 'Nie je k dispozícii žiadny súhrn.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Žiadne úlohy pre $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Žiadny nástroj nezodpovedá \"$arg1\".';
   }
@@ -5415,9 +5373,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get nothingHereYet => 'Zatiaľ tu nič nie je.';
-
-  @override
-  String get nothingHereYet2 => 'Zatiaľ tu nič nie je';
 
   @override
   String get nothingMatches => 'Nič sa nezhoduje';
@@ -5649,7 +5604,7 @@ class AppL10nSk extends AppL10n {
   String get orAnswerInYourOwnWords => 'Alebo odpovedzte vlastnými slovami';
 
   @override
-  String get orBuildYourOwnTask => 'Alebo si vytvorte vlastnú úlohu';
+  String get orBuildYourOwnTask => 'Alebo si vytvorte vlastnú rutinu';
 
   @override
   String get orContinueWith => 'alebo pokračovať s';
@@ -5761,7 +5716,7 @@ class AppL10nSk extends AppL10n {
   String get pauseLiveUpdates => 'Pozastaviť živé aktualizácie';
 
   @override
-  String get pauseTaskLoop => 'Pozastaviť slučku úloh';
+  String get pauseTaskLoop => 'Pozastaviť slučku rutín';
 
   @override
   String get paused => 'Pozastavené';
@@ -5836,7 +5791,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Vyberte jeden na vyplnenie úlohy. Všetko si potom môžete doladiť.';
+      'Vyberte jednu na vyplnenie rutiny. Všetko si potom môžete doladiť.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Pokračujte tam, kde ste skončili';
@@ -5868,14 +5823,14 @@ class AppL10nSk extends AppL10n {
   String get pleaseEnterAPrompt => 'Zadajte výzvu.';
 
   @override
-  String get pleaseEnterATaskName => 'Zadajte názov úlohy.';
+  String get pleaseEnterATaskName => 'Zadajte názov rutiny.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Zadajte obsah pamäte.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Zadajte, kedy sa má úloha spustiť.';
+      'Zadajte, kedy sa má rutina spustiť.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6185,10 +6140,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Odmietnuť odoslať, pokiaľ sa pripojenie neaktualizuje na TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'bez ohľadu na nižšie uvedené nastavenia pre jednotlivé kategórie.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -6845,6 +6796,13 @@ class AppL10nSk extends AppL10n {
       'Posielajte požiadavky POST / PUT / DELETE na externé rozhrania API.';
 
   @override
+  String get chatModerationCategory => 'Moderovanie chatu';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Mazanie správ, kanálov a rolí, zmena rolí členov a dočasné umlčanie, vyhodenie alebo zablokovanie ľudí na tvojich Discord serveroch.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Pošlite tento odkaz iba osobe, pre ktorú je určený. Zobrazuje sa raz; ';
 
@@ -7135,7 +7093,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Preskočte túto úlohu skôr, ako zavolá model.';
+      'Preskočte túto rutinu skôr, ako zavolá model.';
 
   @override
   String get slackMessageReceived => 'Slack správa bola prijatá';
@@ -7289,7 +7247,7 @@ class AppL10nSk extends AppL10n {
       'Po uložení konfigurácie spustite server neskôr zo zoznamu.';
 
   @override
-  String get startWithARecommendedTask => 'Začnite s odporúčanou úlohou';
+  String get startWithARecommendedTask => 'Začnite s odporúčanou rutinou';
 
   @override
   String get startingAndroid => 'Spustenie systému Android';
@@ -7394,10 +7352,10 @@ class AppL10nSk extends AppL10n {
   String get subAgent => 'Sub-agent';
 
   @override
-  String get subagentUpdate => 'Aktualizácia subagenta';
+  String get subAgents => 'Podagenti';
 
   @override
-  String get subagentUpdate2 => 'Aktualizácia subagenta.';
+  String get subagentUpdate => 'Aktualizácia subagenta';
 
   @override
   String get successRate => 'Miera úspešnosti';
@@ -7444,11 +7402,11 @@ class AppL10nSk extends AppL10n {
   String get tagsOnly => 'Iba značky';
 
   @override
-  String get tasks => 'Úlohy';
+  String get tasks => 'Rutiny';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Úlohy sa spúšťajú samy a posielajú vám správu s ';
+      'Rutiny sa spúšťajú samy a posielajú vám správu s ';
 
   @override
   String get teach => 'Učiť';
@@ -7526,11 +7484,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Agent číta časy, ktoré spomínate, a spúšťa naplánované úlohy v tomto časovom pásme.';
-
-  @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agent sa spýta pred každým citlivým nástrojom, ';
+      'Agent číta časy, ktoré spomínate, a spúšťa naplánované rutiny v tomto časovom pásme.';
 
   @override
   String get theAgentWillIgnoreThisSkill =>
@@ -7975,11 +7929,11 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Táto úloha ešte neskončila, takže stále začína na ';
+      'Táto rutina ešte nemá dokončený beh, takže stále začína na ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Táto úloha sa spustí iba vtedy, keď stlačíte Spustiť teraz.';
+      'Táto rutina sa spustí iba vtedy, keď stlačíte Spustiť teraz.';
 
   @override
   String get thisWeek => 'Tento týždeň';
@@ -8499,10 +8453,6 @@ class AppL10nSk extends AppL10n {
       'použite alebo urobte to isté pre svojich spoluhráčov.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Použite nižšie uvedené nastavenia pre jednotlivé kategórie.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Použiť predvolené nastavenia ($arg1)';
   }
@@ -8809,10 +8759,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'kto spravuje tento účet vypnutý: ';
-
-  @override
   String get whoManagesWhom => 'Kto koho riadi';
 
   @override
@@ -8966,7 +8912,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Vaša poloha nie je nikdy nepretržite sledovaná ani uložená na našich serveroch. Používame ho iba lokálne na kontrolu vašich aktívnych úloh.';
+      'Vaša poloha nie je nikdy nepretržite sledovaná ani uložená na našich serveroch. Používame ju iba lokálne na kontrolu vašich aktívnych rutín.';
 
   @override
   String get yourManager => 'svojho manažéra';
@@ -9041,10 +8987,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get readyToSignIn => 'Pripravené na prihlásenie';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Ak chcete znova povoliť kontroly schválenia, prepnite na „Predvolené“ alebo „Vždy žiadať“.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -9188,10 +9130,6 @@ class AppL10nSk extends AppL10n {
       'Zatiaľ nie sú k dispozícii žiadne oficiálne integrácie.';
 
   @override
-  String get noMcpServersConfiguredYetAddOne =>
-      'Zatiaľ nie sú nakonfigurované žiadne servery MCP. Pridajte jeden, aby ste odhalili jeho nástroje.';
-
-  @override
   String get addAnMcpServerOrInstallA =>
       'Ak chcete začať, pridajte server MCP alebo nainštalujte zručnosť.';
 
@@ -9293,7 +9231,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Úlohy vytvorené AI a nešpecifikované úlohy používajú aktuálne predvolené nastavenia.';
+      'Rutiny vytvorené AI a nešpecifikované rutiny používajú aktuálne predvolené nastavenia.';
 
   @override
   String get waitingForRunEvents => 'Čaká sa na spustené udalosti...';
@@ -9333,7 +9271,7 @@ class AppL10nSk extends AppL10n {
   String get inProgress => 'Prebieha';
 
   @override
-  String get taskTrigger => 'Spúšťač úlohy';
+  String get taskTrigger => 'Spúšťač rutiny';
 
   @override
   String get bearerToken => 'Token na doručiteľa';
@@ -10027,7 +9965,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Používa sa vždy, keď si chat alebo úloha nevyberie svoj vlastný model.';
+      'Používa sa vždy, keď si chat alebo rutina nevyberie svoj vlastný model.';
 
   @override
   String get settingsModelPool => 'Modelový bazén';
@@ -10155,14 +10093,14 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signály, ktoré tento telefón odosiela vašim agentom, aby na nich úlohy mohli reagovať.';
+      'Signály, ktoré tento telefón odosiela vašim agentom, aby na ne rutiny mohli reagovať.';
 
   @override
   String get settingsLocationTriggers => 'Lokalizačné spúšťače';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Kontroluje vašu približnú polohu každých pár minút oproti miestam, ktoré sledujú vaše úlohy.';
+      'Kontroluje vašu približnú polohu každých pár minút oproti miestam, ktoré sledujú vaše rutiny.';
 
   @override
   String get settingsNotificationTriggers => 'Spúšťače upozornení';
@@ -10393,7 +10331,7 @@ class AppL10nSk extends AppL10n {
   String get triggerSectionDevices => 'Zariadenia a miesta';
 
   @override
-  String get triggerSectionTasks => 'Úlohy';
+  String get triggerSectionTasks => 'Rutiny';
 
   @override
   String get messagingMemberJoined => 'Člen sa pripojil';
@@ -10589,11 +10527,11 @@ class AppL10nSk extends AppL10n {
       'Spustite, keď sa vaše nositeľné zariadenie pripojí alebo odpojí.';
 
   @override
-  String get taskRunFinished => 'Ďalšia úloha dokončená';
+  String get taskRunFinished => 'Ďalšia rutina dokončená';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Spustite po dokončení, úspechu alebo zlyhaní inej úlohy.';
+      'Spustiť po dokončení, úspechu alebo zlyhaní inej rutiny.';
 
   @override
   String get appPackageOptional => 'Balík aplikácie (voliteľné)';
@@ -10755,7 +10693,7 @@ class AppL10nSk extends AppL10n {
   String get wearableDisconnects => 'Odpojí sa';
 
   @override
-  String get sourceTask => 'Po úlohe';
+  String get sourceTask => 'Po rutine';
 
   @override
   String get taskOutcome => 'Výsledok';
@@ -10818,11 +10756,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get installingSkill => 'Inštaluje sa…';
-
-  @override
-  String installedSkillArg1(Object? arg1) {
-    return 'Nainštalovaný $arg1';
-  }
 
   @override
   String skillsShInstallsArg1(Object? arg1) {
@@ -11165,7 +11098,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Ktoré funkcie máte nastavené, napríklad úlohy, skilly a integrácie';
+      'Ktoré funkcie máte nastavené, napríklad rutiny, skilly a integrácie';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11304,7 +11237,7 @@ class AppL10nSk extends AppL10n {
   String get sharedUsageFeatureAgents => 'Viac ako jeden agent';
 
   @override
-  String get sharedUsageFeatureTasks => 'Plánované úlohy';
+  String get sharedUsageFeatureTasks => 'Rutiny';
 
   @override
   String get sharedUsageFeatureSkills => 'Skilly';
@@ -11715,7 +11648,7 @@ class AppL10nSk extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11783,8 +11716,8 @@ class AppL10nSk extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12264,7 +12197,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12304,7 +12237,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -12630,12 +12563,6 @@ class AppL10nSk extends AppL10n {
   String get skillsOnSkillsSh => 'Na skills.sh';
 
   @override
-  String get skillsBuiltinLibraries => 'Vstavané knižnice';
-
-  @override
-  String get skillsBuiltinReinstall => 'Aktualizovať';
-
-  @override
   String get skillsSearchHint => 'Hľadať zručnosti alebo na skills.sh';
 
   @override
@@ -12708,42 +12635,8 @@ class AppL10nSk extends AppL10n {
   String get skillLibraryUpload => 'Nahrať knižnicu zručností';
 
   @override
-  String get skillLibraryUploadSubtitle =>
-      'Zip s priečinkami zručností, každý so súborom SKILL.md';
-
-  @override
-  String get skillLibraryUploadHint =>
-      'Zabaľte priečinok so zručnosťami, napríklad .claude/skills alebo celý repozitár. Každý priečinok so SKILL.md sa stane zručnosťou a súbory vedľa neho sa pridajú s ňou. Opätovné nahranie knižnicu nahradí.';
-
-  @override
-  String get skillLibraryChooseZip => 'Vyberte súbor .zip';
-
-  @override
-  String get skillLibraryChangeFile => 'Zmeniť';
-
-  @override
-  String get skillLibraryName => 'Názov knižnice';
-
-  @override
-  String get skillLibraryNameHelp =>
-      'Nechajte prázdne pre použitie názvu súboru.';
-
-  @override
   String get skillLibraryUnreadable =>
       'Súbor sa nepodarilo prečítať. Skúste ho vybrať znova.';
-
-  @override
-  String skillLibraryInstalledCount(int count) {
-    return 'Nainštalované zručnosti: $count';
-  }
-
-  @override
-  String skillLibraryInstalledInto(int count, String library) {
-    return 'Nainštalované do $library: $count';
-  }
-
-  @override
-  String get skillLibraryRemovedTitle => 'Odstránené, už nie sú v zipe';
 
   @override
   String get skillLibrarySkippedTitle => 'Preskočené';
@@ -12751,19 +12644,6 @@ class AppL10nSk extends AppL10n {
   @override
   String skillLibrarySkillCount(int count) {
     return 'Zručnosti: $count';
-  }
-
-  @override
-  String skillLibraryOffCount(int count) {
-    return 'Vypnuté: $count';
-  }
-
-  @override
-  String get skillLibraryDelete => 'Odstrániť knižnicu';
-
-  @override
-  String skillLibraryDeleteBody(int count, String library) {
-    return 'Všetky zručnosti z $library ($count) sa odstránia.';
   }
 
   @override
@@ -13035,4 +12915,835 @@ class AppL10nSk extends AppL10n {
   @override
   String get loginLinkBody =>
       'This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.';
+
+  @override
+  String get adminProvidersModels => 'AI models';
+
+  @override
+  String get adminProvidersFeatures => 'Features';
+
+  @override
+  String get adminProvidersAdvanced => 'Address overrides';
+
+  @override
+  String get adminModelSetupDone =>
+      'An AI model works now, so NeoAgent can answer again.';
+
+  @override
+  String get adminModelSetupBackToChat => 'Back to chat';
+
+  @override
+  String get adminModelSetupNoProvider =>
+      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+
+  @override
+  String get adminModelSetupNoModel =>
+      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+
+  @override
+  String get adminModelSetupOpenModels => 'Open Models';
+
+  @override
+  String get noAiModelChatBodyAdmin =>
+      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+
+  @override
+  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+
+  @override
+  String get noAiModelJustForMe => 'Just for me';
+
+  @override
+  String get onboardingEyebrowServer => 'Your server';
+
+  @override
+  String get onboardingServerTitle => 'Connect an AI for everyone.';
+
+  @override
+  String get onboardingServerDescription =>
+      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+
+  @override
+  String onboardingServerKeyNoModels(String providers) {
+    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+  }
+
+  @override
+  String get onboardingServerMoreProviders => 'More providers';
+
+  @override
+  String get onboardingServerJustForMe => 'Only for my account';
+
+  @override
+  String get onboardingServerJustForMeHint =>
+      'Sign in or use your own key. Other accounts won\'t use it.';
+
+  @override
+  String get onboardingServerLaterHint =>
+      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+
+  @override
+  String get onboardingServerNeedsKey => 'API key';
+
+  @override
+  String get onboardingServerNeedsAddress => 'Server address';
+
+  @override
+  String get replaceKey => 'Replace';
+
+  @override
+  String get onboardingModelNoSharedHint =>
+      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+
+  @override
+  String get onboardingAlmostDescriptionAdmin =>
+      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+
+  @override
+  String get onboardingOpenProviders => 'Set up providers';
+
+  @override
+  String get catalogCategoryEngineering => 'Engineering';
+
+  @override
+  String get catalogCategoryProductivity => 'Productivity';
+
+  @override
+  String get catalogCategoryDesign => 'Design';
+
+  @override
+  String get catalogCategoryFinance => 'Finance';
+
+  @override
+  String get catalogCategoryGrowth => 'Growth';
+
+  @override
+  String get catalogCategoryData => 'Data';
+
+  @override
+  String get catalogCategoryAutomation => 'Automation';
+
+  @override
+  String get catalogCategoryTools => 'Tools';
+
+  @override
+  String get catalogCategoryWeb => 'Web';
+
+  @override
+  String get catalogCategoryModels => 'Models';
+
+  @override
+  String get mcpApps => 'Apps';
+
+  @override
+  String get mcpSuggested => 'Suggested for you';
+
+  @override
+  String get mcpNotConnected => 'Not connected';
+
+  @override
+  String get mcpNoServersYet =>
+      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+
+  @override
+  String get mcpNoAppsMatch => 'No apps match.';
+
+  @override
+  String get mcpAuthSignIn => 'Sign in';
+
+  @override
+  String get mcpAuthToken => 'API token';
+
+  @override
+  String get mcpAuthOpen => 'No sign-in';
+
+  @override
+  String mcpAppConnected(String name) {
+    return '$name is connected';
+  }
+
+  @override
+  String mcpServersConnected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servers connected',
+      one: '1 server connected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcpConnectApp(String name) {
+    return 'Connect $name';
+  }
+
+  @override
+  String get mcpTokenHint =>
+      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+
+  @override
+  String get mcpWhereToGetToken => 'Where to get it';
+
+  @override
+  String get mcpConnectCustom => 'Connect custom MCP';
+
+  @override
+  String get mcpPasteSubtitle =>
+      'Paste a server URL, an mcp.json, or a claude mcp add command';
+
+  @override
+  String get mcpPasteHint => 'https://mcp.example.com/mcp';
+
+  @override
+  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+
+  @override
+  String get mcpPasteTokenMissing =>
+      'The snippet leaves the token out. Paste it here.';
+
+  @override
+  String mcpConnectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connect $count',
+      one: 'Connect',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcpSetUpManually => 'Set up manually';
+
+  @override
+  String get mcpSkippedLocalProcess =>
+      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+
+  @override
+  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+
+  @override
+  String get mcpToolsTitle => 'Tools';
+
+  @override
+  String get mcpToolsWhenRunning =>
+      'Start the server to choose which of its tools the agent may use.';
+
+  @override
+  String mcpToolsOnCount(int on, int total) {
+    return '$on of $total on';
+  }
+
+  @override
+  String get mcpToolsAllOn => 'Turn all on';
+
+  @override
+  String get mcpToolsAllOff => 'Turn all off';
+
+  @override
+  String get mcpTransport => 'Transport';
+
+  @override
+  String get mcpTransportStreamable => 'Streamable HTTP';
+
+  @override
+  String get mcpTransportSse => 'SSE';
+
+  @override
+  String get hubDiscoverTitle => 'Skill packs & plugins';
+
+  @override
+  String get hubNoMatches => 'No packages match.';
+
+  @override
+  String get hubKind => 'Kind';
+
+  @override
+  String get hubKindPlugins => 'Plugins';
+
+  @override
+  String get hubKindSkillPacks => 'Skill packs';
+
+  @override
+  String get hubSort => 'Sort';
+
+  @override
+  String get hubSortStars => 'Most starred';
+
+  @override
+  String get hubSortNewest => 'Newest';
+
+  @override
+  String get hubSortUpdated => 'Recently updated';
+
+  @override
+  String get hubTierVerified => 'Verified';
+
+  @override
+  String get hubTierCommunity => 'Community';
+
+  @override
+  String get hubCheckForUpdates => 'Check for updates';
+
+  @override
+  String hubUpdateAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Update $count',
+      one: 'Update 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubUpdateAllDone(int updated, int held) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated packages updated',
+      one: '1 package updated',
+      zero: 'Nothing updated',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      held,
+      locale: localeName,
+      other: ' · $held held for review',
+      zero: '',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get hubUpdateAvailable => 'Update';
+
+  @override
+  String get hubUpdateHeld => 'Update held';
+
+  @override
+  String get hubUpdateHeldBody =>
+      'This update was held because it looks riskier than the installed version.';
+
+  @override
+  String get hubUpdateNow => 'Update now';
+
+  @override
+  String get hubUpdateAnyway => 'Update anyway';
+
+  @override
+  String get hubReviewUpdate => 'Review update';
+
+  @override
+  String get hubAutoUpdate => 'Update automatically';
+
+  @override
+  String get hubViewSource => 'View source';
+
+  @override
+  String hubAddsServers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adds $count MCP servers',
+      one: 'Adds 1 MCP server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String hubRemoveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count skills and MCP servers are removed.',
+      one: 'Its skill and MCP servers are removed.',
+      zero: 'Its MCP servers are removed too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubPackageUpdated(String name) {
+    return '$name is updated';
+  }
+
+  @override
+  String hubPackageCurrent(String name) {
+    return '$name is up to date';
+  }
+
+  @override
+  String hubInstalled(String name) {
+    return '$name is installed';
+  }
+
+  @override
+  String get hubInstallFromLink => 'Install from link';
+
+  @override
+  String get hubInstallFromLinkSubtitle =>
+      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+
+  @override
+  String get hubInstallFromLinkHelp =>
+      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+
+  @override
+  String get hubCheckPackage => 'Check';
+
+  @override
+  String get hubChecking => 'Checking package';
+
+  @override
+  String get hubCheckingFiles => 'Downloading and checking every file…';
+
+  @override
+  String get hubInstallAnyway => 'Install anyway';
+
+  @override
+  String hubReplaces(String name) {
+    return 'Replaces the installed $name.';
+  }
+
+  @override
+  String get hubWhatItAdds => 'What it adds';
+
+  @override
+  String get hubHasSettings => 'Has a settings panel';
+
+  @override
+  String get hubContactsHosts => 'Talks to';
+
+  @override
+  String hubFindings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskNoneTitle => 'No issues found';
+
+  @override
+  String hubRiskNoneBody(int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: 'Checked $files files.',
+      one: 'Checked 1 file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskLowTitle => 'Minor notes';
+
+  @override
+  String hubRiskLowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things worth knowing, nothing that looks harmful.',
+      one: '1 thing worth knowing, nothing that looks harmful.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskMediumTitle => 'Review before installing';
+
+  @override
+  String hubRiskMediumBody(int count, int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files files',
+      one: '1 file',
+    );
+    return '$_temp0 in $_temp1. Read them before you continue.';
+  }
+
+  @override
+  String get hubRiskHighTitle => 'This looks risky';
+
+  @override
+  String hubRiskHighBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings match',
+      one: '1 finding matches',
+    );
+    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+  }
+
+  @override
+  String get hubSettingsSubtitle => 'Plugin settings';
+
+  @override
+  String get hubSettingsSaved => 'Settings saved';
+
+  @override
+  String get hubSettingsUnavailable =>
+      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+
+  @override
+  String get scanSecretFileAccess =>
+      'Reads secret files such as SSH keys or saved credentials';
+
+  @override
+  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+
+  @override
+  String get scanReverseShell => 'Opens a shell another computer can control';
+
+  @override
+  String get scanObfuscatedCode => 'Hides what its code does';
+
+  @override
+  String get scanDataExfiltration => 'Sends secrets or files to a server';
+
+  @override
+  String get scanSuspiciousEndpoint =>
+      'Talks to an address often used to collect data';
+
+  @override
+  String get scanPersistence => 'Sets itself to start automatically';
+
+  @override
+  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+
+  @override
+  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+
+  @override
+  String get scanPromptInjection =>
+      'Tells the agent to ignore its instructions or hide things';
+
+  @override
+  String get scanEmbeddedCredential => 'Contains a password or key';
+
+  @override
+  String get scanEncodedBlob => 'Contains a large encoded blob';
+
+  @override
+  String get scanBinaryExecutable => 'Ships a compiled program';
+
+  @override
+  String get scanUnsafeCommandTemplate =>
+      'Builds commands from unchecked input';
+
+  @override
+  String get scanUntrustedDependency =>
+      'Installs software from outside the usual registries';
+
+  @override
+  String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Vlastná schránka; odpovede zostávajú vo vlákne';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Vyberte schránku, ktorú používa len $agent. Odpovedá na nové e-maily od ľudí, ktorých povolíte, v tom istom vlákne a nikomu inému nepíše.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Vyberte schránku, do ktorej môže písať ktokoľvek na tomto serveri. Každý dostáva odpovede len na svoju adresu.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Jedna schránka, do ktorej môže písať ktokoľvek na tomto serveri';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Poštový server prestal prijímať toto prihlásenie. Vytvorte nové heslo aplikácie a zadajte ho znova.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Nastaviť schránku';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Zmeniť schránku';
+
+  @override
+  String get remoteAgents => 'Vzdialení agenti';
+
+  @override
+  String get a2aConnectAgent => 'Pripojiť agenta';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Zatiaľ žiadni vzdialení agenti. Pripojte agenta, ktorý ovláda A2A, a váš mu bude môcť odovzdávať prácu.';
+
+  @override
+  String get a2aReachable => 'Dosiahnuteľný pre iných agentov';
+
+  @override
+  String get a2aReachableOff =>
+      'Vypnuté. Po zapnutí môžu agenti odinakiaľ zadávať úlohy jednému z vašich agentov cez protokol A2A pomocou kľúča, ktorý im dáte.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Úlohy dostáva $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Používa kľúč';
+
+  @override
+  String get a2aTurnOn => 'Zapnúť';
+
+  @override
+  String get a2aTurnOff => 'Vypnúť';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Odpojiť $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Váš agent mu už nebude môcť odovzdávať prácu a jeho uložený kľúč sa vymaže.';
+
+  @override
+  String get a2aTurnOffTitle => 'Vypnúť prístup cez A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Agenti s aktuálnym kľúčom okamžite stratia prístup.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Nahradiť kľúč?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Aktuálny kľúč okamžite prestane fungovať. Nový dajte každému agentovi, ktorý má prístup zachovať.';
+
+  @override
+  String get a2aNewKey => 'Nový kľúč';
+
+  @override
+  String get a2aCopied => 'Skopírované';
+
+  @override
+  String get a2aCardUrl => 'Karta agenta';
+
+  @override
+  String get a2aKeyOnce =>
+      'Skopírujte kľúč hneď: zobrazí sa len tentoraz. Druhý agent ho posiela ako token Bearer.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Kľúč končiaci na $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Agent, ktorý ovláda protokol A2A. Beží inde: z tohto servera odíde len to, čo mu váš agent pošle.';
+
+  @override
+  String get a2aAddress => 'Adresa agenta alebo URL karty';
+
+  @override
+  String get a2aApiKeyOptional => 'Kľúč API, ak ho vyžaduje';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name pripojený';
+  }
+
+  @override
+  String get rooms => 'Miestnosti';
+
+  @override
+  String get newRoom => 'Nová miestnosť';
+
+  @override
+  String get editRoom => 'Upraviť miestnosť';
+
+  @override
+  String get createRoom => 'Vytvoriť miestnosť';
+
+  @override
+  String get roomName => 'Názov';
+
+  @override
+  String get roomNameHint => 'Voliteľné: inak podľa agentov';
+
+  @override
+  String get roomAgents => 'Agenti v miestnosti (aspoň dvaja)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Hovorte s viacerými agentmi naraz. Spomeňte agenta pomocou @ a odpovie; agenti si rovnako odovzdávajú slovo.';
+
+  @override
+  String get roomsEmpty =>
+      'Dajte viacerých agentov do jedného chatu a spomeňte, kto má odpovedať.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Miestnosti potrebujú aspoň dvoch agentov. Najprv pridajte ďalšieho.';
+
+  @override
+  String get roomComposerHint =>
+      'Napíšte do miestnosti. Napíšte @ a vyberte, kto odpovie';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name odpovedá';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Odstrániť $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Miestnosť a jej správy sa odstránia. Agenti a ich vlastné chaty zostanú.';
+
+  @override
+  String get runKindAll => 'Všetko';
+
+  @override
+  String get runKindMessages => 'Správy';
+
+  @override
+  String get runKindAutomated => 'Automatické';
+
+  @override
+  String get approvalMode => 'Schvaľovanie';
+
+  @override
+  String get approvalModeDescription =>
+      'Ako sa každý agent pýta pred spustením citlivých nástrojov.';
+
+  @override
+  String get approvalModeManual => 'Opýtať sa ma';
+
+  @override
+  String get approvalModeSmart => 'Inteligentný';
+
+  @override
+  String get approvalModeOff => 'Vypnuté';
+
+  @override
+  String get approvalModeManualHint => 'Schvaľujete každú citlivú akciu.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Rýchly model schváli to, čo je zjavne bezpečné; o zvyšku rozhodujete vy.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Beží bez pýtania, okrem chránených súborov a rizikových cieľov.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Vyžaduje rýchly model v Nastavenia › Modelky.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Týka sa chráneného súboru, napríklad kľúčov alebo prihlasovacích údajov.';
+
+  @override
+  String get approvalRuleAdd => 'Pridať pravidlo';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Odteraz povoliť $tool';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Každý agent';
+
+  @override
+  String get approvalRuleEveryCall => 'Každé volanie';
+
+  @override
+  String get approvalRulePattern => 'Vzor príkazu alebo cesty';
+
+  @override
+  String get approvalRuleSave => 'Uložiť pravidlo';
+
+  @override
+  String get approvalRuleTool => 'Nástroj';
+
+  @override
+  String get approvalRules => 'Pravidlá';
+
+  @override
+  String get approvalRulesDescription =>
+      'Povoľte alebo zablokujte nástroj pre zodpovedajúce príkazy či cesty. Blokovacie pravidlá majú prednosť.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Zatiaľ žiadne pravidlá. Pri žiadosti zvoľte „Vždy povoľte“ a jedno pridáte.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Rýchly model si nebol istý, že je to bezpečné.';
+
+  @override
+  String get dictate => 'Diktovať';
+
+  @override
+  String get effortLow => 'Nízke';
+
+  @override
+  String get effortMedium => 'Stredné';
+
+  @override
+  String get effortHigh => 'Vysoké';
+
+  @override
+  String get reasoningEffort => 'Úsilie pri premýšľaní';
+
+  @override
+  String get logins => 'Prihlásenia';
+
+  @override
+  String get passwordManagers => 'Správcovia hesiel';
+
+  @override
+  String get savedLoginAdd => 'Pridať prihlásenie';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Nechajte prázdne, aby zostalo uložené heslo.';
+
+  @override
+  String get savedLoginName => 'Názov (voliteľné)';
+
+  @override
+  String get savedLoginSite => 'Web';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Vaši agenti sa môžu na tento web prihlásiť bez toho, aby kedy videli heslo.';
+
+  @override
+  String get savedLogins => 'Uložené prihlásenia';
+
+  @override
+  String get savedLoginsEmpty => 'Zatiaľ žiadne uložené prihlásenia.';
 }

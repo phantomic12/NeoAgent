@@ -12,7 +12,6 @@
   "noAiModelTitle": "No AI model is set up yet",
   "noAiModelBody": "Add an API key from a provider such as OpenAI, Anthropic or Google. NeoAgent then shows the models you can use.",
   "noAiModelChatBody": "NeoAgent needs an AI model to answer. Add an API key from a provider such as OpenAI, Anthropic or Google.",
-  "noAiModelAdminHint": "As an admin you can also set up providers for everyone under Admin → Providers.",
   "addApiKey": "Add API key",
   "onboardingMessagingConnected": "{platform} is connected.",
   "@onboardingMessagingConnected": {
@@ -160,7 +159,7 @@
   "addPeopleOrGroups": "Add people or groups",
   "addSecurityKey": "Add security key",
   "addSomeoneOrAGroup": "Add someone or a group",
-  "addTask": "Add Task",
+  "addTask": "Add Routine",
   "addTests": "Add tests",
   "addTestsForThePartsOf": "Add tests for the parts of this project that have the least coverage, then run them.",
   "addTheirOwnKeysInSettings": "add their own keys in Settings.",
@@ -243,7 +242,6 @@
   "allComputerSlotsAreBusy": "All computer slots are busy",
   "allTables": "All tables",
   "allTime": "All time",
-  "allToolsAreAllowedTheAgent": "All tools are allowed — the agent can use any capability without asking. ",
   "allow": "Allow",
   "allowedRunsWithoutAsking": "Allowed. Runs without asking.",
   "allowAll": "Allow all",
@@ -261,8 +259,6 @@
   "alreadyUsed": "already used",
   "always": "Always",
   "alwaysAllow": "Always allow",
-  "alwaysAllowSavesThePolicyPermanently": "\"Always allow\" saves the policy permanently — you can change it in Settings.",
-  "alwaysAsk": "Always ask",
   "alwaysEngage": "Always engage",
   "alwaysJoins": "Always joins",
   "anApiKeyIsRequired": "An API key is required.",
@@ -2026,7 +2022,7 @@
   "chooseDefaultsForChatAgentsFallback": "Choose defaults for chat, agents, fallback behavior, and smart routing.",
   "chooseGroups": "Choose groups",
   "chooseHowMuchYouWantTo": "Choose how much you want to configure now. Both options can be changed later.",
-  "chooseHowThisTaskShouldStart": "Choose how this task should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.",
+  "chooseHowThisTaskShouldStart": "Choose how this routine should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.",
   "chooseOneToGetStartedNow": "Choose one to get started now. You can add more later.",
   "chooseTheLiveModelAndVoice": "Choose the live model and voice in Settings.",
   "chooseTheirGroup": "Choose their group",
@@ -2335,7 +2331,6 @@
   "create": "Create",
   "createAPasswordFirstToChange": "Create a password first to change your account email.",
   "createAPasswordOrLinkAnother": "create a password or link another provider before removing this sign-in method",
-  "createATaskWhileThisAgent": "Create a task while this agent is selected.",
   "createLink": "Create link",
   "createOrModifyFilesInYour": "Create or modify files in your workspace.",
   "createPassword": "Create password",
@@ -2423,7 +2418,6 @@
   "defaultOpenai": "Default (OpenAI)",
   "defaultRateLimits": "Default rate limits",
   "defaultRateLimitsSaved": "Default rate limits saved.",
-  "defaultRecommended": "Default (recommended)",
   "defaultRouting": "Default Routing",
   "defaultSpace": "Default space",
   "delete": "Delete",
@@ -2467,7 +2461,7 @@
   "deleteSelectedMemories": "Delete selected memories?",
   "deleteSession": "Delete session?",
   "deleteSkill": "Delete skill?",
-  "deleteTask": "Delete task?",
+  "deleteTask": "Delete routine?",
   "deletedArg1": "Deleted \"{arg1}\".",
   "@deletedArg1": {
     "placeholders": {
@@ -2580,7 +2574,7 @@
   "editCoreMemoryEntry": "Edit Core Memory Entry",
   "editInstructions": "Edit instructions",
   "editMcpServer": "Edit MCP Server",
-  "editTask": "Edit Task",
+  "editTask": "Edit Routine",
   "editedArg1": "Edited {arg1}",
   "@editedArg1": {
     "placeholders": {
@@ -2673,8 +2667,6 @@
   "everyDay2000": "Every day · 20:00",
   "everyHour": "Every hour",
   "everyRunOnThisServerAll": "Every run on this server, all time.",
-  "everySensitiveToolRequiresApprovalEvery": "Every sensitive tool requires approval, every time.",
-  "everyToolRunsWithoutAskingExcept": "Every tool runs without asking, except the ones the person ",
   "everyoneInTheseGroupsChannelsOr": "Everyone in these groups, channels, or rooms can talk to {arg1}.",
   "@everyoneInTheseGroupsChannelsOr": {
     "placeholders": {
@@ -2940,7 +2932,6 @@
   },
   "githubReleasePayloadWasNotA": "GitHub release payload was not a release list.",
   "githubUsernameThatOpenedTheIssue": "GitHub username that opened the issue",
-  "globalSecurityMode": "Global security mode",
   "gmailMessageReceived": "Gmail Message Received",
   "good": "Good",
   "goodAfternoon": "Good afternoon",
@@ -3720,7 +3711,6 @@
   "noActiveSessionsFound": "No active sessions found.",
   "noAgentsYet": "No agents yet",
   "noAiProviderIsConfiguredSo": "No AI provider is configured, so chat and messaging ",
-  "noApprovalPromptsAgentRunsWithout": "No approval prompts — agent runs without interruption.",
   "noArg1ReleaseAssetMatchedThis": "No {arg1} release asset matched this platform.",
   "@noArg1ReleaseAssetMatchedThis": {
     "placeholders": {
@@ -3873,14 +3863,6 @@
   "noSkillsMatchTheseFilters": "No skills match these filters.",
   "noStepsWereRecordedForThis": "No steps were recorded for this run.",
   "noSummaryAvailable": "No summary available.",
-  "noTasksForArg1": "No tasks for {arg1}",
-  "@noTasksForArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noToolMatchesArg1": "No tool matches \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -3910,7 +3892,6 @@
   "notTheSameAsAdmin": "Not the same as admin",
   "nothingFound": "Nothing found",
   "nothingHereYet": "Nothing here yet.",
-  "nothingHereYet2": "Nothing here yet",
   "nothingMatches": "Nothing matches",
   "nothingStoredYet": "Nothing stored yet.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -4006,7 +3987,7 @@
   "optionalTheAgentAlreadyHasIts": "Optional. The agent already has its own personality. Anything you add about tone is layered on top of it, so you never have to define one.",
   "optionalWhenSetItIsUsed": "Optional. When set, it is used instead of the URL.",
   "orAnswerInYourOwnWords": "Or answer in your own words",
-  "orBuildYourOwnTask": "Or build your own task",
+  "orBuildYourOwnTask": "Or build your own routine",
   "orContinueWith": "or continue with",
   "orFiles": "or files.",
   "orderByBytesDesc": "ORDER BY bytes DESC",
@@ -4061,7 +4042,7 @@
   "pathMustStayInsideNeoagentWorkspace": "Path must stay inside NeoAgent Workspace.",
   "pathMustStayInsideTheWorkspace": "Path must stay inside the workspace folder.",
   "pauseLiveUpdates": "Pause live updates",
-  "pauseTaskLoop": "Pause task loop",
+  "pauseTaskLoop": "Pause routine loop",
   "paused": "Paused",
   "peakArg1": "peak {arg1}",
   "@peakArg1": {
@@ -4109,7 +4090,7 @@
       }
     }
   },
-  "pickOneToFillInThe": "Pick one to fill in the task. You can tweak everything afterwards.",
+  "pickOneToFillInThe": "Pick one to fill in the routine. You can tweak everything afterwards.",
   "picksUpWhereYouLeftOff": "Picks up where you left off",
   "plan": "Plan",
   "planning": "Planning",
@@ -4129,9 +4110,9 @@
   "pleaseEnterAFilename": "Please enter a filename.",
   "pleaseEnterAKey": "Please enter a key.",
   "pleaseEnterAPrompt": "Please enter a prompt.",
-  "pleaseEnterATaskName": "Please enter a task name.",
+  "pleaseEnterATaskName": "Please enter a routine name.",
   "pleaseEnterTheMemoryContent": "Please enter the memory content.",
-  "pleaseEnterWhenTheTaskShould": "Please enter when the task should run.",
+  "pleaseEnterWhenTheTaskShould": "Please enter when the routine should run.",
   "pleaseSelectAnAccountOrEnter": "Please select an account or enter a valid connection ID.",
   "pointNeoagentAtAnyOpenaiCompatible": "Point NeoAgent at any OpenAI-compatible Chat Completions ",
   "pointTheCameraAtTheCode": "Point the camera at the code shown on the signed-out device. Approval stays on this phone.",
@@ -4280,7 +4261,6 @@
   "refreshNow": "Refresh now",
   "refreshTheAndroidScreenToTry": "Refresh the Android screen to try again.",
   "refuseToSendUnlessTheConnection": "Refuse to send unless the connection upgrades to TLS.",
-  "regardlessOfPerCategorySettingsBelow": "regardless of per-category settings below.",
   "registerArg1ForTheAssistantSummon": "Register {arg1} for the assistant summon flow.",
   "@registerArg1ForTheAssistantSummon": {
     "placeholders": {
@@ -4606,6 +4586,8 @@
   "sendLink": "Send link",
   "sendPath": "Send path",
   "sendPostPutDeleteRequestsTo": "Send POST / PUT / DELETE requests to external APIs.",
+  "chatModerationCategory": "Chat moderation",
+  "chatModerationCategoryHint": "Delete messages, channels and roles, change members’ roles, and time out, kick or ban people in your Discord servers.",
   "sendThisLinkOnlyToThe": "Send this link only to the person it’s meant for. It is shown once; ",
   "senderAddress": "Sender address",
   "senderFilterOptional": "Sender Filter (optional)",
@@ -4784,7 +4766,7 @@
   "skills": "Skills",
   "skip": "Skip",
   "skipForNow": "Skip for now",
-  "skipThisTaskBeforeItCalls": "Skip this task before it calls the model.",
+  "skipThisTaskBeforeItCalls": "Skip this routine before it calls the model.",
   "slackMessageReceived": "Slack Message Received",
   "sleepArg1Sessions": "Sleep {arg1} sessions",
   "@sleepArg1Sessions": {
@@ -4844,7 +4826,7 @@
   "startTalking": "Start talking",
   "startTheAndroidPhoneFirstThen": "Start the Android phone first, then drop a .apk or .apks file here.",
   "startTheServerLaterFromThe": "Start the server later from the list once the config is saved.",
-  "startWithARecommendedTask": "Start with a recommended task",
+  "startWithARecommendedTask": "Start with a recommended routine",
   "startingAndroid": "Starting Android",
   "startingYourComputer": "Starting your computer",
   "startsWithXoxbFromYourSlack": "Starts with xoxb-. From your Slack app credentials.",
@@ -4912,8 +4894,8 @@
   "strong": "Strong",
   "strongPassword": "Strong password.",
   "subAgent": "Sub-agent",
+  "subAgents": "Sub-agents",
   "subagentUpdate": "Subagent update",
-  "subagentUpdate2": "Subagent update.",
   "successRate": "Success rate",
   "suggestionsArg1": "Suggestions: {arg1}",
   "@suggestionsArg1": {
@@ -4934,8 +4916,8 @@
   "systemPrivacySettings": "System privacy settings",
   "tableInfoUsers": "Table info (users)",
   "tagsOnly": "Tags only",
-  "tasks": "Tasks",
-  "tasksRunOnTheirOwnAnd": "Tasks run on their own and message you with the ",
+  "tasks": "Routines",
+  "tasksRunOnTheirOwnAnd": "Routines run on their own and message you with the ",
   "teach": "Teach",
   "teachingInProgress": "Teaching in progress",
   "team": "Team",
@@ -4957,8 +4939,7 @@
   "theAddress": "The address",
   "theAddressOfYourBluebubblesServer": "The address of your BlueBubbles server.",
   "theAddressPeopleAndOauthProviders": "The address people and OAuth providers use to reach ",
-  "theAgentReadsTimesYouMention": "The agent reads times you mention, and runs scheduled tasks, in this time zone.",
-  "theAgentWillAskBeforeEvery": "The agent will ask before every sensitive tool, ",
+  "theAgentReadsTimesYouMention": "The agent reads times you mention, and runs scheduled routines, in this time zone.",
   "theAgentWillIgnoreThisSkill": "The agent will ignore this skill.",
   "theAppCouldNotReachThis": "The app could not reach this NeoAgent deployment. Check your network connection or confirm the service URL is correct.",
   "theBrowserBlockedARequestTo": "The browser blocked a request to {arg1} because of Content Security Policy.",
@@ -5162,8 +5143,8 @@
   "thisServer": "this server.",
   "thisServerReportsNoProviderSettings": "This server reports no provider settings.",
   "thisSkillIsNoLongerInstalled": "This skill is no longer installed.",
-  "thisTaskHasNoCompletedRun": "This task has no completed run yet, so it still starts at the ",
-  "thisTaskWillOnlyRunWhen": "This task will only run when you press Run Now.",
+  "thisTaskHasNoCompletedRun": "This routine has no completed run yet, so it still starts at the ",
+  "thisTaskWillOnlyRunWhen": "This routine will only run when you press Run Now.",
   "thisWeek": "This week",
   "thisWillImportTheResponseInto": "This will import the response into {arg1}.",
   "@thisWillImportTheResponseInto": {
@@ -5478,7 +5459,6 @@
   "useFor": "Use for",
   "useManualDestination": "Use manual destination",
   "useOrDoTheSameFor": "use, or do the same for your teammates.",
-  "usePerCategorySettingsBelow": "Use per-category settings below.",
   "useSettingsDefaultArg1": "Use Settings default ({arg1})",
   "@useSettingsDefaultArg1": {
     "placeholders": {
@@ -5659,7 +5639,6 @@
       }
     }
   },
-  "whoManagesThisAccountTurnedOff": "who manages this account turned off: ",
   "whoManagesWhom": "Who manages whom",
   "whoeverAcceptsALinkJoinsYour": "Whoever accepts a link joins your team with only the tools it ",
   "wholeGroup": "Whole group",
@@ -5747,7 +5726,7 @@
   "yourData": "Your data",
   "yourDesktopIsReady": "Your desktop is ready",
   "yourLinuxComputer": "Your Linux computer",
-  "yourLocationIsNeverTrackedContinuously": "Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active tasks.",
+  "yourLocationIsNeverTrackedContinuously": "Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active routines.",
   "yourManager": "your manager",
   "yourMattermostSiteUrlIfYou": "Your Mattermost site URL, if you use the REST API.",
   "yourSessionExpiredOrWasNot": "Your session expired or was not retained by the browser. Please sign in again.",
@@ -5770,7 +5749,6 @@
   "loadingPrompt": "Loading prompt…",
   "noFinalResponseWasCapturedForThis": "No final response was captured for this run.",
   "readyToSignIn": "Ready to sign in",
-  "switchToDefaultOrAlwaysAskTo": "Switch to \"Default\" or \"Always ask\" to re-enable approval checks.",
   "sendASteeringUpdateOrNextUp": "Send a steering update or next-up note for the current run...",
   "noNetworkConnectionNeoagentWillReconnectWhen": "No network connection. NeoAgent will reconnect when the device is back online.",
   "appliedTheLatestSteeringUpdateToThe": "Applied the latest steering update to the current run.",
@@ -5811,7 +5789,6 @@
   "tokensUsedByTheLatestRun": "Tokens used by the latest run",
   "listedTheWorkspaceRoot": "Listed the workspace root",
   "noOfficialIntegrationsAreAvailableYet": "No official integrations are available yet.",
-  "noMcpServersConfiguredYetAddOne": "No MCP servers configured yet. Add one to expose its tools.",
   "addAnMcpServerOrInstallA": "Add an MCP server or install a skill to get started.",
   "setUp": "Set up",
   "leaveBlankToKeepTheStoredValue": "Leave blank to keep the stored value",
@@ -5842,7 +5819,7 @@
   "allSelected": "All Selected",
   "addCoreMemoryEntry": "Add Core Memory Entry",
   "channelId": "Channel ID",
-  "aiCreatedAndUnspecifiedTasksUseThe": "AI-created and unspecified tasks use the current default.",
+  "aiCreatedAndUnspecifiedTasksUseThe": "AI-created and unspecified routines use the current default.",
   "waitingForRunEvents": "Waiting for run events...",
   "hideSteps": "Hide steps",
   "commitTheActiveLiveCapture": "Commit the active live capture",
@@ -5855,7 +5832,7 @@
   "joinsGroupConversations": "Joins group conversations",
   "label1PersonOrGroupAdded": "1 person or group added",
   "inProgress": "In progress",
-  "taskTrigger": "Task trigger",
+  "taskTrigger": "Routine trigger",
   "bearerToken": "Bearer token",
   "bearerToken2": "Bearer Token",
   "notRecorded": "Not recorded",
@@ -6413,7 +6390,7 @@
   "settingsSubAgentModel": "Sub-agent model",
   "settingsSubAgentModelDescription": "Runs work handed off during a task.",
   "settingsDefaultModels": "Default models",
-  "settingsDefaultModelsDescription": "Used whenever a chat or task doesn't pick its own model.",
+  "settingsDefaultModelsDescription": "Used whenever a chat or routine doesn't pick its own model.",
   "settingsModelPool": "Model pool",
   "settingsApiKeysDescription": "Use your own keys or endpoint for this agent. Keys are encrypted and never shown again.",
   "settingsPersona": "Persona",
@@ -6451,9 +6428,9 @@
   "settingsCloseKeepRunningDescription": "NeoAgent keeps running in the background and stays reachable.",
   "settingsCloseQuitDescription": "NeoAgent quits completely.",
   "settingsPhoneTriggers": "Phone triggers",
-  "settingsPhoneTriggersDescription": "Signals this phone sends to your agents so tasks can react to them.",
+  "settingsPhoneTriggersDescription": "Signals this phone sends to your agents so routines can react to them.",
   "settingsLocationTriggers": "Location triggers",
-  "settingsLocationTriggersDescription": "Checks your approximate location every few minutes against the places your tasks watch.",
+  "settingsLocationTriggersDescription": "Checks your approximate location every few minutes against the places your routines watch.",
   "settingsNotificationTriggers": "Notification triggers",
   "settingsNotificationTriggersDescription": "Forwards notifications from other apps on this phone to your agents.",
   "settingsSetup": "Setup",
@@ -6542,7 +6519,7 @@
   "triggerSectionFiles": "Files and documents",
   "triggerSectionHome": "Home and media",
   "triggerSectionDevices": "Devices and places",
-  "triggerSectionTasks": "Tasks",
+  "triggerSectionTasks": "Routines",
   "messagingMemberJoined": "Member joined",
   "runWhenSomeoneJoinsAServerOrGroup": "Run when someone joins a Discord server, Telegram or WhatsApp group, Slack channel, or Matrix room.",
   "messagingMemberLeft": "Member left",
@@ -6597,8 +6574,8 @@
   "runWhenAHealthReadingArrives": "Run when a synced health reading arrives, optionally above or below a value.",
   "wearableConnectionChanged": "Wearable connected or disconnected",
   "runWhenYourWearableConnectsOrDisconnects": "Run when your wearable connects or disconnects.",
-  "taskRunFinished": "Another task finished",
-  "runWhenAnotherTaskFinishes": "Run after another task finishes, succeeds, or fails.",
+  "taskRunFinished": "Another routine finished",
+  "runWhenAnotherTaskFinishes": "Run after another routine finishes, succeeds, or fails.",
   "appPackageOptional": "App package (optional)",
   "appPackageHelper": "For example com.whatsapp",
   "anyPlatform": "Any platform",
@@ -6650,7 +6627,7 @@
   "wearableTransition": "When the wearable",
   "wearableConnects": "Connects",
   "wearableDisconnects": "Disconnects",
-  "sourceTask": "After task",
+  "sourceTask": "After routine",
   "taskOutcome": "Outcome",
   "anyOutcome": "Any outcome",
   "succeeded": "Succeeded",
@@ -6683,14 +6660,6 @@
   "skillsShHint": "Search above to find skills on skills.sh, or paste a skills.sh link or an `npx skills add` command.",
   "noSkillsShMatches": "No skills.sh skills match this search.",
   "installingSkill": "Installing…",
-  "installedSkillArg1": "Installed {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} installs",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -6939,7 +6908,7 @@
   "dataSharingExcluded": "Never shared",
   "dataSharingIncludedDevice": "Device type and app version",
   "dataSharingIncludedLocale": "App language and time zone region, such as Europe",
-  "dataSharingIncludedFeatures": "Which features you have set up, like tasks, skills and integrations",
+  "dataSharingIncludedFeatures": "Which features you have set up, like routines, skills and integrations",
   "dataSharingIncludedRuns": "Which tools and models your runs use, with timings and token counts",
   "dataSharingIncludedActivity": "When you use NeoAgent, by weekday and hour",
   "dataSharingExcludedContent": "Messages, prompts and replies",
@@ -7029,7 +6998,7 @@
   "sharedUsageNoData": "Nothing in this range.",
   "sharedUsageNotReported": "Not reported yet",
   "sharedUsageFeatureAgents": "More than one agent",
-  "sharedUsageFeatureTasks": "Scheduled tasks",
+  "sharedUsageFeatureTasks": "Routines",
   "sharedUsageFeatureSkills": "Skills",
   "sharedUsageFeatureMcp": "MCP servers",
   "sharedUsageFeatureIntegrations": "Integrations",
@@ -7237,7 +7206,7 @@
   "agentImportPartMemories": "Memories and notes",
   "agentImportPartSkills": "Skills",
   "agentImportPartModel": "Default model",
-  "agentImportPartTasks": "Automations",
+  "agentImportPartTasks": "Routines",
   "agentImportPartMcp": "MCP servers",
   "agentImportPartChannels": "Chat apps",
   "agentImportCountAgents": "{count, plural, =1{1 agent} other{{count} agents}}",
@@ -7280,7 +7249,7 @@
       }
     }
   },
-  "agentImportCountTasks": "{count, plural, =1{1 automation} other{{count} automations}}",
+  "agentImportCountTasks": "{count, plural, =1{1 routine} other{{count} routines}}",
   "@agentImportCountTasks": {
     "placeholders": {
       "count": {
@@ -7633,7 +7602,7 @@
   "uxSelected": "Selected",
   "uxFieldRequired": "Enter {field}.",
   "uxTaskInstructions": "What should the agent do?",
-  "uxTaskEnabledHint": "When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.",
+  "uxTaskEnabledHint": "When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.",
   "uxSettingsSaveHint": "Changes save automatically unless a Save button is shown.",
   "uxSettingsSaveFailed": "A change could not be saved. Check the error below.",
   "uxAdminUsers": "Users",
@@ -7652,7 +7621,7 @@
   "uxMemoryReflections": "Reflections",
   "uxMemoryDocuments": "Documents",
   "uxOpenChat": "Open chat",
-  "uxModelSkipHint": "You can explore first, but chat and tasks need a model before they can run.",
+  "uxModelSkipHint": "You can explore first, but chat and routines need a model before they can run.",
   "taskDeliverySharedTitle": "Shared accounts only reach you",
   "taskDeliverySharedDetail": "{platforms} uses this server's shared account, so results can only go to your own chat there.",
   "@taskDeliverySharedDetail": {
@@ -7859,8 +7828,6 @@
   "skillsInstalled": "Installed",
   "skillsDiscover": "Discover",
   "skillsOnSkillsSh": "On skills.sh",
-  "skillsBuiltinLibraries": "Built-in libraries",
-  "skillsBuiltinReinstall": "Update",
   "skillsSearchHint": "Search skills or skills.sh",
   "skillsNoneInstalled": "No skills installed yet. Get one from skills.sh below, upload a zip of skills, or write your own.",
   "skillsShelfPopular": "Popular",
@@ -7897,59 +7864,13 @@
     }
   },
   "skillLibraryUpload": "Upload skill library",
-  "skillLibraryUploadSubtitle": "A zip of skill folders, each with a SKILL.md",
-  "skillLibraryUploadHint": "Zip a folder of skills, such as a .claude/skills folder or a whole repository. Every folder with a SKILL.md becomes a skill, and the files next to it come along. Uploading a library again replaces it.",
-  "skillLibraryChooseZip": "Choose a .zip file",
-  "skillLibraryChangeFile": "Change",
-  "skillLibraryName": "Library name",
-  "skillLibraryNameHelp": "Leave empty to use the file name.",
   "skillLibraryUnreadable": "This file could not be read. Try choosing it again.",
-  "skillLibraryInstalledCount": "{count, plural, =0{No skills installed} =1{1 skill installed} other{{count} skills installed}}",
-  "@skillLibraryInstalledCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skillLibraryInstalledInto": "{count, plural, =0{No skills installed into {library}} =1{1 skill installed into {library}} other{{count} skills installed into {library}}}",
-  "@skillLibraryInstalledInto": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "library": {
-        "type": "String"
-      }
-    }
-  },
-  "skillLibraryRemovedTitle": "Removed, no longer in the zip",
   "skillLibrarySkippedTitle": "Skipped",
   "skillLibrarySkillCount": "{count, plural, =1{1 skill} other{{count} skills}}",
   "@skillLibrarySkillCount": {
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "skillLibraryOffCount": "{count} off",
-  "@skillLibraryOffCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skillLibraryDelete": "Delete library",
-  "skillLibraryDeleteBody": "{count, plural, =1{The 1 skill from {library} is removed.} other{All {count} skills from {library} are removed.}}",
-  "@skillLibraryDeleteBody": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "library": {
-        "type": "String"
       }
     }
   },
@@ -8093,5 +8014,425 @@
   "passwordChangeRequiredTitle": "Choose a new password",
   "passwordChangeRequiredBody": "This account is using a one-time password. Choose a new password before continuing.",
   "loginLinkTitle": "Sign in with this link?",
-  "loginLinkBody": "This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts."
+  "loginLinkBody": "This single-use link signs you into the account it was created for. If you are already signed in, continuing switches accounts.",
+  "adminProvidersModels": "AI models",
+  "adminProvidersFeatures": "Features",
+  "adminProvidersAdvanced": "Address overrides",
+  "adminModelSetupDone": "An AI model works now, so NeoAgent can answer again.",
+  "adminModelSetupBackToChat": "Back to chat",
+  "adminModelSetupNoProvider": "Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.",
+  "adminModelSetupNoModel": "A provider is connected, but no chat model works right now. Check which models are switched on.",
+  "adminModelSetupOpenModels": "Open Models",
+  "noAiModelChatBodyAdmin": "NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.",
+  "noAiModelSetUpForEveryone": "Set up for everyone",
+  "noAiModelJustForMe": "Just for me",
+  "onboardingEyebrowServer": "Your server",
+  "onboardingServerTitle": "Connect an AI for everyone.",
+  "onboardingServerDescription": "You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.",
+  "onboardingServerKeyNoModels": "A key for {providers} is saved, but no model works with it yet. Check the key or try another provider.",
+  "@onboardingServerKeyNoModels": {
+    "placeholders": {
+      "providers": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingServerMoreProviders": "More providers",
+  "onboardingServerJustForMe": "Only for my account",
+  "onboardingServerJustForMeHint": "Sign in or use your own key. Other accounts won't use it.",
+  "onboardingServerLaterHint": "You can add more providers, choose which models people may use and set limits any time under Admin.",
+  "onboardingServerNeedsKey": "API key",
+  "onboardingServerNeedsAddress": "Server address",
+  "replaceKey": "Replace",
+  "onboardingModelNoSharedHint": "No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent can't answer until this server has an AI provider. Admin › Providers opens next so you can add one.",
+  "onboardingOpenProviders": "Set up providers",
+  "catalogCategoryEngineering": "Engineering",
+  "catalogCategoryProductivity": "Productivity",
+  "catalogCategoryDesign": "Design",
+  "catalogCategoryFinance": "Finance",
+  "catalogCategoryGrowth": "Growth",
+  "catalogCategoryData": "Data",
+  "catalogCategoryAutomation": "Automation",
+  "catalogCategoryTools": "Tools",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Models",
+  "mcpApps": "Apps",
+  "mcpSuggested": "Suggested for you",
+  "mcpNotConnected": "Not connected",
+  "mcpNoServersYet": "No servers yet. Connect an app below, or paste a server's URL or config.",
+  "mcpNoAppsMatch": "No apps match.",
+  "mcpAuthSignIn": "Sign in",
+  "mcpAuthToken": "API token",
+  "mcpAuthOpen": "No sign-in",
+  "mcpAppConnected": "{name} is connected",
+  "@mcpAppConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpServersConnected": "{count, plural, =1{1 server connected} other{{count} servers connected}}",
+  "@mcpServersConnected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mcpConnectApp": "Connect {name}",
+  "@mcpConnectApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpTokenHint": "Paste the API token from this app's settings. It is stored encrypted on your server.",
+  "mcpWhereToGetToken": "Where to get it",
+  "mcpConnectCustom": "Connect custom MCP",
+  "mcpPasteSubtitle": "Paste a server URL, an mcp.json, or a claude mcp add command",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "No MCP server found in this text.",
+  "mcpPasteTokenMissing": "The snippet leaves the token out. Paste it here.",
+  "mcpConnectCount": "{count, plural, =1{Connect} other{Connect {count}}}",
+  "@mcpConnectCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mcpSetUpManually": "Set up manually",
+  "mcpSkippedLocalProcess": "Runs a program on the computer. NeoAgent connects to remote servers only.",
+  "mcpSkippedInvalidUrl": "Not a valid https address.",
+  "mcpToolsTitle": "Tools",
+  "mcpToolsWhenRunning": "Start the server to choose which of its tools the agent may use.",
+  "mcpToolsOnCount": "{on} of {total} on",
+  "@mcpToolsOnCount": {
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mcpToolsAllOn": "Turn all on",
+  "mcpToolsAllOff": "Turn all off",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Skill packs & plugins",
+  "hubNoMatches": "No packages match.",
+  "hubKind": "Kind",
+  "hubKindPlugins": "Plugins",
+  "hubKindSkillPacks": "Skill packs",
+  "hubSort": "Sort",
+  "hubSortStars": "Most starred",
+  "hubSortNewest": "Newest",
+  "hubSortUpdated": "Recently updated",
+  "hubTierVerified": "Verified",
+  "hubTierCommunity": "Community",
+  "hubCheckForUpdates": "Check for updates",
+  "hubUpdateAll": "{count, plural, =1{Update 1} other{Update {count}}}",
+  "@hubUpdateAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubUpdateAllDone": "{updated, plural, =0{Nothing updated} =1{1 package updated} other{{updated} packages updated}}{held, plural, =0{} other{ · {held} held for review}}",
+  "@hubUpdateAllDone": {
+    "placeholders": {
+      "updated": {
+        "type": "int"
+      },
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "hubUpdateAvailable": "Update",
+  "hubUpdateHeld": "Update held",
+  "hubUpdateHeldBody": "This update was held because it looks riskier than the installed version.",
+  "hubUpdateNow": "Update now",
+  "hubUpdateAnyway": "Update anyway",
+  "hubReviewUpdate": "Review update",
+  "hubAutoUpdate": "Update automatically",
+  "hubViewSource": "View source",
+  "hubAddsServers": "{count, plural, =1{Adds 1 MCP server} other{Adds {count} MCP servers}}",
+  "@hubAddsServers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRemoveTitle": "Remove {name}?",
+  "@hubRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubRemoveBody": "{count, plural, =0{Its MCP servers are removed too.} =1{Its skill and MCP servers are removed.} other{Its {count} skills and MCP servers are removed.}}",
+  "@hubRemoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubPackageUpdated": "{name} is updated",
+  "@hubPackageUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubPackageCurrent": "{name} is up to date",
+  "@hubPackageCurrent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInstalled": "{name} is installed",
+  "@hubInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInstallFromLink": "Install from link",
+  "hubInstallFromLinkSubtitle": "A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh",
+  "hubInstallFromLinkHelp": "Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.",
+  "hubCheckPackage": "Check",
+  "hubChecking": "Checking package",
+  "hubCheckingFiles": "Downloading and checking every file…",
+  "hubInstallAnyway": "Install anyway",
+  "hubReplaces": "Replaces the installed {name}.",
+  "@hubReplaces": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubWhatItAdds": "What it adds",
+  "hubHasSettings": "Has a settings panel",
+  "hubContactsHosts": "Talks to",
+  "hubFindings": "{count, plural, =1{1 finding} other{{count} findings}}",
+  "@hubFindings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskNoneTitle": "No issues found",
+  "hubRiskNoneBody": "{files, plural, =1{Checked 1 file.} other{Checked {files} files.}}",
+  "@hubRiskNoneBody": {
+    "placeholders": {
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskLowTitle": "Minor notes",
+  "hubRiskLowBody": "{count, plural, =1{1 thing worth knowing, nothing that looks harmful.} other{{count} things worth knowing, nothing that looks harmful.}}",
+  "@hubRiskLowBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskMediumTitle": "Review before installing",
+  "hubRiskMediumBody": "{count, plural, =1{1 finding} other{{count} findings}} in {files, plural, =1{1 file} other{{files} files}}. Read them before you continue.",
+  "@hubRiskMediumBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskHighTitle": "This looks risky",
+  "hubRiskHighBody": "{count, plural, =1{1 finding matches} other{{count} findings match}} what harmful packages do. Install only if you trust the source.",
+  "@hubRiskHighBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSettingsSubtitle": "Plugin settings",
+  "hubSettingsSaved": "Settings saved",
+  "hubSettingsUnavailable": "This plugin's settings panel can't be shown in this version of the app.",
+  "scanSecretFileAccess": "Reads secret files such as SSH keys or saved credentials",
+  "scanRemoteCodeExecution": "Downloads code and runs it",
+  "scanReverseShell": "Opens a shell another computer can control",
+  "scanObfuscatedCode": "Hides what its code does",
+  "scanDataExfiltration": "Sends secrets or files to a server",
+  "scanSuspiciousEndpoint": "Talks to an address often used to collect data",
+  "scanPersistence": "Sets itself to start automatically",
+  "scanDestructiveCommand": "Deletes or overwrites files broadly",
+  "scanPrivilegeEscalation": "Asks for administrator rights",
+  "scanPromptInjection": "Tells the agent to ignore its instructions or hide things",
+  "scanEmbeddedCredential": "Contains a password or key",
+  "scanEncodedBlob": "Contains a large encoded blob",
+  "scanBinaryExecutable": "Ships a compiled program",
+  "scanUnsafeCommandTemplate": "Builds commands from unchecked input",
+  "scanUntrustedDependency": "Installs software from outside the usual registries",
+  "scanPathEscape": "Points outside its own folder",
+  "emailChannelSubtitle": "A mailbox of its own; replies stay in the thread",
+  "emailChannelIntro": "Pick a mailbox only {agent} uses. It answers new mail from people you allow, in the same thread, and never writes to anyone else.",
+  "@emailChannelIntro": {
+    "placeholders": {
+      "agent": {
+        "type": "Object?"
+      }
+    }
+  },
+  "sharedMailboxIntro": "Pick the mailbox everyone on this server can write to. Each person is answered only at their own address.",
+  "sharedAccountEmailPitch": "One mailbox that anyone on this server can write to",
+  "sharedAccountEmailFailed": "The mail server stopped accepting this sign-in. Create a new app password and enter it again.",
+  "sharedAccountSetUpMailbox": "Set up mailbox",
+  "sharedAccountChangeMailbox": "Change mailbox",
+  "remoteAgents": "Remote agents",
+  "a2aConnectAgent": "Connect agent",
+  "a2aNoRemoteAgents": "No remote agents yet. Connect an agent that speaks A2A and yours can hand it work.",
+  "a2aReachable": "Reachable by other agents",
+  "a2aReachableOff": "Off. Turn it on and agents built elsewhere can give one of your agents tasks over the A2A protocol, with a key you hand out.",
+  "a2aTasksGoTo": "Tasks go to {agent}",
+  "@a2aTasksGoTo": {
+    "placeholders": {
+      "agent": {
+        "type": "Object?"
+      }
+    }
+  },
+  "a2aWithKey": "Uses a key",
+  "a2aTurnOn": "Turn on",
+  "a2aTurnOff": "Turn off",
+  "a2aDisconnectTitle": "Disconnect {name}?",
+  "@a2aDisconnectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "a2aDisconnectBody": "Your agent can no longer hand it work, and its stored key is deleted.",
+  "a2aTurnOffTitle": "Turn off A2A access?",
+  "a2aTurnOffBody": "Agents using the current key lose access at once.",
+  "a2aReplaceKeyTitle": "Replace the key?",
+  "a2aReplaceKeyBody": "The current key stops working at once. Give the new one to every agent that should keep access.",
+  "a2aNewKey": "New key",
+  "a2aCopied": "Copied",
+  "a2aCardUrl": "Agent card",
+  "a2aKeyOnce": "Copy the key now: it is shown only this once. The other agent sends it as a Bearer token.",
+  "a2aKeyEndingIn": "Key ending in {hint}",
+  "@a2aKeyEndingIn": {
+    "placeholders": {
+      "hint": {
+        "type": "Object?"
+      }
+    }
+  },
+  "a2aConnectSubtitle": "An agent that speaks the A2A protocol. It runs elsewhere: only what your agent sends it leaves this server.",
+  "a2aAddress": "Agent address or card URL",
+  "a2aApiKeyOptional": "API key, if it asks for one",
+  "a2aAgentConnected": "{name} connected",
+  "@a2aAgentConnected": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "rooms": "Rooms",
+  "newRoom": "New room",
+  "editRoom": "Edit room",
+  "createRoom": "Create room",
+  "roomName": "Name",
+  "roomNameHint": "Optional: named after its agents",
+  "roomAgents": "Agents in the room (at least two)",
+  "roomEditorSubtitle": "Talk to several agents at once. Mention one with @ to have it answer; agents can hand the turn to each other the same way.",
+  "roomsEmpty": "Put several agents in one chat and mention who should answer.",
+  "roomsNeedTwoAgents": "Rooms need at least two agents. Add another agent first.",
+  "roomComposerHint": "Message the room. Type @ to choose who answers",
+  "roomReplying": "{name} is replying",
+  "@roomReplying": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deleteRoomTitle": "Delete {title}?",
+  "@deleteRoomTitle": {
+    "placeholders": {
+      "title": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deleteRoomBody": "The room and its messages are deleted. The agents and their own chats stay.",
+  "runKindAll": "Everything",
+  "runKindMessages": "Messages",
+  "runKindAutomated": "Automated",
+  "approvalMode": "Approvals",
+  "approvalModeDescription": "How each agent asks before sensitive tools run.",
+  "approvalModeManual": "Ask me",
+  "approvalModeSmart": "Smart",
+  "approvalModeOff": "Off",
+  "approvalModeManualHint": "You approve every sensitive action.",
+  "approvalModeSmartHint": "A fast model approves the clearly safe ones; you decide the rest.",
+  "approvalModeOffHint": "Runs without asking, except for protected files and risky targets.",
+  "approvalModeSmartNeedsModel": "Needs a fast model under Settings › Models.",
+  "approvalProtectedFile": "This touches a protected file, such as keys or credentials.",
+  "approvalRuleAdd": "Add rule",
+  "approvalRuleAllowFromNowOn": "Allow {tool} from now on",
+  "@approvalRuleAllowFromNowOn": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalRuleEveryAgent": "Every agent",
+  "approvalRuleEveryCall": "Every call",
+  "approvalRulePattern": "Command or path pattern",
+  "approvalRuleSave": "Save rule",
+  "approvalRuleTool": "Tool",
+  "approvalRules": "Rules",
+  "approvalRulesDescription": "Allow or block a tool for matching commands or paths. Block rules win.",
+  "approvalRulesEmpty": "No rules yet. Choose “Always allow” on a request to add one.",
+  "approvalSmartUnsure": "The fast model wasn’t sure this is safe.",
+  "dictate": "Dictate",
+  "effortLow": "Low",
+  "effortMedium": "Medium",
+  "effortHigh": "High",
+  "reasoningEffort": "Thinking effort",
+  "logins": "Logins",
+  "passwordManagers": "Password managers",
+  "savedLoginAdd": "Add login",
+  "savedLoginKeepPassword": "Leave empty to keep the saved password.",
+  "savedLoginName": "Name (optional)",
+  "savedLoginSite": "Website",
+  "savedLoginSubtitle": "Your agents can sign in to this site without ever seeing the password.",
+  "savedLogins": "Saved logins",
+  "savedLoginsEmpty": "No saved logins yet."
 }
